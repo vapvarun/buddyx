@@ -478,11 +478,26 @@
 		}
 
 		const isRtl = body().classList.contains('rtl');
+		// Translated names from inc/Scripts/Component.php; the icons are decorative.
+		const label = window.buddyxCustom || {};
+		const arrowButton = (dir, icon, name) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'slick-' + dir + ' slick-arrow';
+			button.setAttribute('aria-label', name);
+			button.innerHTML =
+				'<i class="bx-icon bx-icon-' +
+				icon +
+				'" aria-hidden="true"></i>';
+			return button.outerHTML;
+		};
 		const arrows = {
-			nextArrow:
-				'<button class="slick-next slick-arrow"><i class="bx-icon bx-icon-angle-right" aria-hidden="true"></i></button>',
-			prevArrow:
-				'<button class="slick-prev slick-arrow"><i class="bx-icon bx-icon-angle-left" aria-hidden="true"></i></button>',
+			nextArrow: arrowButton('next', 'angle-right', label.next || 'Next'),
+			prevArrow: arrowButton(
+				'prev',
+				'angle-left',
+				label.previous || 'Previous'
+			),
 		};
 
 		$('.buddyx-gallery-block .gallery').each(function () {

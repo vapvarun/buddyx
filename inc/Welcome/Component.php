@@ -84,6 +84,22 @@ class Component implements Component_Interface {
 	 */
 	public function initialize() {
 		add_action( 'admin_menu', array( $this, 'add_admin_menu_page' ) );
+		add_action( 'admin_init', array( $this, 'remove_retired_demo_state' ) );
+	}
+
+	/**
+	 * Removes the stored state of the theme's own demo setup, retired in 5.3.1 for Wbcom Demo
+	 * Installer. The option was autoloaded on every request and nothing reads it now. Once it is
+	 * gone, the lookup is answered from WordPress's cache of missing options.
+	 *
+	 * @since 5.3.1
+	 *
+	 * @return void
+	 */
+	public function remove_retired_demo_state() {
+		if ( false !== get_option( 'buddyx_demo_setup_state' ) ) {
+			delete_option( 'buddyx_demo_setup_state' );
+		}
 	}
 
 	/**
@@ -413,20 +429,20 @@ class Component implements Component_Interface {
 	 */
 	private function features() {
 		return array(
-			__( 'Layout', 'buddyx' )       => array(
+			__( 'Layout', 'buddyx' ) => array(
 				array( __( 'Site Layout', 'buddyx' ), 'yes' ),
-				array( __( 'Content Layout Width', 'buddyx' ), 'yes' ),
+				array( __( 'Content Width', 'buddyx' ), 'yes' ),
 				array( __( 'Sidebar Width', 'buddyx' ), 'no' ),
-				array( __( 'Global Border Radius', 'buddyx' ), 'yes' ),
-				array( __( 'Buttons Border Radius', 'buddyx' ), 'yes' ),
-				array( __( 'Form Border Radius', 'buddyx' ), 'yes' ),
-				array( __( 'Page Mapping', 'buddyx' ), 'yes' ),
+				array( __( 'Corner Roundness', 'buddyx' ), 'yes' ),
+				array( __( 'Button Corner Roundness', 'buddyx' ), 'yes' ),
+				array( __( 'Form Field Corner Roundness', 'buddyx' ), 'yes' ),
+				array( __( 'Special Pages', 'buddyx' ), 'yes' ),
 				array( __( 'Sign-in Popup and Register Form Fields', 'buddyx' ), 'no' ),
 				array( __( 'Scroll Top', 'buddyx' ), 'no' ),
 				array( __( 'Site Loader', 'buddyx' ), 'yes' ),
 				array( __( 'Loading Text', 'buddyx' ), 'yes' ),
 			),
-			__( 'Typography', 'buddyx' )   => array(
+			__( 'Typography', 'buddyx' ) => array(
 				array( __( 'Site Title Settings', 'buddyx' ), 'yes' ),
 				array( __( 'Headings', 'buddyx' ), 'yes' ),
 				array( __( 'Menu', 'buddyx' ), 'yes' ),
@@ -437,13 +453,12 @@ class Component implements Component_Interface {
 				array( __( 'Line Height', 'buddyx' ), 'yes' ),
 				array( __( 'Letter Spacing', 'buddyx' ), 'yes' ),
 			),
-			__( 'Header', 'buddyx' )       => array(
+			__( 'Header', 'buddyx' ) => array(
 				array( __( 'Top Bar', 'buddyx' ), 'no' ),
 				array( __( 'Sticky Header', 'buddyx' ), 'yes' ),
 				array( __( 'Header Layout', 'buddyx' ), 'no' ),
 				array( __( 'Header Menu Position', 'buddyx' ), 'no' ),
 				array( __( 'Menu Effects', 'buddyx' ), 'no' ),
-				array( __( 'More Menu', 'buddyx' ), 'no' ),
 				array( __( 'Site Search Style', 'buddyx' ), 'no' ),
 				array( __( 'Login/Register Button Style', 'buddyx' ), 'no' ),
 				array( __( 'Background Color', 'buddyx' ), 'yes' ),
@@ -451,18 +466,18 @@ class Component implements Component_Interface {
 				array( __( 'Site Cart', 'buddyx' ), 'yes' ),
 				array( __( 'BuddyPress Components', 'buddyx' ), 'no' ),
 			),
-			__( 'Side Panel', 'buddyx' )   => array(
+			__( 'Side Panel', 'buddyx' ) => array(
 				array( __( 'Side Panel', 'buddyx' ), 'no' ),
 				array( __( 'Side Panel Colors', 'buddyx' ), 'no' ),
 			),
-			__( 'Sub Header', 'buddyx' )   => array(
+			__( 'Sub Header', 'buddyx' ) => array(
 				array( __( 'Customize Background', 'buddyx' ), 'yes' ),
 				array( __( 'Content Typography', 'buddyx' ), 'yes' ),
 				array( __( 'Breadcrumbs', 'buddyx' ), 'yes' ),
 			),
-			__( 'Skin Colors', 'buddyx' )  => array(
+			__( 'Colors and Dark Mode', 'buddyx' ) => array(
 				array( __( 'Dark Mode', 'buddyx' ), 'yes' ),
-				array( __( 'Custom Colors', 'buddyx' ), 'yes' ),
+				array( __( 'Use Custom Colors', 'buddyx' ), 'yes' ),
 				array( __( 'Body Background Color', 'buddyx' ), 'yes' ),
 				array( __( 'Theme Color', 'buddyx' ), 'yes' ),
 				array( __( 'Link Color', 'buddyx' ), 'yes' ),
@@ -471,14 +486,14 @@ class Component implements Component_Interface {
 				array( __( 'Button Text Color / Hover', 'buddyx' ), 'yes' ),
 				array( __( 'Button Border Color / Hover', 'buddyx' ), 'yes' ),
 			),
-			__( 'Site Blog', 'buddyx' )    => array(
+			__( 'Blog', 'buddyx' ) => array(
 				array( __( 'List Layout', 'buddyx' ), 'yes' ),
 				array( __( 'Grid Layout', 'buddyx' ), 'yes' ),
 				array( __( 'Masonry Layout', 'buddyx' ), 'yes' ),
 				array( __( 'Blog Layout Style', 'buddyx' ), 'no' ),
 				array( __( 'Post Per Row', 'buddyx' ), 'yes' ),
 			),
-			__( 'Site Sidebar', 'buddyx' ) => array(
+			__( 'Sidebar', 'buddyx' ) => array(
 				array( __( 'No Sidebar', 'buddyx' ), 'yes' ),
 				array( __( 'Left Sidebar', 'buddyx' ), 'yes' ),
 				array( __( 'Right Sidebar', 'buddyx' ), 'yes' ),
@@ -489,18 +504,18 @@ class Component implements Component_Interface {
 				array( __( 'LearnDash Sidebar', 'buddyx' ), 'no' ),
 				array( __( 'Sticky Sidebar', 'buddyx' ), 'yes' ),
 			),
-			__( 'WP Login', 'buddyx' )     => array(
+			__( 'Login Page', 'buddyx' ) => array(
 				array( __( 'Customize Your Logo Section', 'buddyx' ), 'yes' ),
 				array( __( 'Choose WP Login Theme', 'buddyx' ), 'no' ),
 				array( __( 'Customize Login Form', 'buddyx' ), 'no' ),
 				array( __( 'Customize Forgot Form', 'buddyx' ), 'no' ),
 				array( __( 'Customize Button', 'buddyx' ), 'no' ),
 			),
-			__( 'Site Footer', 'buddyx' )  => array(
-				array( __( 'Footer Section', 'buddyx' ), 'yes' ),
-				array( __( 'Copyright Section', 'buddyx' ), 'yes' ),
+			__( 'Footer', 'buddyx' ) => array(
+				array( __( 'Footer Area', 'buddyx' ), 'yes' ),
+				array( __( 'Copyright Bar', 'buddyx' ), 'yes' ),
 			),
-			__( 'BuddyPress', 'buddyx' )   => array(
+			__( 'BuddyPress', 'buddyx' ) => array(
 				array( __( 'Activity Control', 'buddyx' ), 'limited' ),
 				array( __( 'Activity Share', 'buddyx' ), 'no' ),
 				array( __( 'Activity Reaction', 'buddyx' ), 'no' ),
@@ -514,7 +529,7 @@ class Component implements Component_Interface {
 				array( __( 'Group Multiple Header Layout', 'buddyx' ), 'limited' ),
 				array( __( 'Group Primary Navigation Style', 'buddyx' ), 'limited' ),
 			),
-			__( 'WooCommerce', 'buddyx' )  => array(
+			__( 'WooCommerce', 'buddyx' ) => array(
 				array( __( 'Product Listing Style', 'buddyx' ), 'no' ),
 				array( __( 'Shop Products Per Page', 'buddyx' ), 'no' ),
 				array( __( 'Display Filter Button', 'buddyx' ), 'no' ),
@@ -626,7 +641,7 @@ class Component implements Component_Interface {
 			<ul class="buddyx-gs-film-list" aria-label="<?php esc_attr_e( 'Setup films', 'buddyx' ); ?>">
 				<?php foreach ( self::FILMS as $id => $title ) : ?>
 					<li<?php echo $id === $featured ? ' class="is-current"' : ''; ?>>
-						<?php $this->film_face( $id, 'buddyx-gs-film-link', false ); ?>
+						<?php $this->film_face( $id, 'buddyx-gs-film-link', false, $id === $featured ); ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -640,16 +655,23 @@ class Component implements Component_Interface {
 	 * @param string $id        YouTube video id.
 	 * @param string $css_class Class attribute.
 	 * @param bool   $big       Whether this is the large player face.
+	 * @param bool   $current   Whether this list item is the film in the player.
 	 * @return void
 	 */
-	private function film_face( $id, $css_class, $big ) {
+	private function film_face( $id, $css_class, $big, $current = false ) {
 		?>
-		<a class="<?php echo esc_attr( $css_class ); ?>" href="<?php echo esc_url( 'https://youtu.be/' . $id ); ?>" data-video-id="<?php echo esc_attr( $id ); ?>" data-video-title="<?php echo esc_attr( self::FILMS[ $id ] ); ?>" target="_blank" rel="noopener noreferrer">
+		<a class="<?php echo esc_attr( $css_class ); ?>" href="<?php echo esc_url( 'https://youtu.be/' . $id ); ?>" data-video-id="<?php echo esc_attr( $id ); ?>" data-video-title="<?php echo esc_attr( self::FILMS[ $id ] ); ?>" target="_blank" rel="noopener noreferrer"<?php echo $current ? ' aria-current="true"' : ''; ?>>
 			<span class="buddyx-gs-film-thumb">
 				<img src="<?php echo esc_url( 'https://i.ytimg.com/vi/' . $id . '/' . ( $big ? 'hqdefault' : 'mqdefault' ) . '.jpg' ); ?>" alt="" loading="lazy" decoding="async">
 				<span class="buddyx-gs-video-icon" aria-hidden="true"></span>
 			</span>
-			<span class="buddyx-gs-film-title"><?php echo esc_html( self::FILMS[ $id ] ); ?></span>
+			<span class="buddyx-gs-film-title">
+				<?php echo esc_html( self::FILMS[ $id ] ); ?>
+				<?php if ( ! $big ) : ?>
+					<?php // The list keeps the film in the player, marked, so the owner can go back to it (playlist pattern). ?>
+					<span class="buddyx-gs-now-playing"><?php esc_html_e( 'Now playing', 'buddyx' ); ?></span>
+				<?php endif; ?>
+			</span>
 		</a>
 		<?php
 	}
@@ -753,10 +775,10 @@ class Component implements Component_Interface {
 		$tiles = array(
 			array( 'autofocus[control]=custom_logo', __( 'Upload Logo', 'buddyx' ) ),
 			array( 'autofocus[section]=site_skin_section', __( 'Set Colors', 'buddyx' ) ),
-			array( 'autofocus[section]=site_layout', __( 'Site Layout', 'buddyx' ) ),
+			array( 'autofocus[section]=site_layout', __( 'Layout', 'buddyx' ) ),
 			array( 'autofocus[panel]=typography_panel', __( 'Set Typography', 'buddyx' ) ),
 			array( 'autofocus[section]=site_header_section', __( 'Header Settings', 'buddyx' ) ),
-			array( 'autofocus[section]=site_blog_section', __( 'Site Blog', 'buddyx' ) ),
+			array( 'autofocus[section]=site_blog_section', __( 'Blog', 'buddyx' ) ),
 		);
 
 		$more = array(
@@ -878,7 +900,7 @@ class Component implements Component_Interface {
 					__( 'Upload a square site icon, then Publish.', 'buddyx' ),
 				),
 				'cta'   => array( $this->customize_url( 'autofocus[control]=custom_logo' ), __( 'Open Site Identity', 'buddyx' ) ),
-				'guide' => $this->url( 'docs', 'free/recipes/customize-brand/' ),
+				'guide' => $this->url( 'docs', 'free/customizing/header/' ),
 			),
 			array(
 				'title' => __( 'Choose your home page', 'buddyx' ),
@@ -892,7 +914,7 @@ class Component implements Component_Interface {
 					__( 'Choose the page and save.', 'buddyx' ),
 				),
 				'cta'   => array( admin_url( 'options-reading.php' ), __( 'Open Reading settings', 'buddyx' ) ),
-				'guide' => $this->url( 'docs', 'free/recipes/build-your-homepage/' ),
+				'guide' => $this->url( 'docs', 'free/getting-started/quick-start/' ),
 			),
 			array(
 				'title' => __( 'Pick your colors', 'buddyx' ),
@@ -963,7 +985,7 @@ class Component implements Component_Interface {
 					__( 'Confirm. Nothing is deleted before you confirm.', 'buddyx' ),
 				),
 				'cta'   => in_array( $stage, array( 'idle', 'building', 'built', 'finished' ), true ) ? array( $demo_ui, __( 'Take your site live', 'buddyx' ) ) : null,
-				'guide' => $this->url( 'docs', 'free/getting-started/demo-installer/' ),
+				'guide' => $this->url( 'docs', 'free/getting-started/complete-setup-guide/' ),
 				'film'  => array( $this->url( 'film_live' ), __( 'Watch: Take your demo site live (2:38)', 'buddyx' ) ),
 			),
 		);

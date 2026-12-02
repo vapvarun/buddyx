@@ -384,7 +384,7 @@ window.wp.customize<string>('blogdescription', function (value) {
 	});
 });
 
-// Header text color.
+// Display Site Title and Tagline (setting header_textcolor, 'blank' = unticked). Colour comes from the theme's title colours.
 window.wp.customize<string>('header_textcolor', function (value) {
 	value.bind(function (to) {
 		if ('blank' === to) {
@@ -397,9 +397,6 @@ window.wp.customize<string>('header_textcolor', function (value) {
 			setStyle('.site-title, .site-description', {
 				clip: 'auto',
 				position: 'relative',
-			});
-			setStyle('.site-title a, .site-description', {
-				color: to,
 			});
 		}
 	});

@@ -642,6 +642,7 @@ class Component implements Component_Interface {
 		add_action( 'customize_register', array( $this, 'register_live_preview' ), 1000 );
 		add_action( 'customize_preview_init', array( $this, 'keep_live_tokens_applied' ) );
 		add_action( 'wp_head', array( $this, 'emit_mode_script' ), 1 );
+		add_filter( 'block_editor_settings_all', array( $this, 'add_editor_tokens' ) );
 		add_action( 'send_headers', array( $this, 'reissue_legacy_mode_cookie' ) );
 		// Hooked after init priority 10 so customizer fields are registered
 		// before we read their defaults; filter is a no-op when no variation
@@ -962,6 +963,35 @@ class Component implements Component_Interface {
 			\wp_enqueue_style( 'buddyx-tokens' );
 			\wp_add_inline_style( 'buddyx-tokens', $css );
 		}
+	}
+
+	/**
+	 * The block editor previews what the front end shows: the Customizer colour
+	 * tokens and the Typography output (fonts, sizes, line height) are added to the
+	 * editor styles. WordPress scopes them to the editor canvas (:root and body
+	 * become .editor-styles-wrapper), so nothing leaks into the admin screen.
+	 *
+	 * @since 5.3.1
+	 *
+	 * @param array $settings Block editor settings.
+	 * @return array
+	 */
+	public function add_editor_tokens( $settings ) {
+		require_once get_template_directory() . '/inc/Customizer_Framework/Output_Builder.php';
+		$css  = $this->build_token_css();
+		$css .= \BuddyX\Buddyx\Customizer_Framework\Output_Builder::collect( \BuddyX\Buddyx\Customizer_Framework\Component::get_fields() );
+		// Links follow Link Color, as on the front end; a block's own link colour still wins.
+		$css .= 'a:where(:not(.wp-element-button)){color:var(--bx-color-link,var(--bx-color-accent,#111111));}';
+		$css  = str_replace( '<', '', $css );
+		if ( '' !== trim( $css ) ) {
+			$settings['styles']   = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+			$settings['styles'][] = array(
+				'css'            => $css,
+				'__unstableType' => 'theme',
+				'source'         => 'buddyx-tokens',
+			);
+		}
+		return $settings;
 	}
 
 	/**

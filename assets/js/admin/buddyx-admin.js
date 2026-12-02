@@ -97,10 +97,13 @@
 			frame.allowFullscreen = true;
 			player.replaceChildren(frame);
 			box.querySelectorAll('li').forEach(function (li) {
-				li.classList.toggle(
-					'is-current',
-					li.querySelector('a') === link
-				);
+				const current = li.querySelector('a') === link;
+				li.classList.toggle('is-current', current);
+				if (current) {
+					li.querySelector('a').setAttribute('aria-current', 'true');
+				} else {
+					li.querySelector('a').removeAttribute('aria-current');
+				}
 			});
 			frame.focus();
 		}

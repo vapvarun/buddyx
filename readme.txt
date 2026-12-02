@@ -4,7 +4,7 @@ Tags: blog, e-commerce, one-column, block-patterns, block-styles, style-variatio
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 5.3.0
+Stable tag: 5.3.1
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -52,8 +52,7 @@ WooCommerce, BuddyPress, BuddyBoss Platform, LearnDash, LearnPress, LifterLMS, T
 = What happens when you activate BuddyX =
 
 * Activating BuddyX does not redirect you, install plugins or create content.
-* Administrators see one notice on the Dashboard, the Themes screen and Appearance > Getting Started: "Want to start with a BuddyX demo site?". Choose Set up demo site to create 7 pages from the theme's own patterns, or No thanks to hide the notice for good. Nothing is created unless you click the button, and clicking it again does not create the pages twice.
-* If your site already has a home page or menu, or BuddyPress or BuddyNext is active, Set up demo site only adds the missing pages and leaves your home page, menu, sidebar and settings as they are.
+* To start from a demo site, use the free Wbcom Demo Installer plugin, linked from Appearance > Getting Started. The theme itself adds no pages.
 * Appearance > Getting Started has a "Set up your site" checklist by goal (blog or business, community, shop, courses). It shows whether each suggested plugin is active, installed or missing on your site, and tells you where to get it. BuddyX never downloads or installs a plugin for you: WordPress.org plugins open the Add Plugins screen, and Wbcom Essential and the Wbcom Demo Installer, which are free but not on WordPress.org, link to their public GitHub release with upload steps.
 
 = Privacy and external links =
@@ -128,21 +127,46 @@ License URI: https://opensource.org/licenses/MIT
 
 == Changelog ==
 
+= 5.3.1 - December 2026 =
+
+Fixes for quizzes and profile fields, and a lighter first run. Ships with BuddyX Pro 5.3.1.
+
+* Improve  - The theme no longer adds its own Set up demo site notice; start from a demo with the free Wbcom Demo Installer, linked from Getting Started. Pages it created before stay as they are.
+* Improve  - The page background has one colour setting, Body Background Color, with light and dark values. A colour saved in WordPress's Colors > Background Color moves into it on update, so the site looks the same in light mode and stays readable in dark mode. A Background Image now shows in light mode only.
+* Improve  - The Header Text Color picker is gone; the Site Title and Site Tagline colours under Colors and Dark Mode set them in light and dark mode, and a colour saved in the old picker moves into both on update.
+* Improve  - The block editor shows your Customizer colours and typography (Link Color, heading colours, Body Text font and line height), so posts look the same while you write them.
+* Improve  - The Pricing pattern starts with neutral sample plans (Starter, Pro, Team) ready to edit.
+* Improve  - Getting Started marks the film in the player as Now playing in the film list.
+* Fix      - Links in Text widgets and in paragraph blocks inside widgets are underlined like links in posts, so they can be told apart from the text around them.
+* Fix      - Post titles in blog and archive lists use the heading colour and change to Link Hover on hover, so Link Color applies only to links in text.
+* Fix      - The Body Text line height reaches post paragraphs, and the Heading 1 line height reaches post and page titles.
+* Fix      - The LearnDash quiz Start button label sits in the middle of the button on phones.
+* Fix      - The profile Birthday field shows Day, Month and Year side by side with each label above its box, on Profile > Edit and on the registration page, and stacks them on phones.
+* Fix      - Getting Started names the Customizer sections as they appear (Layout, Blog, Sidebar, Login Page, Footer) in the Free vs Pro table and no longer lists More Menu as a Pro feature.
+* Fix      - The field visibility "Change" control on the registration page is the same quiet text button as on Profile > Edit.
+* Fix      - Body Text line height previews live on post paragraphs in the Customizer.
+* Fix      - Copyright Border Color now colours only the copyright bar; form fields and dividers use the theme border colour.
+* Fix      - The WooCommerce Order received page and My Account pages (Orders, Account details and so on) show their own title in the page header.
+* Fix      - The header search icon is a real button for screen readers and keyboards.
+* Fix      - Gallery slider arrows are announced as Previous and Next.
+* Dev      - The retired buddyx_demo_setup_state option is removed on update.
+* Compat   - Aligned with BuddyX Pro 5.3.1. Install both updates together.
+
 = 5.3.0 - November 2026 =
 
 Plainer settings, a rebuilt Getting Started screen, and fixes across RTL, dark mode, phones and shop plugins. Ships with BuddyX Pro 5.3.0.
 
-* New      - Getting Started is rebuilt: one next step, a plain six-step list, four tabs, the setup playlist beside the player, and a centered card that keeps other plugins' notices off the screen.
+* New      - Getting Started is rebuilt: one next step, a plain seven-step list, five tabs, the setup playlist beside the player, and a centered card that keeps other plugins' notices off the screen.
 * New      - Unknown addresses show the custom 404 page in place with a real 404 status instead of redirecting to the home page.
 * Improve  - Customizer sections use plain-language titles, and the docs follow.
 * Improve  - Getting Started suggests Wbcom Essential once and links the BuddyX setup playlist.
 * Improve  - The primary menu moves items into More when the header row is too narrow, and a long site title wraps so the menu and icons fit.
-* Improve  - Phone tap targets reach 40px on the colour toggle, header Messages and Notifications, sidebar dropdowns, and WooCommerce and BuddyPress screens.
+* Improve  - Header search, cart, colour toggle, Messages and Notifications keep a tap area of at least 24px on every screen, and sidebar dropdowns, WooCommerce and BuddyPress screens reach 40px on phones.
 * Improve  - RTL sites mirror layout and integration spacing, post and comment navigation arrows, shop pagination arrows and the member @handle.
 * Improve  - BuddyPress system events show as a slim one-row card in the activity feed.
 * Improve  - Dokan vendor dashboard runs full width without the page sidebar.
 * Improve  - Dark mode covers more of LearnDash, LearnPress, LifterLMS, Sensei, WooCommerce, BuddyPress and BuddyBoss screens, including breadcrumb links on every page.
-* Fix      - Header search opens without moving focus, and Escape no longer closes it.
+* Fix      - Header search puts the cursor in the field when it opens, and Escape closes it and returns focus to the search icon.
 * Fix      - Footer Copyright Border Color sets the line above the copyright bar again.
 * Fix      - Submit buttons no longer show grey text on the Theme Color on RTL sites.
 * Fix      - Dokan dashboard menu, phone product cards, sale prices and the orders filter are readable and no longer scroll sideways on phones.
@@ -154,6 +178,9 @@ Plainer settings, a rebuilt Getting Started screen, and fixes across RTL, dark m
 * Fix      - Comment pagination labels its two navigation regions apart.
 * Fix      - An empty groups directory no longer makes the sidebar jump, and the first directory card cover is not lazy-loaded.
 * Fix      - Classic, block and WooCommerce widget search share one 16px font size.
+* Fix      - Dokan store settings on phones and tablets: the Update Settings button sits under the title instead of running off the screen edge.
+* Fix      - LearnDash lessons: embedded videos and wide tables fit phone screens, and the Modern layout no longer stretches course and lesson pages to three times the screen width.
+* Fix      - LearnDash: tables in Modern lessons have borders and padding, and the quiz start form (email and name fields) has styled inputs and stacks on phones.
 * Dev      - Every stylesheet override partial is folded back into its component sheet, and the stylelint exemption is removed.
 * Dev      - Core, integration and RTL sheets use design tokens, and minified CSS is rebuilt.
 * Compat   - Aligned with BuddyX Pro 5.3.0. Install both updates together.

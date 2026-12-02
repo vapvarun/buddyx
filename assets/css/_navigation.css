@@ -12,6 +12,7 @@
     display: block;
     margin: 0;
     padding: 10px !important;
+    padding-inline-start: calc(var(--bx-header-icon-gap, 20px) / 2) !important; /* The same gap as between the other icons. */
     font-family: var(--highlight-font-family);
     font-size: 80%;
     line-height: 0 !important;
@@ -753,9 +754,28 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
     padding: 10px 0;
 }
 
+/* One gap between every header control (search, cart, colour mode, messages, bell, menu).
+   Each control takes half on each side, so the spacing is the same wherever a control sits.
+   A count badge sticks out 4px, always less than half the smallest gap. */
+.site-header {
+    --bx-header-icon-gap: 20px;
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        --bx-header-icon-gap: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .site-header {
+        --bx-header-icon-gap: 8px;
+    }
+}
+
 .menu-icons-wrapper .search {
     position: relative;
-    margin: 0 10px;
+    margin: 0 calc(var(--bx-header-icon-gap, 20px) / 2);
 }
 
 .menu-icons-wrapper .search.search--buddynext {
@@ -782,7 +802,7 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
 }
 
 .menu-icons-wrapper>.cart {
-    margin: 0 10px;
+    margin: 0 calc(var(--bx-header-icon-gap, 20px) / 2);
 }
 
 .menu-icons-wrapper .top-menu-search-container {
@@ -825,20 +845,31 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
     display: none;
 }
 
-/* Header search toggle: at least the 24px WCAG 2.2 target, 44px on touch. */
+/* Header search toggle: the tap layer below gives it the 24px WCAG 2.2 target, so the visible gap
+   to its neighbour is the same as between the other icons. */
 .search > .search-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: 1.5rem;
-    min-block-size: 1.5rem;
 }
 
-@media (pointer: coarse) {
-    .search > .search-icon {
-        min-inline-size: 2.75rem;
-        min-block-size: 2.75rem;
-    }
+/* The toggle is a real button: no browser button chrome, and the owner's Menu Color and Menu Hover
+   Color, like the header links beside it. */
+.search > button.search-icon {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--bx-color-menu-fg, var(--bx-color-fg, #111));
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.search > button.search-icon:hover {
+    color: var(--bx-color-menu-hover, var(--bx-color-accent, #c92a2b));
 }
 
 .menu-icons-wrapper #searchform input[type="submit"] {
@@ -882,19 +913,21 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
 .menu-icons-wrapper .cart sup,
 .buddypress-icons-wrapper .bp-msg sup,
 .buddypress-icons-wrapper .user-notifications sup {
-    width: 15px;
-    height: 15px;
-    line-height: 15px;
+    box-sizing: border-box;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    line-height: 16px;
     text-align: center;
     letter-spacing: 0;
     font-size: 9px;
     font-weight: 700;
     background: var(--color-theme-primary);
     color: var(--bx-color-accent-inverse, var(--bx-color-fg-inverse));
-    border-radius: 50%;
+    border-radius: 8px;
     position: absolute;
     top: -5px;
-    right: -8px;
+    right: -4px; /* Anchored on the right edge: a longer count grows back over its own icon. */
     display: inline-block;
 }
 
@@ -941,7 +974,7 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
 .buddypress-icons-wrapper .bp-msg,
 .buddypress-icons-wrapper .user-notifications,
 .buddypress-icons-wrapper .user-link-wrap {
-    margin: 0 10px;
+    margin: 0 calc(var(--bx-header-icon-gap, 20px) / 2);
     padding: 10px 0;
     height: 100%;
     display: flex;
@@ -1144,30 +1177,31 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
     }
 }
 
-/* Phones: grow the tap area of the small header icons without moving them.
-   An empty ::before reaches into the side margins already around each icon,
-   so neighbouring tap areas meet but never overlap. */
-@media (max-width: 767px) {
-    .buddypress-icons-wrapper .bx-color-mode-toggle__btn::before,
-    .buddypress-icons-wrapper .bp-msg .bp-icon-wrap::before,
-    .buddypress-icons-wrapper .user-notifications .bp-icon-wrap::before {
-        content: "";
-        position: absolute;
-    }
+/* Every screen: grow the tap area of the small header icons without moving them. An empty ::before
+   reaches 10px above and below, is centred on the icon, and spans the icon plus the gap (plus 2px) but never
+   less than 24px, so a 13px icon still has a WCAG 2.2 target at the smallest gap. The colour toggle carries its own padding. */
+.menu-icons-wrapper .cart > a,
+.search > .search-icon {
+    position: relative;
+}
 
-    /* 32px button -> 40px: the 2px end margin (to Log in or Messages) is the limit there. */
-    .buddypress-icons-wrapper .bx-color-mode-toggle__btn::before {
-        top: -4px;
-        right: -2px;
-        bottom: -4px;
-        left: -6px;
-    }
+.menu-icons-wrapper .cart > a::before,
+.search > .search-icon::before,
+.buddypress-icons-wrapper .bp-msg .bp-icon-wrap::before,
+.buddypress-icons-wrapper .user-notifications .bp-icon-wrap::before {
+    content: "";
+    position: absolute;
+    inset-block: -10px;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: max(24px, calc(100% + var(--bx-header-icon-gap, 20px) + 2px));
+}
 
-    /* 15px icons -> 44px tall, filling the 10px margin on each side. */
-    .buddypress-icons-wrapper .bp-msg .bp-icon-wrap::before,
-    .buddypress-icons-wrapper .user-notifications .bp-icon-wrap::before {
-        inset: -10px;
-    }
+.buddypress-icons-wrapper .bx-color-mode-toggle__btn::before {
+    content: "";
+    position: absolute;
+    inset-block: -4px;
+    inset-inline: 0;
 }
 
 @media (max-width: 480px) {

@@ -22,8 +22,22 @@ a:active {
 }
 /* A link inside running text needs a cue besides colour (WCAG 1.4.1). In dark mode the default link colour equals the body
    text until the owner sets a dark link colour. Classed links are buttons, chips and menu items, so only plain links in
-   prose are underlined. */
-:is(.entry-content, .comment-content, .entry-summary) :is(p, li, dd, td, blockquote, figcaption) a:not([class]) {
+   prose are underlined: posts, comments, Text widgets and paragraph blocks in widgets (widget lists are navigation). */
+:is(.entry-content, .comment-content, .entry-summary) :is(p, li, dd, td, blockquote, figcaption) a:not([class]),
+.widget_block p a:not([class]),
+.textwidget a:not([class]) {
 	text-decoration: underline;
 	text-underline-offset: 2px;
+}
+
+/* A post title is a heading that links, not a content link: it keeps the heading colour and takes Link Hover on hover,
+   so Link Color only paints links in text. */
+.entry-title a {
+    color: inherit;
+}
+
+.entry-title a:hover,
+.entry-title a:focus,
+.entry-title a:active {
+    color: var(--color-link-hover);
 }

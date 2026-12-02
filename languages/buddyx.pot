@@ -2,21 +2,20 @@
 # This file is distributed under the GNU General Public License v3.0 (or later).
 msgid ""
 msgstr ""
-"Project-Id-Version: BuddyX 5.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/free-520\n"
+"Project-Id-Version: BuddyX 5.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/buddyx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-06T04:00:49+00:00\n"
+"POT-Creation-Date: 2026-12-02T13:19:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddyx\n"
 
 #. Theme Name of the theme
 #: style.css
-#: inc/Welcome/Component.php:628
 msgid "BuddyX"
 msgstr ""
 
@@ -220,13 +219,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: title.
-#: comments.php:38
+#: comments.php:39
 #, php-format
 msgid "One thought on &ldquo;%1$s&rdquo;"
 msgstr ""
 
 #. translators: 1: comment count number, 2: title.
-#: comments.php:44
+#: comments.php:45
 #, php-format
 msgctxt "comments title"
 msgid "%1$s thought on &ldquo;%2$s&rdquo;"
@@ -234,12 +233,18 @@ msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
 msgstr[0] ""
 msgstr[1] ""
 
-#: comments.php:59
+#: comments.php:56
+msgid "Comments navigation, above the list"
+msgstr ""
+
+#: comments.php:66
 msgid "Comments are closed."
 msgstr ""
 
 #: footer.php:39
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:883
+#: inc/Customizer_Settings/Component.php:332
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:881
+#: inc/Welcome/Component.php:514
 msgid "Footer"
 msgstr ""
 
@@ -253,265 +258,268 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: inc/Accessibility/Component.php:69
+#: inc/Accessibility/Component.php:71
 msgid "Expand child menu"
 msgstr ""
 
-#: inc/Accessibility/Component.php:70
+#: inc/Accessibility/Component.php:72
 msgid "Collapse child menu"
 msgstr ""
 
-#: inc/Accessibility/Component.php:71
+#: inc/Accessibility/Component.php:73
 msgid "More"
 msgstr ""
 
-#: inc/Accessibility/Component.php:72
+#: inc/Accessibility/Component.php:74
 msgid "More menu items"
 msgstr ""
 
 #. translators: 1: required WP version number, 2: required PHP version number, 3: available WP version number, 4: available PHP version number
-#: inc/back-compat.php:25
+#: inc/back-compat.php:29
 #, php-format
 msgid "BuddyX requires at least WordPress version %1$s and PHP version %2$s. You are running versions %3$s and %4$s respectively. Please update and try again."
 msgstr ""
 
 #. translators: 1: required WP version number, 2: available WP version number
-#: inc/back-compat.php:30
+#: inc/back-compat.php:34
 #, php-format
 msgid "BuddyX requires at least WordPress version %1$s. You are running version %2$s. Please update and try again."
 msgstr ""
 
 #. translators: 1: required PHP version number, 2: available PHP version number
-#: inc/back-compat.php:35
+#: inc/back-compat.php:39
 #, php-format
 msgid "BuddyX requires at least PHP version %1$s. You are running version %2$s. Please update and try again."
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:19
+#: inc/Base_Support/block-styles.php:23
 msgid "Outline Accent"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:26
+#: inc/Base_Support/block-styles.php:30
 msgid "Link with Arrow"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:33
+#: inc/Base_Support/block-styles.php:37
 msgid "Gradient"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:40
+#: inc/Base_Support/block-styles.php:44
 msgid "Dotted"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:47
+#: inc/Base_Support/block-styles.php:51
 msgid "Card"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:54
+#: inc/Base_Support/block-styles.php:58
 msgid "Bordered"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:61
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:255
+#: inc/Base_Support/block-styles.php:65
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:251
 msgid "Editorial"
 msgstr ""
 
-#: inc/Base_Support/block-styles.php:68
+#: inc/Base_Support/block-styles.php:72
 msgid "Stacked Links (no bullets)"
 msgstr ""
 
-#: inc/Base_Support/Component.php:199
+#: inc/Base_Support/Component.php:197
 msgid "Borders"
 msgstr ""
 
-#: inc/Base_Support/Component.php:212
+#: inc/Base_Support/Component.php:210
 msgid "BuddyX Hero"
 msgstr ""
 
-#: inc/Base_Support/Component.php:213
+#: inc/Base_Support/Component.php:211
 msgid "BuddyX About"
 msgstr ""
 
-#: inc/Base_Support/Component.php:214
+#: inc/Base_Support/Component.php:212
 msgid "BuddyX Features"
 msgstr ""
 
-#: inc/Base_Support/Component.php:215
+#: inc/Base_Support/Component.php:213
 msgid "BuddyX Social Proof"
 msgstr ""
 
-#: inc/Base_Support/Component.php:216
+#: inc/Base_Support/Component.php:214
 msgid "BuddyX Pricing & FAQ"
 msgstr ""
 
-#: inc/Base_Support/Component.php:217
+#: inc/Base_Support/Component.php:215
 msgid "BuddyX CTA"
 msgstr ""
 
-#: inc/Base_Support/Component.php:218
+#: inc/Base_Support/Component.php:216
 msgid "BuddyX Footer"
 msgstr ""
 
-#: inc/Base_Support/Component.php:219
+#: inc/Base_Support/Component.php:217
 msgid "BuddyX Query"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:393
+#: inc/class-buddyx-breadcrumbs.php:395
 msgid "Browse:"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:394
+#: inc/class-buddyx-breadcrumbs.php:396
 msgctxt "breadcrumbs aria label"
 msgid "Breadcrumbs"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:395
-#: inc/Starter_Content/Component.php:95
+#: inc/class-buddyx-breadcrumbs.php:397
 msgid "Home"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:396
+#: inc/class-buddyx-breadcrumbs.php:398
 msgid "404 Not Found"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:397
+#: inc/class-buddyx-breadcrumbs.php:399
 msgid "Archives"
 msgstr ""
 
 #. Translators: %s is the search query.
-#: inc/class-buddyx-breadcrumbs.php:399
+#: inc/class-buddyx-breadcrumbs.php:401
 #, php-format
 msgid "Search results for: %s"
 msgstr ""
 
 #. Translators: %s is the page number.
-#: inc/class-buddyx-breadcrumbs.php:401
+#: inc/class-buddyx-breadcrumbs.php:403
 #, php-format
 msgid "Page %s"
 msgstr ""
 
 #. Translators: %s is the page number.
-#: inc/class-buddyx-breadcrumbs.php:403
+#: inc/class-buddyx-breadcrumbs.php:405
 #, php-format
 msgid "Comment Page %s"
 msgstr ""
 
 #. Translators: Minute archive title. %s is the minute time format.
-#: inc/class-buddyx-breadcrumbs.php:405
+#: inc/class-buddyx-breadcrumbs.php:407
 #, php-format
 msgid "Minute %s"
 msgstr ""
 
 #. Translators: Weekly archive title. %s is the week date format.
-#: inc/class-buddyx-breadcrumbs.php:407
+#: inc/class-buddyx-breadcrumbs.php:409
 #, php-format
 msgid "Week %s"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:416
+#: inc/class-buddyx-breadcrumbs.php:418
 #: template-parts/header/buddypress-profile.php:184
 #: template-parts/header/buddypress-profile.php:185
 msgid "Register"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:899
+#: inc/class-buddyx-breadcrumbs.php:955
 msgctxt "minute and hour archives time format"
 msgid "g:i a"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:917
+#: inc/class-buddyx-breadcrumbs.php:973
 msgctxt "minute archives time format"
 msgid "i"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:935
+#: inc/class-buddyx-breadcrumbs.php:991
 msgctxt "hour archives time format"
 msgid "g a"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:952
-#: inc/class-buddyx-breadcrumbs.php:982
-#: inc/class-buddyx-breadcrumbs.php:1022
-#: inc/class-buddyx-breadcrumbs.php:1050
-#: inc/class-buddyx-breadcrumbs.php:1418
+#: inc/class-buddyx-breadcrumbs.php:1008
+#: inc/class-buddyx-breadcrumbs.php:1038
+#: inc/class-buddyx-breadcrumbs.php:1078
+#: inc/class-buddyx-breadcrumbs.php:1106
+#: inc/class-buddyx-breadcrumbs.php:1474
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:953
-#: inc/class-buddyx-breadcrumbs.php:1023
-#: inc/class-buddyx-breadcrumbs.php:1421
+#: inc/class-buddyx-breadcrumbs.php:1009
+#: inc/class-buddyx-breadcrumbs.php:1079
+#: inc/class-buddyx-breadcrumbs.php:1477
 msgctxt "monthly archives date format"
 msgid "F"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:954
-#: inc/class-buddyx-breadcrumbs.php:1424
+#: inc/class-buddyx-breadcrumbs.php:1010
+#: inc/class-buddyx-breadcrumbs.php:1480
 msgctxt "daily archives date format"
 msgid "j"
 msgstr ""
 
-#: inc/class-buddyx-breadcrumbs.php:983
+#: inc/class-buddyx-breadcrumbs.php:1039
 msgctxt "weekly archives date format"
 msgid "W"
 msgstr ""
 
-#: inc/Color_Mode_Toggle/Component.php:195
+#: inc/Color_Mode_Toggle/Component.php:211
 msgid "Light mode (click to switch to dark)"
 msgstr ""
 
-#: inc/Color_Mode_Toggle/Component.php:196
+#: inc/Color_Mode_Toggle/Component.php:212
 msgid "Dark mode (click to switch to light)"
 msgstr ""
 
-#: inc/Color_Mode_Toggle/Component.php:207
+#: inc/Color_Mode_Toggle/Component.php:223
 msgid "Light mode"
 msgstr ""
 
-#: inc/Color_Mode_Toggle/Component.php:208
+#: inc/Color_Mode_Toggle/Component.php:224
 msgid "Dark mode"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:59
+#: inc/Comments/Component.php:123
+msgid "Comments navigation, below the list"
+msgstr ""
+
+#: inc/compatibility/buddypress/buddypress-functions.php:81
 msgid "Profile"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:60
-#: inc/compatibility/buddypress/buddypress-functions.php:73
+#: inc/compatibility/buddypress/buddypress-functions.php:82
+#: inc/compatibility/buddypress/buddypress-functions.php:95
 #: inc/compatibility/wbcom-search/search-federation.php:297
 msgid "Activity"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:61
+#: inc/compatibility/buddypress/buddypress-functions.php:83
 #: inc/compatibility/wbcom-search/search-federation.php:295
-#: inc/Sidebars/Component.php:437
+#: inc/Sidebars/Component.php:462
 msgid "Groups"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:62
+#: inc/compatibility/buddypress/buddypress-functions.php:84
 msgid "Forums"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:63
+#: inc/compatibility/buddypress/buddypress-functions.php:85
 msgid "Friends"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:64
+#: inc/compatibility/buddypress/buddypress-functions.php:86
 #: inc/compatibility/wbcom-search/search-federation.php:292
 #: inc/compatibility/wbcom-search/search-federation.php:293
-#: inc/Sidebars/Component.php:429
+#: inc/Sidebars/Component.php:454
 msgid "Members"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:65
+#: inc/compatibility/buddypress/buddypress-functions.php:87
 msgid "Blogs"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:66
+#: inc/compatibility/buddypress/buddypress-functions.php:88
 msgid "Business"
 msgstr ""
 
-#: inc/compatibility/buddypress/buddypress-functions.php:271
+#: inc/compatibility/buddypress/buddypress-functions.php:308
 msgid "Recently earned badge"
 msgid_plural "Recently earned badges"
 msgstr[0] ""
@@ -526,10 +534,10 @@ msgstr ""
 #: inc/compatibility/surecart/surecart-functions.php:320
 #: inc/Customizer_Settings/Fields/BuddyPress_Fields.php:23
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:103
-#: inc/Customizer_Settings/Fields/Header_Fields.php:22
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:282
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:22
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:36
+#: inc/Customizer_Settings/Fields/Header_Fields.php:23
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:279
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:23
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:37
 msgid "Yes"
 msgstr ""
 
@@ -537,10 +545,10 @@ msgstr ""
 #: inc/compatibility/surecart/surecart-functions.php:321
 #: inc/Customizer_Settings/Fields/BuddyPress_Fields.php:24
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:104
-#: inc/Customizer_Settings/Fields/Header_Fields.php:23
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:283
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:23
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:37
+#: inc/Customizer_Settings/Fields/Header_Fields.php:24
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:280
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:24
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:38
 msgid "No"
 msgstr ""
 
@@ -562,52 +570,52 @@ msgstr ""
 msgid "View Shopping Cart"
 msgstr ""
 
-#: inc/compatibility/learndash/learndash-functions.php:51
+#: inc/compatibility/learndash/learndash-functions.php:65
 msgid "Free"
 msgstr ""
 
-#: inc/compatibility/learndash/learndash-functions.php:62
+#: inc/compatibility/learndash/learndash-functions.php:76
 msgid "day"
 msgstr ""
 
 #. translators: %d: number of days.
-#: inc/compatibility/learndash/learndash-functions.php:64
+#: inc/compatibility/learndash/learndash-functions.php:78
 #, php-format
 msgid "%d days"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/compatibility/learndash/learndash-functions.php:67
+#: inc/compatibility/learndash/learndash-functions.php:81
 msgid "week"
 msgstr ""
 
 #. translators: %d: number of weeks.
-#: inc/compatibility/learndash/learndash-functions.php:69
+#: inc/compatibility/learndash/learndash-functions.php:83
 #, php-format
 msgid "%d weeks"
 msgid_plural "%d weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/compatibility/learndash/learndash-functions.php:72
+#: inc/compatibility/learndash/learndash-functions.php:86
 msgid "month"
 msgstr ""
 
 #. translators: %d: number of months.
-#: inc/compatibility/learndash/learndash-functions.php:74
+#: inc/compatibility/learndash/learndash-functions.php:88
 #, php-format
 msgid "%d months"
 msgid_plural "%d months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/compatibility/learndash/learndash-functions.php:77
+#: inc/compatibility/learndash/learndash-functions.php:91
 msgid "year"
 msgstr ""
 
 #. translators: %d: number of years.
-#: inc/compatibility/learndash/learndash-functions.php:79
+#: inc/compatibility/learndash/learndash-functions.php:93
 #, php-format
 msgid "%d years"
 msgid_plural "%d years"
@@ -615,7 +623,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: average rating, 2: number of reviews.
-#: inc/compatibility/learndash/learndash-functions.php:118
+#: inc/compatibility/learndash/learndash-functions.php:132
 #, php-format
 msgid "%1$s out of 5, %2$d review"
 msgid_plural "%1$s out of 5, %2$d reviews"
@@ -623,7 +631,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of lessons.
-#: inc/compatibility/learndash/learndash-functions.php:151
+#: inc/compatibility/learndash/learndash-functions.php:165
 #, php-format
 msgid "%d lesson"
 msgid_plural "%d lessons"
@@ -631,40 +639,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: course instructor name.
-#: inc/compatibility/learndash/learndash-functions.php:166
+#: inc/compatibility/learndash/learndash-functions.php:181
 #, php-format
 msgid "By %s"
 msgstr ""
 
-#: inc/compatibility/learndash/learndash-functions.php:202
+#: inc/compatibility/learndash/learndash-functions.php:217
 msgid "Completed"
 msgstr ""
 
 #. translators: %d: course progress percent.
-#: inc/compatibility/learndash/learndash-functions.php:205
+#: inc/compatibility/learndash/learndash-functions.php:220
 #, php-format
 msgid "In progress, %d%%"
 msgstr ""
 
-#: inc/compatibility/learndash/learndash-functions.php:207
+#: inc/compatibility/learndash/learndash-functions.php:222
 msgid "Enrolled"
 msgstr ""
 
-#: inc/compatibility/learndash/learndash-functions.php:238
+#: inc/compatibility/learndash/learndash-functions.php:254
 msgid "Course categories"
 msgstr ""
 
-#: inc/compatibility/learndash/learndash-functions.php:239
+#: inc/compatibility/learndash/learndash-functions.php:255
 msgid "All"
 msgstr ""
 
-#. translators: %d: course progress percent.
-#: inc/compatibility/learndash/learndash-functions.php:277
+#: inc/compatibility/learndash/learndash-functions.php:296
 msgid "Start course"
 msgstr ""
 
+#: inc/compatibility/learndash/learndash-functions.php:299
+msgid "Continue"
+msgstr ""
+
 #. translators: %d: course progress percent.
-#: inc/compatibility/learndash/learndash-functions.php:277
+#: inc/compatibility/learndash/learndash-functions.php:302
 #, php-format
 msgid "Continue, %d%%"
 msgstr ""
@@ -674,7 +685,8 @@ msgid "Display SureCart cart icon in header"
 msgstr ""
 
 #: inc/compatibility/wbcom-search/search-federation.php:135
-#: inc/Welcome/Component.php:511
+#: inc/Customizer_Settings/Component.php:311
+#: inc/Welcome/Component.php:751
 msgid "Community"
 msgstr ""
 
@@ -695,6 +707,7 @@ msgstr ""
 
 #: inc/compatibility/wbcom-search/search-federation.php:167
 #: inc/compatibility/wbcom-search/search-federation.php:969
+#: inc/Welcome/Component.php:757
 msgid "Courses"
 msgstr ""
 
@@ -811,7 +824,6 @@ msgid "Course"
 msgstr ""
 
 #: inc/compatibility/wbcom-search/search-federation.php:1008
-#: inc/Welcome/Component.php:505
 msgid "Document"
 msgstr ""
 
@@ -871,7 +883,7 @@ msgid "Theme fonts"
 msgstr ""
 
 #: inc/Customizer_Framework/Controls/Typography.php:90
-#: inc/Welcome/Component.php:719
+#: inc/Welcome/Component.php:450
 msgid "Google Fonts"
 msgstr ""
 
@@ -983,111 +995,103 @@ msgstr ""
 msgid "Overline"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:143
+#: inc/Customizer_Settings/Component.php:145
+#: inc/Customizer_Settings/Component.php:320
 msgid "General"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:152
-#: inc/Customizer_Settings/Fields/General_Fields.php:18
-#: inc/Welcome/Component.php:196
-#: inc/Welcome/Component.php:639
-msgid "Site Layout"
+#: inc/Customizer_Settings/Component.php:154
+#: inc/Welcome/Component.php:432
+#: inc/Welcome/Component.php:778
+msgid "Layout"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:163
-#: inc/Welcome/Component.php:684
-msgid "Site Loader"
+#: inc/Customizer_Settings/Component.php:165
+msgid "Page Loader"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:174
-#: inc/Welcome/Component.php:669
-msgid "Page Mapping"
+#: inc/Customizer_Settings/Component.php:176
+#: inc/Welcome/Component.php:439
+msgid "Special Pages"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:185
-#: inc/Welcome/Component.php:694
+#: inc/Customizer_Settings/Component.php:187
+#: inc/Welcome/Component.php:445
 msgid "Typography"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:194
+#: inc/Customizer_Settings/Component.php:196
+#: inc/Customizer_Settings/Fields/Typography_Fields.php:18
 msgid "Site Title"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:204
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:675
-#: inc/Welcome/Component.php:704
+#: inc/Customizer_Settings/Component.php:206
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:673
+#: inc/Welcome/Component.php:447
 msgid "Headings"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:214
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:445
-#: inc/Welcome/Component.php:709
+#: inc/Customizer_Settings/Component.php:216
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:442
+#: inc/Welcome/Component.php:448
 #: template-parts/header/navigation.php:53
 msgid "Menu"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:224
-#: inc/Welcome/Component.php:714
-msgid "Body"
+#: inc/Customizer_Settings/Component.php:226
+#: inc/Customizer_Settings/Fields/Typography_Fields.php:328
+msgid "Body Text"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:235
-msgid "Site Header"
+#: inc/Customizer_Settings/Component.php:237
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:187
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:347
+#: inc/Welcome/Component.php:456
+msgid "Header"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:245
-msgid "Site Sub Header"
+#: inc/Customizer_Settings/Component.php:247
+msgid "Page Header"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:255
-msgid "Site Skin"
+#: inc/Customizer_Settings/Component.php:257
+#: inc/Welcome/Component.php:478
+msgid "Colors and Dark Mode"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:265
-#: inc/Welcome/Component.php:211
-#: inc/Welcome/Component.php:894
-msgid "Site Blog"
+#: inc/Customizer_Settings/Component.php:267
+#: inc/Welcome/Component.php:489
+#: inc/Welcome/Component.php:781
+msgid "Blog"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:275
-#: inc/Welcome/Component.php:924
-msgid "Site Sidebar"
+#: inc/Customizer_Settings/Component.php:277
+#: inc/Welcome/Component.php:496
+msgid "Sidebar"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:285
-#: inc/Welcome/Component.php:974
-msgid "WP Login"
+#: inc/Customizer_Settings/Component.php:287
+#: inc/Customizer_Settings/Fields/General_Fields.php:290
+#: inc/Welcome/Component.php:507
+msgid "Login Page"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:294
+#: inc/Customizer_Settings/Component.php:296
 msgid "Logo"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:309
-msgid "Community Settings"
+#: inc/Customizer_Settings/Component.php:341
+#: inc/Welcome/Component.php:515
+msgid "Footer Area"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:318
-msgid "General Setting"
+#: inc/Customizer_Settings/Component.php:352
+#: inc/Welcome/Component.php:516
+msgid "Copyright Bar"
 msgstr ""
 
-#: inc/Customizer_Settings/Component.php:330
-#: inc/Welcome/Component.php:1004
-msgid "Site Footer"
-msgstr ""
-
-#: inc/Customizer_Settings/Component.php:339
-#: inc/Welcome/Component.php:1009
-msgid "Footer Section"
-msgstr ""
-
-#: inc/Customizer_Settings/Component.php:350
-#: inc/Welcome/Component.php:1014
-msgid "Copyright Section"
-msgstr ""
-
-#: inc/Customizer_Settings/Component.php:361
-msgid "Site Performance"
+#: inc/Customizer_Settings/Component.php:363
+msgid "Performance"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:18
@@ -1095,7 +1099,7 @@ msgid "Blog Layout"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:35
-msgid "Image position"
+msgid "Image Position"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:57
@@ -1112,20 +1116,19 @@ msgid "Two"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:79
-msgid "View"
+msgid "Card Arrangement"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:84
-msgid "Without Masonry"
+msgid "Even rows"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:85
-msgid "With Masonry"
+msgid "Staggered (masonry)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:101
-#: inc/Welcome/Component.php:919
-msgid "Post Per Row"
+msgid "Posts Per Row"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:107
@@ -1140,14 +1143,14 @@ msgstr ""
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:167
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:22
 #: inc/Customizer_Settings/Fields/General_Fields.php:114
-#: inc/Customizer_Settings/Fields/Header_Fields.php:39
-#: inc/Customizer_Settings/Fields/Header_Fields.php:57
-#: inc/Customizer_Settings/Fields/Header_Fields.php:75
-#: inc/Customizer_Settings/Fields/Header_Fields.php:92
-#: inc/Customizer_Settings/Fields/Sidebar_Fields.php:147
-#: inc/Customizer_Settings/Fields/Site_Performance.php:22
-#: inc/Customizer_Settings/Fields/Site_Performance.php:36
-#: inc/Customizer_Settings/Fields/Site_Performance.php:76
+#: inc/Customizer_Settings/Fields/Header_Fields.php:40
+#: inc/Customizer_Settings/Fields/Header_Fields.php:58
+#: inc/Customizer_Settings/Fields/Header_Fields.php:77
+#: inc/Customizer_Settings/Fields/Header_Fields.php:95
+#: inc/Customizer_Settings/Fields/Sidebar_Fields.php:148
+#: inc/Customizer_Settings/Fields/Site_Performance.php:23
+#: inc/Customizer_Settings/Fields/Site_Performance.php:38
+#: inc/Customizer_Settings/Fields/Site_Performance.php:78
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:22
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:113
 msgid "Enable"
@@ -1157,29 +1160,29 @@ msgstr ""
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:168
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:23
 #: inc/Customizer_Settings/Fields/General_Fields.php:115
-#: inc/Customizer_Settings/Fields/Header_Fields.php:40
-#: inc/Customizer_Settings/Fields/Header_Fields.php:58
-#: inc/Customizer_Settings/Fields/Header_Fields.php:76
-#: inc/Customizer_Settings/Fields/Header_Fields.php:93
-#: inc/Customizer_Settings/Fields/Sidebar_Fields.php:148
-#: inc/Customizer_Settings/Fields/Site_Performance.php:23
-#: inc/Customizer_Settings/Fields/Site_Performance.php:37
-#: inc/Customizer_Settings/Fields/Site_Performance.php:77
+#: inc/Customizer_Settings/Fields/Header_Fields.php:41
+#: inc/Customizer_Settings/Fields/Header_Fields.php:59
+#: inc/Customizer_Settings/Fields/Header_Fields.php:78
+#: inc/Customizer_Settings/Fields/Header_Fields.php:96
+#: inc/Customizer_Settings/Fields/Sidebar_Fields.php:149
+#: inc/Customizer_Settings/Fields/Site_Performance.php:24
+#: inc/Customizer_Settings/Fields/Site_Performance.php:39
+#: inc/Customizer_Settings/Fields/Site_Performance.php:79
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:23
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:114
 msgid "Disable"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:131
-msgid "Display tags on blog layouts."
+msgid "Shows each post's tags in the blog and archive post lists."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:139
-msgid "Tags Style"
+msgid "Tag Style"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:144
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:248
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:244
 msgid "Default"
 msgstr ""
 
@@ -1192,7 +1195,7 @@ msgid "Show Edit Link"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:170
-msgid "Please remember that the results will be shown in the frontend."
+msgid "Adds an Edit link to each post. Only logged-in users who can edit the post see it."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:187
@@ -1208,30 +1211,29 @@ msgid "Image Overlay Color"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Blog_Fields.php:220
-msgid "Allow to add image overlay color on single post title layout one."
+msgid "Tint laid over the featured image when the title sits on the image (the first title layout)."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/BuddyPress_Fields.php:18
-msgid "Avatar Style"
+msgid "Round Avatars"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/BuddyPress_Fields.php:19
-msgid "Set the round style for member and group avatars."
+msgid "Shows member and group profile photos as circles. Turn off for square photos."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:18
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:18
-#: inc/Welcome/Component.php:824
-msgid "Customize Background"
+msgid "Use a Custom Background"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:32
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:32
-msgid "Background Control"
+msgid "Background Color and Image"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:77
-msgid "Add Content"
+msgid "Copyright Text"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:97
@@ -1242,111 +1244,114 @@ msgstr ""
 msgid "Displays a link to your Privacy Policy page (set under Settings > Privacy) beneath the copyright text."
 msgstr ""
 
+#: inc/Customizer_Settings/Fields/General_Fields.php:18
+#: inc/Welcome/Component.php:433
+msgid "Site Layout"
+msgstr ""
+
 #: inc/Customizer_Settings/Fields/General_Fields.php:22
-msgid "You can select wide or box layout based on your preference."
+msgid "Wide fills the whole screen. Boxed keeps the site inside a centered box with the page background around it."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:37
-msgid "Max Content Layout Width"
+#: inc/Welcome/Component.php:434
+msgid "Content Width"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:38
-msgid "Select the maximum content width for your website (px)"
+msgid "The widest the content area grows on large screens, in pixels."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:67
-#: inc/Welcome/Component.php:654
-msgid "Global Border Radius"
+#: inc/Welcome/Component.php:436
+msgid "Corner Roundness"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:68
-msgid "Set the content, various elements border radius for your website (px)"
+msgid "How rounded the corners of cards, boxes and other content blocks are, in pixels. Use 0 for square corners."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:80
-#: inc/Welcome/Component.php:659
-msgid "Buttons Border Radius"
+#: inc/Welcome/Component.php:437
+msgid "Button Corner Roundness"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:81
-msgid "Set the buttons border radius for your website (px)"
+msgid "How rounded button corners are, in pixels."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:93
-#: inc/Welcome/Component.php:664
-msgid "Form Border Radius"
+#: inc/Welcome/Component.php:438
+msgid "Form Field Corner Roundness"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:94
-msgid "Set the form elements (except textarea) border radius for your website (px)"
+msgid "How rounded the corners of form fields are, in pixels. Multi-line message boxes keep their own corners."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:109
-msgid "Show site loader"
+msgid "Show Site Loader"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:110
-msgid "Display a loading animation while the page is loading. Off by default — modern pages load fast enough that an extra animation usually adds perceived delay rather than helping."
+msgid "Shows a loading animation while each page loads. Off by default, because modern pages load fast and an extra animation can make the site feel slower."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:125
-msgid "Loader animation"
+msgid "Loader Animation"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:153
-msgid "Background color"
+#: inc/Welcome/Component.php:464
+msgid "Background Color"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:156
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:416
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:469
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:483
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:652
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:790
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:936
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:1028
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:413
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:466
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:480
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:650
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:788
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:934
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:1026
 msgid "Leave empty to follow the Theme Color."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:181
-msgid "Element color"
+msgid "Animation Color"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:182
-msgid "Color of the spinner, dots, or text. Ignored when using a logo."
+msgid "Color of the dots, spinner, pulse, bars or text. Not used by the Logo loader."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:209
-msgid "Loader text"
+msgid "Loader Text"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:210
-msgid "Used for the screen-reader announcement (aria-label). Visible on the screen for the \"Logo\" loader."
+msgid "Read out to screen reader users while the page loads. Also shown on screen under the Logo loader."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:212
-#: inc/extra.php:364
+#: inc/extra.php:427
 msgid "Loading"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:230
-msgid "Custom logo image"
+msgid "Loader Logo"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:231
-msgid "Upload an image to use as the loader. Falls back to the site logo when empty."
+msgid "Upload an image to use as the loader. Uses your site logo when empty."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:256
-msgid "Animation speed (seconds)"
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/General_Fields.php:290
-msgid "Login Page"
+msgid "Animation Speed (seconds)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:291
-msgid "You can redirect user to custom login page."
+msgid "The page the header Log in link opens. Leave empty to use the standard WordPress login page."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:303
@@ -1354,35 +1359,48 @@ msgid "Registration Page"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:304
-msgid "You can redirect user to custom registration page."
+msgid "The page the header Register link opens. Leave empty to use the standard WordPress registration page."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:316
-msgid "404"
+msgid "Page Not Found (404)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/General_Fields.php:317
-msgid "You can redirect user to custom 404 page."
+msgid "Visitors who open an address that does not exist see this page, and the response stays a 404 for search engines. Leave empty to show the theme 404 page."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Header_Fields.php:18
-msgid "Enable Sticky Header"
+#: inc/Welcome/Component.php:458
+msgid "Sticky Header"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Header_Fields.php:35
-msgid "Enable Search Icon"
+#: inc/Customizer_Settings/Fields/Header_Fields.php:19
+msgid "Keeps the header at the top of the screen while visitors scroll."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Header_Fields.php:53
-msgid "Enable Cart Icon"
+#: inc/Customizer_Settings/Fields/Header_Fields.php:36
+msgid "Show Search Icon"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Header_Fields.php:71
-msgid "Enable Login Link"
+#: inc/Customizer_Settings/Fields/Header_Fields.php:54
+msgid "Show Cart Icon"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Header_Fields.php:88
-msgid "Enable Register Link"
+#: inc/Customizer_Settings/Fields/Header_Fields.php:72
+msgid "Show Log In Link"
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Header_Fields.php:73
+msgid "Shown to logged-out visitors only."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Header_Fields.php:90
+msgid "Show Register Link"
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Header_Fields.php:91
+msgid "Shown to logged-out visitors when registration is open on your site."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Sidebar_Fields.php:18
@@ -1414,391 +1432,383 @@ msgid "WooCommerce Sidebar Layout"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Sidebar_Fields.php:143
-#: inc/Welcome/Component.php:969
+#: inc/Welcome/Component.php:505
 msgid "Sticky Sidebar"
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Sidebar_Fields.php:144
+msgid "Keeps the sidebar in view while visitors scroll long pages."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Site_Performance.php:18
 msgid "Load Google Fonts Locally"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Site_Performance.php:32
+#: inc/Customizer_Settings/Fields/Site_Performance.php:19
+msgid "Saves the Google Fonts you picked on your own site and serves them from there instead of from Google."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Site_Performance.php:33
 msgid "Preload Local Fonts"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Site_Performance.php:53
-msgid "Flush Local Fonts Cache"
+#: inc/Customizer_Settings/Fields/Site_Performance.php:34
+msgid "Asks the browser to fetch the font files early, so text shows in the right font sooner."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Site_Performance.php:54
-msgid "Click the button to reset the local fonts cache."
+#: inc/Customizer_Settings/Fields/Site_Performance.php:55
+msgid "Local Font Files"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Site_Performance.php:71
+#: inc/Customizer_Settings/Fields/Site_Performance.php:56
+msgid "Click Flush Local Font Files to delete the font copies saved on your site so they download again. Use it after changing fonts if text still shows the old font."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Site_Performance.php:73
 msgid "Load Font Awesome"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Site_Performance.php:72
+#: inc/Customizer_Settings/Fields/Site_Performance.php:74
 msgid "The theme draws its own icons without Font Awesome. Keep this on if a plugin on your site prints Font Awesome icons (many BuddyPress add-ons do); turn it off to save the download when none does."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Skin_Fields.php:121
-msgid "Mode & Master"
+msgid "Color Mode and Presets"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Skin_Fields.php:122
-msgid "Color mode and the master switch for custom colors"
+msgid "Light or dark look, a starting preset, and the switch for your own colors"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Skin_Fields.php:136
-msgid "Color mode"
+msgid "Color Mode"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Skin_Fields.php:137
-msgid "Default look for new visitors."
+msgid "The look visitors see first. With the Light/Dark toggle hidden, everyone sees this look."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:138
-msgid "Light or Dark keeps the site on one look for everyone."
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:143
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:142
 msgid "Light"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:144
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:254
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:143
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:250
 msgid "Dark"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:163
-msgid "Show color-mode toggle"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:162
+msgid "Show Light/Dark Toggle"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:164
-msgid "Let visitors switch the look."
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:167
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:165
 msgid "Adds a sun and moon button so visitors can pick Light or Dark. Turn off to keep the look you set above."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:172
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:170
 msgid "Show"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:173
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:171
 msgid "Hide"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:183
-msgid "Toggle position"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:181
+msgid "Toggle Position"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:184
-msgid "Where the button appears."
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:182
+msgid "Header puts the button next to the header icons. Mobile Menu shows it only inside the mobile menu. Both shows it in each."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:185
-msgid "Header places it next to the menu icons. Mobile shows it only in the mobile menu. Both shows it in each."
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:188
+msgid "Mobile Menu"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:190
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:350
-#: inc/Welcome/Component.php:744
-msgid "Header"
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:191
-msgid "Mobile"
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:192
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:189
 msgid "Both"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:219
-msgid "Style preset"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:216
+msgid "Style Preset"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:220
-msgid "Pick a ready-made starting look."
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:217
+msgid "Pick a ready-made starting look. It replaces the colors below with its palette, and its buttons and links follow the Theme Color. Colors you change after picking a preset stay as you set them."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:221
-msgid "Picking a preset replaces the colors below with its palette. Its brand colors (buttons, links, hovers) follow the Theme Color, so changing the Theme Color later updates them too. Colors you change after picking a preset stay as you set them."
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:253
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:249
 msgid "Cool"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:256
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:252
 msgid "Minimal"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:257
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:253
 msgid "Monochrome"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:258
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:254
 msgid "Pastel"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:259
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:255
 msgid "Vibrant"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:260
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:256
 msgid "Warm"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:277
-msgid "Set Custom Colors"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:273
+#: inc/Welcome/Component.php:480
+msgid "Use Custom Colors"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:311
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:274
+msgid "Turn off to ignore the colors below and use the preset or theme colors."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:308
 msgid "Brand"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:312
-msgid "Primary accent used across links, buttons, and highlights"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:309
+msgid "Main accent color for links, buttons and highlights"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:322
-#: inc/Welcome/Component.php:859
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:319
+#: inc/Welcome/Component.php:482
 msgid "Theme Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:351
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:348
 msgid "Logo, navigation, and the top of every page"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:366
-msgid "Header surface"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:363
+msgid "Header background"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:374
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:371
 msgid "Header Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:392
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:389
 msgid "Site title"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:400
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:397
 msgid "Site Title Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:413
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:410
 msgid "Site Title Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:427
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:424
 msgid "Site Tagline Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:453
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:450
 msgid "Menu Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:466
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:463
 msgid "Menu Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:480
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:477
 msgid "Menu Active Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:496
-msgid "Subheader Title Color"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:493
+msgid "Sub Header Title Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:525
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:522
 msgid "Surfaces"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:526
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:523
 msgid "Background colors for the page, content area, and cards"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:536
-#: inc/Welcome/Component.php:854
-msgid "Body Background Color"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:533
+msgid "Page Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:549
-msgid "Content Background Color"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:546
+msgid "Boxed Layout Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:550
-msgid "Note: This setting will only be used if the box layout is selected."
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:547
+msgid "Background inside the centered box. Used only with the Boxed site layout."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:573
-msgid "Box Background Color"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:570
+msgid "Card Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:586
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:571
+msgid "Background of posts, widgets and other content cards."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:584
 msgid "Secondary Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:587
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:585
 msgid "A subtle background for secondary areas: forum and form panels, code blocks, editor toolbars and selected list items."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:612
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:610
 msgid "Text & Links"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:613
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:611
 msgid "Body text and inline link colors"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:623
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:621
 msgid "Body Text Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:636
-#: inc/Welcome/Component.php:864
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:634
+#: inc/Welcome/Component.php:483
 msgid "Link Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:649
-msgid "Link Hover"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:647
+msgid "Link Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:676
-msgid "H1 through H6 — section titles across posts, pages, and widgets"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:674
+msgid "H1 through H6: section titles across posts, pages and widgets"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:686
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:684
 msgid "H1 Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:699
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:697
 msgid "H2 Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:712
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:710
 msgid "H3 Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:725
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:723
 msgid "H4 Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:738
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:736
 msgid "H5 Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:751
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:749
 msgid "H6 Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:776
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:774
 msgid "Buttons"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:777
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:775
 msgid "Background, text, and border in default and hover states"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:787
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:785
 msgid "Button Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:801
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:799
 msgid "Button Background Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:804
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:846
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:860
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:802
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:844
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:858
 msgid "Leave empty to follow the button color."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:815
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:813
 msgid "Button Text Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:818
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:832
-msgid "Leave empty to pick a readable colour automatically."
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:816
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:830
+msgid "Leave empty to pick a readable color automatically."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:829
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:827
 msgid "Button Text Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:843
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:841
 msgid "Button Border Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:857
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:855
 msgid "Button Border Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:884
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:882
 msgid "Widget area at the bottom of every page"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:894
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:892
 msgid "Footer Title Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:907
-msgid "Footer Content Color"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:905
+msgid "Footer Text Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:920
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:918
 msgid "Footer Link Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:933
-msgid "Footer Link Hover"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:931
+msgid "Footer Link Hover Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:962
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:960
 msgid "Copyright"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:963
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:961
 msgid "Copyright bar shown below the footer widgets"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:973
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:971
 msgid "Copyright Background Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:986
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:984
 msgid "Copyright Border Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:999
-msgid "Copyright Content Color"
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:997
+msgid "Copyright Text Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:1012
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:1010
 msgid "Copyright Link Color"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/Skin_Fields.php:1025
+#: inc/Customizer_Settings/Fields/Skin_Fields.php:1023
 msgid "Copyright Link Hover Color"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:80
-#: inc/Welcome/Component.php:829
-msgid "Content Typography"
+msgid "Title and Breadcrumb Font"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Sub_Header_Fields.php:109
-msgid "Site Breadcrumbs"
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Typography_Fields.php:18
-#: inc/Welcome/Component.php:699
-msgid "Site Title Settings"
+msgid "Show Breadcrumbs"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:32
@@ -1812,190 +1822,201 @@ msgstr ""
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:282
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:312
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:342
-msgid "We recommend using font size in pixels (px)"
+msgid "Tip: set font sizes in pixels (px)."
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:52
-msgid "Site Tagline Settings"
+msgid "Site Tagline"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:85
-msgid "H1 Tag Settings"
+msgid "Heading 1 (H1)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:115
-msgid "H2 Tag Settings"
+msgid "Heading 2 (H2)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:145
-msgid "H3 Tag Settings"
+msgid "Heading 3 (H3)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:175
-msgid "H4 Tag Settings"
+msgid "Heading 4 (H4)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:205
-msgid "H5 Tag Settings"
+msgid "Heading 5 (H5)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:235
-msgid "H6 Tag Settings"
+msgid "Heading 6 (H6)"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:268
-msgid "Menu Settings"
+msgid "Main Menu"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/Typography_Fields.php:298
-msgid "Sub Menu Settings"
-msgstr ""
-
-#: inc/Customizer_Settings/Fields/Typography_Fields.php:328
-msgid "Body Text"
+msgid "Dropdown Menu"
 msgstr ""
 
 #: inc/Customizer_Settings/Fields/WP_Login_Fields.php:18
-#: inc/Welcome/Component.php:979
-msgid "Customize Your Logo Section"
+msgid "Customize the Login Page"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:32
-msgid "Hide Logo"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:19
+msgid "Change the logo and browser tab title on the WordPress login screen."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:53
-msgid "Custom Logo"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:33
+msgid "Hide the Login Logo"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:77
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:54
+msgid "Login Logo"
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:55
+msgid "Replaces the WordPress logo on the login screen."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:79
 msgid "Logo Width"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:78
-msgid "Select the logo width (px)"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:80
+msgid "Width of your login logo, in pixels."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:102
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:104
 msgid "Logo Height"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:103
-msgid "Select the logo height (px)"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:105
+msgid "Height of your login logo, in pixels."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:127
-msgid "Logo Space Bottom"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:129
+msgid "Space Below Logo"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:128
-msgid "Select the logo bottom spacing (px)"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:130
+msgid "Space between your login logo and the login form, in pixels."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:152
-msgid "Logo URL"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:154
+msgid "Logo Link"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:176
-msgid "Logo Title"
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:155
+msgid "Where the login logo takes visitors when clicked. Leave empty to link to your homepage."
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:200
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:179
+msgid "Logo Text"
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:180
+msgid "Text read out by screen readers for the login logo link. Leave empty to use your site name."
+msgstr ""
+
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:204
 msgid "Login Page Title"
 msgstr ""
 
-#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:201
-msgid "Login page title that is shown on WordPress login page."
+#: inc/Customizer_Settings/Fields/WP_Login_Fields.php:205
+msgid "Text shown in the browser tab on the login page. Leave empty to use the standard title."
 msgstr ""
 
-#: inc/Custom_Logo/Component.php:100
+#: inc/Custom_Logo/Component.php:102
 msgid "Dark Mode Logo"
 msgstr ""
 
-#: inc/Custom_Logo/Component.php:101
+#: inc/Custom_Logo/Component.php:103
 msgid "Logo shown when the theme is in dark mode. Falls back to the standard logo if empty."
 msgstr ""
 
-#: inc/Editor/Component.php:65
-#: inc/Nav_Menus/Component.php:71
+#: inc/Editor/Component.php:67
+#: inc/Nav_Menus/Component.php:73
 msgid "Primary"
 msgstr ""
 
-#: inc/Editor/Component.php:70
+#: inc/Editor/Component.php:72
 msgid "Secondary"
 msgstr ""
 
-#: inc/Editor/Component.php:75
+#: inc/Editor/Component.php:77
 msgid "Red"
 msgstr ""
 
-#: inc/Editor/Component.php:80
+#: inc/Editor/Component.php:82
 msgid "Green"
 msgstr ""
 
-#: inc/Editor/Component.php:85
+#: inc/Editor/Component.php:87
 msgid "Blue"
 msgstr ""
 
-#: inc/Editor/Component.php:90
+#: inc/Editor/Component.php:92
 msgid "Yellow"
 msgstr ""
 
-#: inc/Editor/Component.php:95
+#: inc/Editor/Component.php:97
 msgid "Black"
 msgstr ""
 
-#: inc/Editor/Component.php:100
+#: inc/Editor/Component.php:102
 msgid "Grey"
 msgstr ""
 
-#: inc/Editor/Component.php:105
+#: inc/Editor/Component.php:107
 msgid "White"
 msgstr ""
 
-#: inc/Editor/Component.php:110
+#: inc/Editor/Component.php:112
 msgid "Dusty daylight"
 msgstr ""
 
-#: inc/Editor/Component.php:115
+#: inc/Editor/Component.php:117
 msgid "Dusty sun"
 msgstr ""
 
-#: inc/Editor/Component.php:132
+#: inc/Editor/Component.php:134
 msgid "Small"
 msgstr ""
 
-#: inc/Editor/Component.php:133
+#: inc/Editor/Component.php:135
 msgid "S"
 msgstr ""
 
-#: inc/Editor/Component.php:138
+#: inc/Editor/Component.php:140
 msgid "Medium"
 msgstr ""
 
-#: inc/Editor/Component.php:139
+#: inc/Editor/Component.php:141
 msgid "M"
 msgstr ""
 
-#: inc/Editor/Component.php:144
+#: inc/Editor/Component.php:146
 msgid "Large"
 msgstr ""
 
-#: inc/Editor/Component.php:145
+#: inc/Editor/Component.php:147
 msgid "L"
 msgstr ""
 
-#: inc/Editor/Component.php:150
+#: inc/Editor/Component.php:152
 msgid "Larger"
 msgstr ""
 
-#: inc/Editor/Component.php:151
+#: inc/Editor/Component.php:153
 msgid "XL"
 msgstr ""
 
 #. translators: %s: Post title.
 #. translators: %s: Name of current post. Only visible to screen readers
-#: inc/Excerpts/Component.php:44
+#: inc/Excerpts/Component.php:46
 #: template-parts/content-bbpress.php:23
 #: template-parts/content-buddypress.php:23
 #: template-parts/content/entry-full-width.php:42
@@ -2004,164 +2025,164 @@ msgstr ""
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr ""
 
-#: inc/extra.php:446
+#: inc/extra.php:509
 msgid "Search"
 msgstr ""
 
-#: inc/extra.php:491
+#: inc/extra.php:554
 msgid "Copyright &copy; [current_year] [site_title] | Powered by [theme_author]"
 msgstr ""
 
-#: inc/extra.php:524
+#: inc/extra.php:587
 msgid "BuddyX WordPress Theme"
 msgstr ""
 
-#: inc/extra.php:692
+#: inc/extra.php:749
 msgid "Post Settings"
 msgstr ""
 
-#: inc/extra.php:701
+#: inc/extra.php:758
 msgid "Post Format Settings"
 msgstr ""
 
-#: inc/extra.php:726
+#: inc/extra.php:783
 msgid "Overwrite Title Customizer settings"
 msgstr ""
 
-#: inc/extra.php:731
+#: inc/extra.php:788
 msgid "Title Style"
 msgstr ""
 
-#: inc/extra.php:737
+#: inc/extra.php:794
 msgid "Title over featured image"
 msgstr ""
 
-#: inc/extra.php:743
+#: inc/extra.php:800
 msgid "Title overlapping featured image"
 msgstr ""
 
-#: inc/extra.php:749
+#: inc/extra.php:806
 msgid "Title above featured image"
 msgstr ""
 
-#: inc/extra.php:755
+#: inc/extra.php:812
 msgid "Title below featured image"
 msgstr ""
 
-#: inc/extra.php:788
+#: inc/extra.php:845
 msgid "Enter Youtube, Vimeo and etc video url."
 msgstr ""
 
-#: inc/extra.php:791
+#: inc/extra.php:848
 msgid "Video URL"
 msgstr ""
 
-#: inc/extra.php:794
-#: inc/extra.php:807
-#: inc/extra.php:1036
+#: inc/extra.php:851
+#: inc/extra.php:864
+#: inc/extra.php:1093
 msgid "Add Media"
 msgstr ""
 
-#: inc/extra.php:801
+#: inc/extra.php:858
 msgid "Enter audio url."
 msgstr ""
 
-#: inc/extra.php:804
+#: inc/extra.php:861
 msgid "Audio URL"
 msgstr ""
 
-#: inc/extra.php:814
+#: inc/extra.php:871
 msgid "Input your quote."
 msgstr ""
 
-#: inc/extra.php:817
+#: inc/extra.php:874
 msgid "Quote Text"
 msgstr ""
 
-#: inc/extra.php:823
+#: inc/extra.php:880
 msgid "Quote Author"
 msgstr ""
 
-#: inc/extra.php:830
+#: inc/extra.php:887
 msgid "Input your link."
 msgstr ""
 
-#: inc/extra.php:833
+#: inc/extra.php:890
 msgid "Link Title"
 msgstr ""
 
-#: inc/extra.php:839
+#: inc/extra.php:896
 msgid "Link URL"
 msgstr ""
 
-#: inc/extra.php:846
+#: inc/extra.php:903
 msgid "To create a gallery, upload your images and then select \"Uploaded to this post\" from the dropdown (in the media popup) to see images attached to this post. You can drag to re-order or delete them there."
 msgstr ""
 
-#: inc/extra.php:868
-#: inc/extra.php:975
+#: inc/extra.php:925
+#: inc/extra.php:1032
 msgid "Delete image"
 msgstr ""
 
-#: inc/extra.php:882
-#: inc/extra.php:952
+#: inc/extra.php:939
+#: inc/extra.php:1009
 msgid "Add images gallery"
 msgstr ""
 
-#: inc/extra.php:954
+#: inc/extra.php:1011
 msgid "Add to gallery"
 msgstr ""
 
-#: inc/extra.php:1038
+#: inc/extra.php:1095
 msgid "Add to Media"
 msgstr ""
 
-#: inc/extra.php:1240
-#: inc/extra.php:1279
+#: inc/extra.php:1297
+#: inc/extra.php:1336
 msgid "&hellip;"
 msgstr ""
 
-#: inc/extra.php:1281
+#: inc/extra.php:1338
 msgid " Read more"
 msgstr ""
 
-#: inc/Fonts/Component.php:132
+#: inc/Fonts/Component.php:134
 msgid "Modern Stacks"
 msgstr ""
 
-#: inc/Fonts/Component.php:133
+#: inc/Fonts/Component.php:135
 msgid "A collection of modern system fonts."
 msgstr ""
 
-#: inc/Fonts/Component.php:139
+#: inc/Fonts/Component.php:141
 msgid "System UI"
 msgstr ""
 
-#: inc/Fonts/Component.php:147
+#: inc/Fonts/Component.php:149
 msgid "Transitional"
 msgstr ""
 
-#: inc/Fonts/Component.php:155
+#: inc/Fonts/Component.php:157
 msgid "Monospace Slab Serif"
 msgstr ""
 
-#: inc/Fonts/Component.php:163
+#: inc/Fonts/Component.php:165
 msgid "Handwritten"
 msgstr ""
 
-#: inc/Fonts/Component.php:170
+#: inc/Fonts/Component.php:172
 msgid "Handwriting"
 msgstr ""
 
-#: inc/Fonts/Component.php:174
+#: inc/Fonts/Component.php:176
 msgid "Monospace"
 msgstr ""
 
-#: inc/Fonts/Component.php:178
+#: inc/Fonts/Component.php:180
 msgid "Sans Serif"
 msgstr ""
 
-#: inc/Fonts/Component.php:182
+#: inc/Fonts/Component.php:184
 msgid "Serif"
 msgstr ""
 
@@ -2169,1187 +2190,1355 @@ msgstr ""
 msgid "Log In"
 msgstr ""
 
-#: inc/Nav_Menus/Component.php:76
+#: inc/Nav_Menus/Component.php:78
 msgid "User Menu"
 msgstr ""
 
 #. translators: %s: JS handle
-#: inc/Scripts/Component.php:151
+#: inc/Scripts/Component.php:153
 #, php-format
 msgid "Invalid theme JS handle: %s"
 msgstr ""
 
+#: inc/Scripts/Component.php:199
+msgid "Previous"
+msgstr ""
+
+#: inc/Scripts/Component.php:200
+msgid "Next"
+msgstr ""
+
+#: inc/Sidebars/Component.php:79
+msgid "Search…"
+msgstr ""
+
 #. Template Name of the theme
-#: inc/Sidebars/Component.php:109
-#: inc/Welcome/Component.php:939
+#: inc/Sidebars/Component.php:129
+#: inc/Welcome/Component.php:499
 msgid "Right Sidebar"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/Sidebars/Component.php:110
-#: inc/Welcome/Component.php:934
+#: inc/Sidebars/Component.php:130
+#: inc/Welcome/Component.php:498
 msgid "Left Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:115
+#: inc/Sidebars/Component.php:135
 msgid "Community Left Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:116
+#: inc/Sidebars/Component.php:136
 msgid "Activity Directory Right Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:117
+#: inc/Sidebars/Component.php:137
 msgid "Members Directory Right Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:118
+#: inc/Sidebars/Component.php:138
 msgid "Groups Directory Right Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:119
+#: inc/Sidebars/Component.php:139
 msgid "Members Single Profile Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:120
+#: inc/Sidebars/Component.php:140
 msgid "Members Single User Activity"
 msgstr ""
 
-#: inc/Sidebars/Component.php:121
+#: inc/Sidebars/Component.php:141
 msgid "Groups Single Group Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:122
+#: inc/Sidebars/Component.php:142
 msgid "Groups Single Group Activity"
 msgstr ""
 
-#: inc/Sidebars/Component.php:128
+#: inc/Sidebars/Component.php:148
 msgid "bbPress Left Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:129
+#: inc/Sidebars/Component.php:149
 msgid "bbPress Right Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:135
+#: inc/Sidebars/Component.php:155
 msgid "WooCommerce Left Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:136
+#: inc/Sidebars/Component.php:156
 msgid "WooCommerce Right Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:142
+#: inc/Sidebars/Component.php:162
 msgid "Single Product Left Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:143
+#: inc/Sidebars/Component.php:163
 msgid "Single Product Right Sidebar"
 msgstr ""
 
-#: inc/Sidebars/Component.php:149
+#: inc/Sidebars/Component.php:169
 msgid "Footer 1"
 msgstr ""
 
-#: inc/Sidebars/Component.php:150
+#: inc/Sidebars/Component.php:170
 msgid "Footer 2"
 msgstr ""
 
-#: inc/Sidebars/Component.php:151
+#: inc/Sidebars/Component.php:171
 msgid "Footer 3"
 msgstr ""
 
-#: inc/Sidebars/Component.php:152
+#: inc/Sidebars/Component.php:172
 msgid "Footer 4"
 msgstr ""
 
-#: inc/Sidebars/Component.php:161
+#: inc/Sidebars/Component.php:181
 msgid "Add widgets here."
 msgstr ""
 
-#: inc/Sidebars/Component.php:447
+#: inc/Sidebars/Component.php:472
 msgid "Who's Online"
 msgstr ""
 
-#: inc/Sidebars/Component.php:454
+#: inc/Sidebars/Component.php:479
 msgid "Recently Active Members"
 msgstr ""
 
-#: inc/Sidebars/Component.php:463
+#: inc/Sidebars/Component.php:488
 msgid "Popular Groups"
 msgstr ""
 
-#: inc/Sidebars/Component.php:471
+#: inc/Sidebars/Component.php:496
 msgid "Newest Groups"
 msgstr ""
 
-#: inc/Starter_Content/Component.php:113
-msgid "About"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:126
-msgid "Services"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:138
-msgid "Pricing"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:149
-msgid "Journal"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:154
-msgid "FAQ"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:165
-msgid "Contact"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:190
-msgid "Get in touch"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:191
-msgid "We read every message. Tell us about your project, your timeline, and what would make this collaboration successful."
-msgstr ""
-
-#: inc/Starter_Content/Component.php:192
-msgid "Email us"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:254
-msgid "Want to start with a BuddyX demo site?"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:255
-msgid "Creates 7 demo pages (Home, About, Services, Pricing, Journal, FAQ, Contact) using the theme's built-in patterns. You can edit or delete any of it afterward."
-msgstr ""
-
-#: inc/Starter_Content/Component.php:257
-msgid "A community plugin is active, so your current menu and home page stay as they are."
-msgstr ""
-
-#: inc/Starter_Content/Component.php:259
-msgid "It also sets the first one as your home page and adds a primary navigation menu."
-msgstr ""
-
-#: inc/Starter_Content/Component.php:262
-msgid "Set up demo site"
-msgstr ""
-
-#: inc/Starter_Content/Component.php:263
-msgid "No thanks"
-msgstr ""
-
-#. translators: %d: number of demo pages created.
-#: inc/Starter_Content/Component.php:296
-#, php-format
-msgid "Demo site ready: %d page created."
-msgid_plural "Demo site ready: %d pages created."
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/Starter_Content/Component.php:307
-#: inc/Starter_Content/Component.php:333
-msgid "You do not have permission to do this."
-msgstr ""
-
-#: inc/Starter_Content/Component.php:395
-msgid "Primary Menu"
-msgstr ""
-
-#: inc/Styles/Component.php:101
+#: inc/Styles/Component.php:103
 msgid "Template stylesheets are always printed by the templates that use them, with or without AMP, so this filter no longer changes anything. Use the buddyx_css_files filter to change a stylesheet."
 msgstr ""
 
 #. translators: %s: stylesheet handle
-#: inc/Styles/Component.php:432
+#: inc/Styles/Component.php:434
 #, php-format
 msgid "Invalid theme stylesheet handle: %s"
 msgstr ""
 
 #. translators: 1: classname/type of the variable, 2: interface name
-#: inc/Template_Tags.php:89
+#: inc/Template_Tags.php:91
 #, php-format
 msgid "The theme templating component %1$s does not implement the %2$s interface."
 msgstr ""
 
 #. translators: %s: template tag name
-#: inc/Template_Tags.php:116
+#: inc/Template_Tags.php:118
 #, php-format
 msgid "The template tag %s does not exist."
 msgstr ""
 
 #. translators: 1: template tag method name, 2: component class name
-#: inc/Template_Tags.php:145
+#: inc/Template_Tags.php:147
 #, php-format
 msgid "The template tag method %1$s registered by theme component %2$s must either be a callable or an array."
 msgstr ""
 
 #. translators: 1: template tag method name, 2: component class name
-#: inc/Template_Tags.php:156
+#: inc/Template_Tags.php:158
 #, php-format
 msgid "The template tag method %1$s registered by theme component %2$s conflicts with an already registered template tag of the same name."
 msgstr ""
 
-#: inc/Template_Tags.php:237
+#: inc/Template_Tags.php:239
 msgid "WordPress filesystem is not initialized properly."
 msgstr ""
 
 #. translators: %s: asset file path
-#: inc/Template_Tags.php:246
+#: inc/Template_Tags.php:248
 #, php-format
 msgid "Error reading asset file: %s"
 msgstr ""
 
 #. translators: %s: error message
-#: inc/Template_Tags.php:256
+#: inc/Template_Tags.php:258
 #, php-format
 msgid "Failed to get asset contents: %s"
 msgstr ""
 
 #. translators: 1: classname/type of the variable, 2: interface name
-#: inc/Theme.php:57
+#: inc/Theme.php:59
 #, php-format
 msgid "The theme component %1$s does not implement the %2$s interface."
 msgstr ""
 
 #. translators: %s: slug
-#: inc/Theme.php:120
+#: inc/Theme.php:122
 #, php-format
 msgid "No theme component with the slug %s exists."
 msgstr ""
 
-#: inc/Welcome/Component.php:48
-#: inc/Welcome/Component.php:49
-#: inc/Welcome/Component.php:247
+#: inc/Welcome/Component.php:111
+#: inc/Welcome/Component.php:112
+#: inc/Welcome/Component.php:1236
 msgid "Getting Started"
 msgstr ""
 
-#: inc/Welcome/Component.php:148
-msgid "Welcome to BuddyX Theme"
-msgstr ""
-
-#: inc/Welcome/Component.php:150
-msgid "Version"
-msgstr ""
-
-#: inc/Welcome/Component.php:154
-msgid "Thank you for choosing the BuddyX Theme! Below you will find information on how to set up the theme and start using it."
-msgstr ""
-
-#: inc/Welcome/Component.php:156
-msgid "Open Customizer"
-msgstr ""
-
-#: inc/Welcome/Component.php:166
-msgid "Getting Started sections"
-msgstr ""
-
-#: inc/Welcome/Component.php:167
-msgid "Dashboard"
-msgstr ""
-
-#: inc/Welcome/Component.php:168
-#: inc/Welcome/Component.php:489
-#: inc/Welcome/Component.php:571
-msgid "Get BuddyX Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:169
-msgid "Community Addons"
-msgstr ""
-
-#: inc/Welcome/Component.php:171
-msgid "tab1"
-msgstr ""
-
-#: inc/Welcome/Component.php:178
-msgid "Customizer Settings"
-msgstr ""
-
-#: inc/Welcome/Component.php:179
-msgid "Go to Customizer"
-msgstr ""
-
-#: inc/Welcome/Component.php:186
-msgid "Upload Logo"
-msgstr ""
-
-#: inc/Welcome/Component.php:191
-msgid "Set Colors"
-msgstr ""
-
-#: inc/Welcome/Component.php:201
-msgid "Set Typography"
-msgstr ""
-
-#: inc/Welcome/Component.php:206
-#: inc/Welcome/Component.php:759
-msgid "Header Layout"
-msgstr ""
-
-#: inc/Welcome/Component.php:238
-msgid "Documentation"
-msgstr ""
-
-#: inc/Welcome/Component.php:239
-msgid "Browse all documentation"
-msgstr ""
-
-#: inc/Welcome/Component.php:241
-msgid "Step-by-step guides for setting up, customizing, and extending your BuddyX site. Jump straight to a topic below."
-msgstr ""
-
-#: inc/Welcome/Component.php:252
-msgid "Customizing"
-msgstr ""
-
-#: inc/Welcome/Component.php:257
-msgid "Skin & Colors"
-msgstr ""
-
-#: inc/Welcome/Component.php:262
-msgid "Blocks & Patterns"
-msgstr ""
-
-#: inc/Welcome/Component.php:267
-#: inc/Welcome/Component.php:1019
-#: inc/Welcome/Component.php:1115
-msgid "BuddyPress"
-msgstr ""
-
-#: inc/Welcome/Component.php:272
-#: inc/Welcome/Component.php:1085
-#: inc/Welcome/Component.php:1125
-msgid "WooCommerce"
-msgstr ""
-
-#: inc/Welcome/Component.php:277
-msgid "Developer"
-msgstr ""
-
-#: inc/Welcome/Component.php:282
-msgid "FAQ & Support"
-msgstr ""
-
-#: inc/Welcome/Component.php:311
-msgid "Free companion plugin"
-msgstr ""
-
-#: inc/Welcome/Component.php:312
-msgid "Wbcom Essential"
-msgstr ""
-
-#: inc/Welcome/Component.php:313
-msgid "Ready-to-use blocks and patterns that inherit your BuddyX colors automatically. Build landing pages and community layouts fast, no page builder required."
-msgstr ""
-
-#: inc/Welcome/Component.php:315
-msgid "Gutenberg blocks"
-msgstr ""
-
-#: inc/Welcome/Component.php:316
-msgid "Elementor widgets"
-msgstr ""
-
-#: inc/Welcome/Component.php:317
-msgid "BuddyPress blocks"
-msgstr ""
-
-#: inc/Welcome/Component.php:318
-msgid "Blocks inherit your theme colors"
-msgstr ""
-
-#: inc/Welcome/Component.php:320
-msgid "Get Wbcom Essential"
-msgstr ""
-
-#: inc/Welcome/Component.php:327
-msgid "Part of the Wbcom Community Family"
-msgstr ""
-
-#: inc/Welcome/Component.php:328
-msgid "Explore all"
-msgstr ""
-
-#: inc/Welcome/Component.php:330
-msgid "Social, gamification, discussions, courses, messaging, listings, and jobs. Every plugin works on its own, and the family keeps growing."
-msgstr ""
-
-#: inc/Welcome/Component.php:337
+#: inc/Welcome/Component.php:249
 msgid "BuddyNext"
 msgstr ""
 
-#: inc/Welcome/Component.php:338
-msgid "A modern, faster alternative to BuddyPress and BuddyBoss - profiles, activity feeds, Spaces, and messaging."
+#: inc/Welcome/Component.php:250
+msgid "Community engine: profiles, activity feeds, Spaces and messaging."
 msgstr ""
 
-#: inc/Welcome/Component.php:345
-msgid "WB Gamification"
-msgstr ""
-
-#: inc/Welcome/Component.php:346
-msgid "Points, badges, levels, and leaderboards for any activity on your site."
-msgstr ""
-
-#: inc/Welcome/Component.php:352
+#: inc/Welcome/Component.php:256
 msgid "Jetonomy"
 msgstr ""
 
-#: inc/Welcome/Component.php:353
-msgid "Structured discussions: forums, threaded Q&A, an ideas roadmap, and polls."
+#: inc/Welcome/Component.php:257
+msgid "Forums, threaded Q&A, an ideas roadmap and polls."
 msgstr ""
 
-#: inc/Welcome/Component.php:359
-msgid "Learnomy"
+#: inc/Welcome/Component.php:263
+msgid "WB Gamification"
 msgstr ""
 
-#: inc/Welcome/Component.php:360
-msgid "A full LMS: courses, lessons, quizzes, certificates, and paid enrollments."
+#: inc/Welcome/Component.php:264
+msgid "Points, badges, levels and leaderboards for any activity."
 msgstr ""
 
-#: inc/Welcome/Component.php:366
+#: inc/Welcome/Component.php:270
 msgid "MediaVerse"
 msgstr ""
 
-#: inc/Welcome/Component.php:367
+#: inc/Welcome/Component.php:271
 msgid "Media albums and galleries for your members."
 msgstr ""
 
-#: inc/Welcome/Component.php:373
+#: inc/Welcome/Component.php:277
+msgid "Learnomy"
+msgstr ""
+
+#: inc/Welcome/Component.php:278
+msgid "A full LMS: courses, lessons, quizzes, certificates and paid enrollments."
+msgstr ""
+
+#: inc/Welcome/Component.php:284
 msgid "Eventonomy"
 msgstr ""
 
-#: inc/Welcome/Component.php:374
-msgid "An events platform: RSVPs, paid ticketing, venues, and QR check-in."
+#: inc/Welcome/Component.php:285
+msgid "Events with RSVPs, paid ticketing, venues and QR check-in."
 msgstr ""
 
-#: inc/Welcome/Component.php:380
+#: inc/Welcome/Component.php:291
 msgid "WP Career Board"
 msgstr ""
 
-#: inc/Welcome/Component.php:381
-msgid "A job board: listings, company profiles, resumes, and applications."
+#: inc/Welcome/Component.php:292
+msgid "A job board: listings, company profiles, resumes and applications."
 msgstr ""
 
-#: inc/Welcome/Component.php:387
+#: inc/Welcome/Component.php:298
 msgid "WP Sell Services"
 msgstr ""
 
-#: inc/Welcome/Component.php:388
-msgid "A freelance services marketplace: vendor storefronts, orders, and payouts."
+#: inc/Welcome/Component.php:299
+msgid "A freelance services marketplace: storefronts, orders and payouts."
 msgstr ""
 
-#: inc/Welcome/Component.php:394
+#: inc/Welcome/Component.php:305
 msgid "Listora"
 msgstr ""
 
-#: inc/Welcome/Component.php:395
-msgid "A directory: member listings, claims, reviews, and monetization."
+#: inc/Welcome/Component.php:306
+msgid "A directory: member listings, claims, reviews and monetization."
 msgstr ""
 
-#: inc/Welcome/Component.php:439
-msgid "Active"
+#: inc/Welcome/Component.php:322
+#: inc/Welcome/Component.php:1258
+msgid "Wbcom Essential"
 msgstr ""
 
-#: inc/Welcome/Component.php:446
-#: inc/Welcome/Component.php:1387
+#: inc/Welcome/Component.php:323
+msgid "Ready-made blocks and patterns that use your BuddyX colors."
+msgstr ""
+
+#: inc/Welcome/Component.php:329
+#: inc/Welcome/Component.php:1259
+msgid "Wbcom Demo Installer"
+msgstr ""
+
+#: inc/Welcome/Component.php:330
+msgid "Builds a full demo site with sample members in one click."
+msgstr ""
+
+#: inc/Welcome/Component.php:352
+msgid "your network administrator"
+msgstr ""
+
+#: inc/Welcome/Component.php:352
+msgid "a site administrator"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: inc/Welcome/Component.php:364
+#, php-format
+msgid "Open %s"
+msgstr ""
+
+#: inc/Welcome/Component.php:370
 msgid "View plugin"
 msgstr ""
 
-#: inc/Welcome/Component.php:451
-msgid "Live demo"
+#. translators: %s: plugin name.
+#: inc/Welcome/Component.php:378
+#, php-format
+msgid "Activate %s"
 msgstr ""
 
-#: inc/Welcome/Component.php:469
-#: inc/Welcome/Component.php:473
-msgid "BuddyX Child Theme"
+#. translators: %s: who can do it, for example "a site administrator".
+#: inc/Welcome/Component.php:383
+#, php-format
+msgid "Ask %s to activate it."
 msgstr ""
 
-#: inc/Welcome/Component.php:475
-msgid "A child theme helps preserve customizations when the parent theme is updated, ensuring design consistency and security."
+#. translators: %s: plugin name.
+#: inc/Welcome/Component.php:389
+#, php-format
+msgid "Install %s"
 msgstr ""
 
-#: inc/Welcome/Component.php:476
-msgid "Download Now"
+#. translators: %s: who can do it, for example "a site administrator".
+#: inc/Welcome/Component.php:395
+#, php-format
+msgid "Ask %s to install it."
 msgstr ""
 
-#: inc/Welcome/Component.php:482
-#: inc/Welcome/Component.php:629
-msgid "BuddyX Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:486
-#: inc/Welcome/Component.php:569
-msgid "Get BuddyX Pro Theme"
-msgstr ""
-
-#: inc/Welcome/Component.php:488
-msgid "#1 WordPress Social Network and Community Theme Powered by BuddyPress or BuddyBoss Platform."
-msgstr ""
-
-#: inc/Welcome/Component.php:499
-msgid "Resources & Support"
-msgstr ""
-
-#: inc/Welcome/Component.php:506
-msgid "Full docs to help you set up the theme."
-msgstr ""
-
-#: inc/Welcome/Component.php:512
-msgid "Share your site and get help in our Facebook group."
-msgstr ""
-
-#: inc/Welcome/Component.php:517
-msgid "Videos"
-msgstr ""
-
-#: inc/Welcome/Component.php:518
-msgid "Bite-sized tutorials for every step of setup."
-msgstr ""
-
-#: inc/Welcome/Component.php:523
-msgid "Support"
-msgstr ""
-
-#: inc/Welcome/Component.php:524
-msgid "Get in touch with our support team."
-msgstr ""
-
-#: inc/Welcome/Component.php:529
-msgid "Give us feedback"
-msgstr ""
-
-#: inc/Welcome/Component.php:530
-msgid "Leave a 5-star review if BuddyX helped you."
-msgstr ""
-
-#: inc/Welcome/Component.php:560
-msgid "tab2"
-msgstr ""
-
-#: inc/Welcome/Component.php:565
-msgid "BuddyX Pro Theme"
-msgstr ""
-
-#: inc/Welcome/Component.php:568
-msgid "#1 WordPress community theme"
-msgstr ""
-
-#: inc/Welcome/Component.php:570
-msgid "The #1 WordPress social network and community theme, powered by BuddyPress or BuddyBoss Platform. Everything in BuddyX, plus the customizer settings, layouts, and integrations compared below."
-msgstr ""
-
-#: inc/Welcome/Component.php:576
-msgid "Why upgrade to BuddyX Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:577
-msgid "BuddyX covers the essentials. Pro adds the controls that make a community site feel finished."
-msgstr ""
-
-#: inc/Welcome/Component.php:583
-msgid "Advanced header builder"
-msgstr ""
-
-#: inc/Welcome/Component.php:584
-msgid "Top bar, sticky header, multiple header layouts, a mega More menu, and menu effects."
-msgstr ""
-
-#: inc/Welcome/Component.php:588
-msgid "Branded login pages"
-msgstr ""
-
-#: inc/Welcome/Component.php:589
-msgid "Theme the WordPress login: custom login and forgot forms, buttons, and login skins."
-msgstr ""
-
-#: inc/Welcome/Component.php:593
-msgid "Full BuddyPress control"
-msgstr ""
-
-#: inc/Welcome/Component.php:594
-msgid "Activity share and reactions, plus complete member and group directory, header, and navigation layouts."
-msgstr ""
-
-#: inc/Welcome/Component.php:598
-msgid "WooCommerce shop styling"
-msgstr ""
-
-#: inc/Welcome/Component.php:599
-msgid "Product listing styles, products per page, a filter button, and sale-badge styles."
-msgstr ""
-
-#: inc/Welcome/Component.php:618
-msgid "Compare Features Of BuddyX With BuddyX Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:619
-msgid "Take your time and compare every feature."
-msgstr ""
-
-#: inc/Welcome/Component.php:627
-msgid "Features"
-msgstr ""
-
-#: inc/Welcome/Component.php:634
-msgid "Layout"
-msgstr ""
-
-#: inc/Welcome/Component.php:644
-msgid "Content Layout Width"
-msgstr ""
-
-#: inc/Welcome/Component.php:649
+#: inc/Welcome/Component.php:435
 msgid "Sidebar Width"
 msgstr ""
 
-#: inc/Welcome/Component.php:674
-msgid "Sign-in Popup | Register Form Fields"
+#: inc/Welcome/Component.php:440
+msgid "Sign-in Popup and Register Form Fields"
 msgstr ""
 
-#: inc/Welcome/Component.php:679
+#: inc/Welcome/Component.php:441
 msgid "Scroll Top"
 msgstr ""
 
-#: inc/Welcome/Component.php:689
+#: inc/Welcome/Component.php:442
+msgid "Site Loader"
+msgstr ""
+
+#: inc/Welcome/Component.php:443
 msgid "Loading Text"
 msgstr ""
 
-#: inc/Welcome/Component.php:724
+#: inc/Welcome/Component.php:446
+msgid "Site Title Settings"
+msgstr ""
+
+#: inc/Welcome/Component.php:449
+msgid "Body"
+msgstr ""
+
+#: inc/Welcome/Component.php:451
 msgid "Font Size (PX/EM)"
 msgstr ""
 
-#: inc/Welcome/Component.php:729
+#: inc/Welcome/Component.php:452
 msgid "Text Transform"
 msgstr ""
 
-#: inc/Welcome/Component.php:734
+#: inc/Welcome/Component.php:453
 msgid "Line Height"
 msgstr ""
 
-#: inc/Welcome/Component.php:739
+#: inc/Welcome/Component.php:454
 msgid "Letter Spacing"
 msgstr ""
 
-#: inc/Welcome/Component.php:749
+#: inc/Welcome/Component.php:457
 msgid "Top Bar"
 msgstr ""
 
-#: inc/Welcome/Component.php:754
-msgid "Sticky Header"
+#: inc/Welcome/Component.php:459
+msgid "Header Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:764
+#: inc/Welcome/Component.php:460
 msgid "Header Menu Position"
 msgstr ""
 
-#: inc/Welcome/Component.php:769
+#: inc/Welcome/Component.php:461
 msgid "Menu Effects"
 msgstr ""
 
-#: inc/Welcome/Component.php:774
-msgid "More Menu"
-msgstr ""
-
-#: inc/Welcome/Component.php:779
+#: inc/Welcome/Component.php:462
 msgid "Site Search Style"
 msgstr ""
 
-#: inc/Welcome/Component.php:784
+#: inc/Welcome/Component.php:463
 msgid "Login/Register Button Style"
 msgstr ""
 
-#: inc/Welcome/Component.php:789
-msgid "Background Color"
-msgstr ""
-
-#: inc/Welcome/Component.php:794
+#: inc/Welcome/Component.php:465
 msgid "Site Search"
 msgstr ""
 
-#: inc/Welcome/Component.php:799
+#: inc/Welcome/Component.php:466
 msgid "Site Cart"
 msgstr ""
 
-#: inc/Welcome/Component.php:804
+#: inc/Welcome/Component.php:467
 msgid "BuddyPress Components"
 msgstr ""
 
-#: inc/Welcome/Component.php:809
-#: inc/Welcome/Component.php:814
-#: inc/Welcome/Component.php:874
+#: inc/Welcome/Component.php:469
+#: inc/Welcome/Component.php:470
 msgid "Side Panel"
 msgstr ""
 
-#: inc/Welcome/Component.php:819
+#: inc/Welcome/Component.php:471
+msgid "Side Panel Colors"
+msgstr ""
+
+#: inc/Welcome/Component.php:473
 msgid "Sub Header"
 msgstr ""
 
-#: inc/Welcome/Component.php:834
+#: inc/Welcome/Component.php:474
+msgid "Customize Background"
+msgstr ""
+
+#: inc/Welcome/Component.php:475
+msgid "Content Typography"
+msgstr ""
+
+#: inc/Welcome/Component.php:476
 msgid "Breadcrumbs"
 msgstr ""
 
-#: inc/Welcome/Component.php:839
-msgid "Skin Colors"
-msgstr ""
-
-#: inc/Welcome/Component.php:844
+#: inc/Welcome/Component.php:479
 msgid "Dark Mode"
 msgstr ""
 
-#: inc/Welcome/Component.php:849
-msgid "Custom Colors"
+#: inc/Welcome/Component.php:481
+msgid "Body Background Color"
 msgstr ""
 
-#: inc/Welcome/Component.php:869
+#: inc/Welcome/Component.php:484
 msgid "Primary Header"
 msgstr ""
 
-#: inc/Welcome/Component.php:879
+#: inc/Welcome/Component.php:485
 msgid "Button Background Color / Hover"
 msgstr ""
 
-#: inc/Welcome/Component.php:884
+#: inc/Welcome/Component.php:486
 msgid "Button Text Color / Hover"
 msgstr ""
 
-#: inc/Welcome/Component.php:889
+#: inc/Welcome/Component.php:487
 msgid "Button Border Color / Hover"
 msgstr ""
 
-#: inc/Welcome/Component.php:899
+#: inc/Welcome/Component.php:490
 msgid "List Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:904
+#: inc/Welcome/Component.php:491
 msgid "Grid Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:909
+#: inc/Welcome/Component.php:492
 msgid "Masonry Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:914
+#: inc/Welcome/Component.php:493
 msgid "Blog Layout Style"
 msgstr ""
 
-#: inc/Welcome/Component.php:929
+#: inc/Welcome/Component.php:494
+msgid "Post Per Row"
+msgstr ""
+
+#: inc/Welcome/Component.php:497
 msgid "No Sidebar"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/Welcome/Component.php:944
+#: inc/Welcome/Component.php:500
 msgid "Both Sidebar"
 msgstr ""
 
-#: inc/Welcome/Component.php:949
+#: inc/Welcome/Component.php:501
 msgid "BuddyPress Sidebar"
 msgstr ""
 
-#: inc/Welcome/Component.php:954
+#: inc/Welcome/Component.php:502
 msgid "WooCommerce Sidebar"
 msgstr ""
 
-#: inc/Welcome/Component.php:959
+#: inc/Welcome/Component.php:503
 msgid "bbPress Sidebar"
 msgstr ""
 
-#: inc/Welcome/Component.php:964
+#: inc/Welcome/Component.php:504
 msgid "LearnDash Sidebar"
 msgstr ""
 
-#: inc/Welcome/Component.php:984
+#: inc/Welcome/Component.php:508
+msgid "Customize Your Logo Section"
+msgstr ""
+
+#: inc/Welcome/Component.php:509
 msgid "Choose WP Login Theme"
 msgstr ""
 
-#: inc/Welcome/Component.php:989
+#: inc/Welcome/Component.php:510
 msgid "Customize Login Form"
 msgstr ""
 
-#: inc/Welcome/Component.php:994
-msgid "Customize Forget Form"
+#: inc/Welcome/Component.php:511
+msgid "Customize Forgot Form"
 msgstr ""
 
-#: inc/Welcome/Component.php:999
+#: inc/Welcome/Component.php:512
 msgid "Customize Button"
 msgstr ""
 
-#: inc/Welcome/Component.php:1024
+#: inc/Welcome/Component.php:518
+#: inc/Welcome/Component.php:539
+#: inc/Welcome/Component.php:1240
+msgid "BuddyPress"
+msgstr ""
+
+#: inc/Welcome/Component.php:519
 msgid "Activity Control"
 msgstr ""
 
-#: inc/Welcome/Component.php:1025
-#: inc/Welcome/Component.php:1040
-#: inc/Welcome/Component.php:1045
-#: inc/Welcome/Component.php:1050
-#: inc/Welcome/Component.php:1055
-#: inc/Welcome/Component.php:1060
-#: inc/Welcome/Component.php:1065
-#: inc/Welcome/Component.php:1070
-#: inc/Welcome/Component.php:1075
-#: inc/Welcome/Component.php:1080
-#: inc/Welcome/Component.php:1126
-#: inc/Welcome/Component.php:1131
-#: inc/Welcome/Component.php:1136
-#: inc/Welcome/Component.php:1141
-#: inc/Welcome/Component.php:1146
-#: inc/Welcome/Component.php:1151
-#: inc/Welcome/Component.php:1156
-#: inc/Welcome/Component.php:1161
-msgid "Limited"
+#: inc/Welcome/Component.php:520
+msgid "Activity Share"
 msgstr ""
 
-#: inc/Welcome/Component.php:1029
-msgid "BuddyPress Activity Share"
-msgstr ""
-
-#: inc/Welcome/Component.php:1034
+#: inc/Welcome/Component.php:521
 msgid "Activity Reaction"
 msgstr ""
 
-#: inc/Welcome/Component.php:1039
+#: inc/Welcome/Component.php:522
 msgid "Activity Load More"
 msgstr ""
 
-#: inc/Welcome/Component.php:1044
+#: inc/Welcome/Component.php:523
 msgid "Members Multiple Directory Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:1049
+#: inc/Welcome/Component.php:524
 msgid "Members Default Cover Background"
 msgstr ""
 
-#: inc/Welcome/Component.php:1054
+#: inc/Welcome/Component.php:525
 msgid "Groups Multiple Directory View"
 msgstr ""
 
-#: inc/Welcome/Component.php:1059
+#: inc/Welcome/Component.php:526
 msgid "Group Default Cover Background"
 msgstr ""
 
-#: inc/Welcome/Component.php:1064
+#: inc/Welcome/Component.php:527
 msgid "Member Multiple Header Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:1069
+#: inc/Welcome/Component.php:528
 msgid "Member Primary Navigation Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:1074
+#: inc/Welcome/Component.php:529
 msgid "Group Multiple Header Layout"
 msgstr ""
 
-#: inc/Welcome/Component.php:1079
+#: inc/Welcome/Component.php:530
 msgid "Group Primary Navigation Style"
 msgstr ""
 
-#: inc/Welcome/Component.php:1090
+#: inc/Welcome/Component.php:532
+#: inc/Welcome/Component.php:541
+#: inc/Welcome/Component.php:1241
+msgid "WooCommerce"
+msgstr ""
+
+#: inc/Welcome/Component.php:533
 msgid "Product Listing Style"
 msgstr ""
 
-#: inc/Welcome/Component.php:1095
+#: inc/Welcome/Component.php:534
 msgid "Shop Products Per Page"
 msgstr ""
 
-#: inc/Welcome/Component.php:1100
+#: inc/Welcome/Component.php:535
 msgid "Display Filter Button"
 msgstr ""
 
-#: inc/Welcome/Component.php:1105
+#: inc/Welcome/Component.php:536
 msgid "Sale Badge Style"
 msgstr ""
 
-#: inc/Welcome/Component.php:1110
+#: inc/Welcome/Component.php:538
 msgid "Integrations"
 msgstr ""
 
-#: inc/Welcome/Component.php:1120
+#: inc/Welcome/Component.php:540
 msgid "BuddyBoss Platform"
 msgstr ""
 
-#: inc/Welcome/Component.php:1130
+#: inc/Welcome/Component.php:542
 msgid "LearnDash"
 msgstr ""
 
-#: inc/Welcome/Component.php:1135
+#: inc/Welcome/Component.php:543
 msgid "LearnPress"
 msgstr ""
 
-#: inc/Welcome/Component.php:1140
+#: inc/Welcome/Component.php:544
 msgid "LifterLMS"
 msgstr ""
 
-#: inc/Welcome/Component.php:1145
-msgid "TutorLMS"
+#: inc/Welcome/Component.php:545
+msgid "Tutor LMS"
 msgstr ""
 
-#: inc/Welcome/Component.php:1150
+#: inc/Welcome/Component.php:546
 msgid "bbPress"
 msgstr ""
 
-#: inc/Welcome/Component.php:1155
+#: inc/Welcome/Component.php:547
 msgid "Dokan"
 msgstr ""
 
-#: inc/Welcome/Component.php:1160
+#: inc/Welcome/Component.php:548
 msgid "WC Vendors"
 msgstr ""
 
-#: inc/Welcome/Component.php:1165
+#: inc/Welcome/Component.php:549
 msgid "GamiPress"
 msgstr ""
 
-#: inc/Welcome/Component.php:1170
+#: inc/Welcome/Component.php:550
 msgid "Paid Memberships"
 msgstr ""
 
-#: inc/Welcome/Component.php:1175
+#: inc/Welcome/Component.php:551
 msgid "The Event Calendar"
 msgstr ""
 
-#: inc/Welcome/Component.php:1188
-msgid "tab3"
+#: inc/Welcome/Component.php:574
+msgid "(opens in a new tab)"
 msgstr ""
 
-#: inc/Welcome/Component.php:1193
-#: inc/Welcome/Component.php:1197
-msgid "BuddyPress Community Bundle"
+#: inc/Welcome/Component.php:612
+msgid "Download it, then add it at"
 msgstr ""
 
+#: inc/Welcome/Component.php:614
+#: inc/Welcome/Component.php:1156
+msgid "Upload Plugin"
+msgstr ""
+
+#: inc/Welcome/Component.php:616
+msgid "Nothing installs until you click."
+msgstr ""
+
+#: inc/Welcome/Component.php:641
+msgid "Setup films"
+msgstr ""
+
+#: inc/Welcome/Component.php:672
+msgid "Now playing"
+msgstr ""
+
+#: inc/Welcome/Component.php:700
+msgid "Start from a demo, or pick your goal below."
+msgstr ""
+
+#: inc/Welcome/Component.php:701
+msgid "A demo gives you ready pages and sample content in minutes. You can remove it later."
+msgstr ""
+
+#: inc/Welcome/Component.php:707
+msgid "Your site is live. The pages are yours."
+msgstr ""
+
+#: inc/Welcome/Component.php:708
+msgid "Edit anything. The samples are gone and your setup stayed. Make it yours with the tiles below."
+msgstr ""
+
+#: inc/Welcome/Component.php:709
+msgid "Open the Customizer"
+msgstr ""
+
+#: inc/Welcome/Component.php:711
+msgid "Your demo site is built. Take it live."
+msgstr ""
+
+#: inc/Welcome/Component.php:712
+msgid "Keep the pages, menus and settings you like and remove the sample members and content. Nothing is deleted until you confirm."
+msgstr ""
+
+#: inc/Welcome/Component.php:713
+#: inc/Welcome/Component.php:977
+#: inc/Welcome/Component.php:987
+msgid "Take your site live"
+msgstr ""
+
+#: inc/Welcome/Component.php:716
+msgid "Your demo site is being built."
+msgstr ""
+
+#: inc/Welcome/Component.php:717
+msgid "You can leave this page. The build keeps going, and this step moves on when it is done."
+msgstr ""
+
+#: inc/Welcome/Component.php:718
+msgid "Watch the build"
+msgstr ""
+
+#: inc/Welcome/Component.php:720
+msgid "Set up a demo site"
+msgstr ""
+
+#: inc/Welcome/Component.php:724
+msgid "The free Wbcom Demo Installer gives you ready pages and sample content in minutes. You can remove it later."
+msgstr ""
+
+#: inc/Welcome/Component.php:728
+msgid "Get the Demo Installer"
+msgstr ""
+
+#: inc/Welcome/Component.php:733
+msgid "Build"
+msgstr ""
+
+#: inc/Welcome/Component.php:734
+msgid "Make it yours"
+msgstr ""
+
+#: inc/Welcome/Component.php:735
+msgid "Go live"
+msgstr ""
+
+#: inc/Welcome/Component.php:738
+#: inc/Welcome/Component.php:1065
+msgid "(done)"
+msgstr ""
+
+#: inc/Welcome/Component.php:739
+msgid "(you are here)"
+msgstr ""
+
+#: inc/Welcome/Component.php:745
+msgid "Blog or business"
+msgstr ""
+
+#: inc/Welcome/Component.php:746
+msgid "A portfolio or a company site."
+msgstr ""
+
+#: inc/Welcome/Component.php:748
+msgid "Build a page"
+msgstr ""
+
+#: inc/Welcome/Component.php:752
+msgid "Members, profiles, activity and groups."
+msgstr ""
+
+#: inc/Welcome/Component.php:754
+msgid "Set up community"
+msgstr ""
+
+#: inc/Welcome/Component.php:758
+msgid "Teach online with lessons and quizzes."
+msgstr ""
+
+#: inc/Welcome/Component.php:760
+msgid "Set up courses"
+msgstr ""
+
+#: inc/Welcome/Component.php:763
+msgid "Services marketplace"
+msgstr ""
+
+#: inc/Welcome/Component.php:764
+msgid "Vendors sell services and take orders."
+msgstr ""
+
+#: inc/Welcome/Component.php:766
+msgid "Set up services"
+msgstr ""
+
+#: inc/Welcome/Component.php:770
+#: inc/Welcome/Component.php:1124
+msgid "Active"
+msgstr ""
+
+#: inc/Welcome/Component.php:771
+#: inc/Welcome/Component.php:1125
+msgid "Installed, not active"
+msgstr ""
+
+#: inc/Welcome/Component.php:772
+#: inc/Welcome/Component.php:1126
+msgid "Not installed"
+msgstr ""
+
+#: inc/Welcome/Component.php:776
+msgid "Upload Logo"
+msgstr ""
+
+#: inc/Welcome/Component.php:777
+msgid "Set Colors"
+msgstr ""
+
+#: inc/Welcome/Component.php:779
+msgid "Set Typography"
+msgstr ""
+
+#: inc/Welcome/Component.php:780
+msgid "Header Settings"
+msgstr ""
+
+#: inc/Welcome/Component.php:785
+#: inc/Welcome/Component.php:1235
+msgid "Documentation"
+msgstr ""
+
+#: inc/Welcome/Component.php:786
+msgid "Watch the setup films"
+msgstr ""
+
+#: inc/Welcome/Component.php:787
+msgid "Support"
+msgstr ""
+
+#: inc/Welcome/Component.php:788
+msgid "Give us feedback"
+msgstr ""
+
+#: inc/Welcome/Component.php:792
+msgid "See all Wbcom plugins"
+msgstr ""
+
+#: inc/Welcome/Component.php:793
+msgid "Download the child theme"
+msgstr ""
+
+#: inc/Welcome/Component.php:794
+#: inc/Welcome/Component.php:1216
+msgid "Get BuddyX Pro"
+msgstr ""
+
+#: inc/Welcome/Component.php:809
+msgid "Your next step"
+msgstr ""
+
+#: inc/Welcome/Component.php:833
+msgid "What are you building?"
+msgstr ""
+
+#: inc/Welcome/Component.php:834
+msgid "Our plugins are shown first. Other supported plugins, such as BuddyPress or WooCommerce, work too and stay your choice."
+msgstr ""
+
+#. translators: 1: plugin name, 2: its state, for example "Active" or "Not installed".
+#: inc/Welcome/Component.php:846
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: inc/Welcome/Component.php:856
+msgid "Then make it yours"
+msgstr ""
+
+#: inc/Welcome/Component.php:865
+msgid "More help and plugins"
+msgstr ""
+
+#: inc/Welcome/Component.php:892
+msgid "Add your logo"
+msgstr ""
+
+#: inc/Welcome/Component.php:893
+msgid "Upload a logo and site icon"
+msgstr ""
+
+#: inc/Welcome/Component.php:894
+#: inc/Welcome/Component.php:979
+msgid "2 min"
+msgstr ""
+
+#: inc/Welcome/Component.php:896
+msgid "Shows your brand in the header, the login screen and browser tabs."
+msgstr ""
+
+#: inc/Welcome/Component.php:898
+msgid "Open the Customizer, then Site Identity."
+msgstr ""
+
+#: inc/Welcome/Component.php:899
+msgid "Upload a logo (SVG or PNG, at least 200px wide)."
+msgstr ""
+
+#: inc/Welcome/Component.php:900
+msgid "Upload a square site icon, then Publish."
+msgstr ""
+
+#: inc/Welcome/Component.php:902
+msgid "Open Site Identity"
+msgstr ""
+
+#: inc/Welcome/Component.php:906
+msgid "Choose your home page"
+msgstr ""
+
+#: inc/Welcome/Component.php:907
+msgid "Latest posts or a page you built"
+msgstr ""
+
+#: inc/Welcome/Component.php:908
+msgid "1 min"
+msgstr ""
+
+#: inc/Welcome/Component.php:910
+msgid "Decides what visitors see first when they open your address."
+msgstr ""
+
+#: inc/Welcome/Component.php:912
+msgid "Go to Settings, then Reading."
+msgstr ""
+
+#: inc/Welcome/Component.php:913
+msgid "Pick Your latest posts or A static page."
+msgstr ""
+
+#: inc/Welcome/Component.php:914
+msgid "Choose the page and save."
+msgstr ""
+
+#: inc/Welcome/Component.php:916
+msgid "Open Reading settings"
+msgstr ""
+
+#: inc/Welcome/Component.php:920
+msgid "Pick your colors"
+msgstr ""
+
+#: inc/Welcome/Component.php:921
+msgid "Brand color and dark mode"
+msgstr ""
+
+#: inc/Welcome/Component.php:922
+#: inc/Welcome/Component.php:936
+#: inc/Welcome/Component.php:950
+msgid "3 min"
+msgstr ""
+
+#: inc/Welcome/Component.php:924
+msgid "Sets buttons, links and accents everywhere on the site, and the dark mode colors your visitors can switch to."
+msgstr ""
+
+#: inc/Welcome/Component.php:926
+msgid "Open the Customizer, then Colors and Dark Mode."
+msgstr ""
+
+#: inc/Welcome/Component.php:927
+msgid "Choose a style or your own brand color."
+msgstr ""
+
+#: inc/Welcome/Component.php:928
+msgid "Check the preview in light and dark, then Publish."
+msgstr ""
+
+#: inc/Welcome/Component.php:930
+msgid "Open Colors and Dark Mode"
+msgstr ""
+
+#: inc/Welcome/Component.php:934
+msgid "Set up your menu"
+msgstr ""
+
+#: inc/Welcome/Component.php:935
+msgid "Header and mobile menu"
+msgstr ""
+
+#: inc/Welcome/Component.php:938
+msgid "Gives visitors the main ways around your site, on desktop and phones."
+msgstr ""
+
+#: inc/Welcome/Component.php:940
+msgid "Go to Appearance, then Menus."
+msgstr ""
+
+#: inc/Welcome/Component.php:941
+msgid "Create a menu and add your key pages."
+msgstr ""
+
+#: inc/Welcome/Component.php:942
+msgid "Assign it to Primary and save."
+msgstr ""
+
+#: inc/Welcome/Component.php:944
+msgid "Open Menus"
+msgstr ""
+
+#: inc/Welcome/Component.php:948
+msgid "Choose your layout"
+msgstr ""
+
+#: inc/Welcome/Component.php:949
+msgid "Width, sidebar and header"
+msgstr ""
+
+#: inc/Welcome/Component.php:952
+msgid "Controls page width, sidebar position and header options."
+msgstr ""
+
+#: inc/Welcome/Component.php:954
+msgid "Open the Customizer, then Layout."
+msgstr ""
+
+#: inc/Welcome/Component.php:955
+msgid "Pick the site layout and container width."
+msgstr ""
+
+#: inc/Welcome/Component.php:956
+msgid "Set the sidebar side under Sidebar, then Publish."
+msgstr ""
+
+#: inc/Welcome/Component.php:958
+msgid "Open Layout"
+msgstr ""
+
+#: inc/Welcome/Component.php:962
+msgid "Add a plugin for your goal"
+msgstr ""
+
+#: inc/Welcome/Component.php:963
+msgid "Community, courses or services"
+msgstr ""
+
+#: inc/Welcome/Component.php:964
+msgid "5 min"
+msgstr ""
+
+#: inc/Welcome/Component.php:966
+msgid "BuddyX styles the plugin you add, so it looks like part of your theme. Our own plugin is always listed first."
+msgstr ""
+
+#: inc/Welcome/Component.php:968
+msgid "Pick what you are building: Community (BuddyNext), Courses (Learnomy), Services (WP Sell Services) or Jobs (WP Career Board)."
+msgstr ""
+
+#: inc/Welcome/Component.php:969
+msgid "Get the Wbcom plugin shown first. Other supported plugins, such as BuddyPress or WooCommerce, work too. Nothing installs until you click."
+msgstr ""
+
+#: inc/Welcome/Component.php:970
+msgid "Follow its short setup checklist."
+msgstr ""
+
+#: inc/Welcome/Component.php:972
+msgid "Choose your goal"
+msgstr ""
+
+#: inc/Welcome/Component.php:974
+msgid "Watch: Set up a community site in 5 minutes (3:46)"
+msgstr ""
+
+#: inc/Welcome/Component.php:978
+msgid "Remove sample content, if you built a demo"
+msgstr ""
+
+#: inc/Welcome/Component.php:981
+msgid "Keeps the pages and settings you like and removes the demo members and sample posts."
+msgstr ""
+
+#: inc/Welcome/Component.php:983
+msgid "Review what the demo created."
+msgstr ""
+
+#: inc/Welcome/Component.php:984
+msgid "Choose Take your site live."
+msgstr ""
+
+#: inc/Welcome/Component.php:985
+msgid "Confirm. Nothing is deleted before you confirm."
+msgstr ""
+
+#: inc/Welcome/Component.php:989
+msgid "Watch: Take your demo site live (2:38)"
+msgstr ""
+
+#: inc/Welcome/Component.php:1004
+#: inc/Welcome/Component.php:1005
+#: inc/Welcome/Component.php:1006
+msgid "Not started"
+msgstr ""
+
+#: inc/Welcome/Component.php:1007
+msgid "Being built"
+msgstr ""
+
+#: inc/Welcome/Component.php:1008
+msgid "Built, not live yet"
+msgstr ""
+
+#: inc/Welcome/Component.php:1009
+msgid "Live"
+msgstr ""
+
+#: inc/Welcome/Component.php:1011
+msgid "None yet"
+msgstr ""
+
+#: inc/Welcome/Component.php:1013
+msgid "BuddyNext active"
+msgstr ""
+
+#: inc/Welcome/Component.php:1015
+msgid "BuddyPress active"
+msgstr ""
+
+#. translators: %s: theme version number.
+#: inc/Welcome/Component.php:1019
+msgid "Theme"
+msgstr ""
+
+#. translators: %s: theme version number.
+#: inc/Welcome/Component.php:1019
+#, php-format
+msgid "BuddyX %s"
+msgstr ""
+
+#: inc/Welcome/Component.php:1020
+msgid "Demo site"
+msgstr ""
+
+#: inc/Welcome/Component.php:1021
+msgid "Community plugin"
+msgstr ""
+
+#: inc/Welcome/Component.php:1026
+msgid "Your site, step by step"
+msgstr ""
+
+#: inc/Welcome/Component.php:1027
+msgid "Each step ticks itself when it is done. Pick any step to see what it does, how to do it and the guide."
+msgstr ""
+
+#. translators: 1: steps done, 2: total steps.
+#: inc/Welcome/Component.php:1033
+#, php-format
+msgid "%1$s of %2$s steps done"
+msgstr ""
+
+#: inc/Welcome/Component.php:1048
+msgid "Need help?"
+msgstr ""
+
+#: inc/Welcome/Component.php:1049
+msgid "Docs, films, support"
+msgstr ""
+
+#: inc/Welcome/Component.php:1074
+msgid "Help for this step"
+msgstr ""
+
+#: inc/Welcome/Component.php:1076
+msgid "What it does"
+msgstr ""
+
+#: inc/Welcome/Component.php:1078
+msgid "How to do it"
+msgstr ""
+
+#: inc/Welcome/Component.php:1092
+msgid "Read the guide"
+msgstr ""
+
+#: inc/Welcome/Component.php:1100
+msgid "Stuck?"
+msgstr ""
+
+#: inc/Welcome/Component.php:1102
+msgid "Ask support"
+msgstr ""
+
+#: inc/Welcome/Component.php:1104
+msgid "or"
+msgstr ""
+
+#: inc/Welcome/Component.php:1106
+msgid "search the docs"
+msgstr ""
+
+#: inc/Welcome/Component.php:1129
+msgid "Plugins for your site"
+msgstr ""
+
+#: inc/Welcome/Component.php:1130
+msgid "Free helpers from Wbcom"
+msgstr ""
+
+#: inc/Welcome/Component.php:1133
+msgid "One family of plugins built to work together and styled by BuddyX. Install only what your site needs. Plugin pages open in a new tab."
+msgstr ""
+
+#: inc/Welcome/Component.php:1154
+msgid "BuddyX never downloads or installs a plugin for you. Install opens the plugin page, where you download it; then add the file at"
+msgstr ""
+
+#. translators: %s: number of settings only BuddyX Pro has.
 #: inc/Welcome/Component.php:1196
-msgid "26 premium plugins - one bundle"
-msgstr ""
-
-#: inc/Welcome/Component.php:1198
-msgid "Instead of buying add-ons one by one, get every premium BuddyPress plugin we make in a single bundle - moderation at scale, richer member profiles, better activity feeds, privacy controls and more. One purchase, all future updates."
-msgstr ""
-
-#: inc/Welcome/Component.php:1199
-msgid "Get the Community Bundle"
-msgstr ""
-
-#: inc/Welcome/Component.php:1204
-msgid "What's inside the bundle"
-msgstr ""
-
-#: inc/Welcome/Component.php:1209
-msgid "BuddyPress Moderation Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:1211
-msgid "Member-led reports, queues, automated warnings, and soft bans."
+#, php-format
+msgid "BuddyX covers the essentials: layout, typography, colors, dark mode, blog and sidebar settings are in both. Pro adds %s more settings, listed by area."
 msgstr ""
 
 #: inc/Welcome/Component.php:1215
-msgid "BuddyPress Profanity"
+msgid "The same theme with every control above, plus priority support."
 msgstr ""
 
-#: inc/Welcome/Component.php:1217
-msgid "Auto-blurs flagged words and flags them for admin review."
+#: inc/Welcome/Component.php:1219
+msgid "Already own Pro? Install it and use Migrate from BuddyX Free to carry your settings over."
 msgstr ""
 
-#: inc/Welcome/Component.php:1221
-msgid "BuddyPress Auto Friends"
+#. translators: %s: total number of features compared.
+#: inc/Welcome/Component.php:1222
+#, php-format
+msgid "See the full %s-feature comparison"
 msgstr ""
 
-#: inc/Welcome/Component.php:1223
-msgid "New members auto-connect with role-matched community members."
+#: inc/Welcome/Component.php:1237
+msgid "Customizing"
 msgstr ""
 
-#: inc/Welcome/Component.php:1227
-msgid "BuddyPress Profile Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:1229
-msgid "Custom fields rendered as profile tabs and groups."
-msgstr ""
-
-#: inc/Welcome/Component.php:1233
-msgid "BuddyPress Business Profile"
-msgstr ""
-
-#: inc/Welcome/Component.php:1235
-msgid "Turn member profiles into business-card layouts with CTAs."
+#: inc/Welcome/Component.php:1238
+msgid "Skin and Colors"
 msgstr ""
 
 #: inc/Welcome/Component.php:1239
-msgid "BuddyPress Statistics"
+msgid "Blocks and Patterns"
 msgstr ""
 
-#: inc/Welcome/Component.php:1241
-msgid "Posts, followers, engagement, and growth on every profile."
+#: inc/Welcome/Component.php:1242
+msgid "Developer"
+msgstr ""
+
+#: inc/Welcome/Component.php:1243
+msgid "FAQ and Support"
 msgstr ""
 
 #: inc/Welcome/Component.php:1245
-msgid "BuddyPress Member Blog Pro"
+msgid "Learn"
+msgstr ""
+
+#: inc/Welcome/Component.php:1246
+msgid "Set up a community site in 5 minutes (3:46)"
 msgstr ""
 
 #: inc/Welcome/Component.php:1247
-msgid "Every member gets their own blog area inside the community."
+msgid "Take your demo site live (2:38)"
+msgstr ""
+
+#: inc/Welcome/Component.php:1248
+msgid "All setup films (playlist)"
+msgstr ""
+
+#: inc/Welcome/Component.php:1250
+msgid "Get help and give back"
 msgstr ""
 
 #: inc/Welcome/Component.php:1251
-msgid "Who Viewed My Profile"
+msgid "Contact support"
+msgstr ""
+
+#: inc/Welcome/Component.php:1252
+msgid "Contact us"
 msgstr ""
 
 #: inc/Welcome/Component.php:1253
-msgid "Visitor list with timestamps to bring members back."
+msgid "Join the community group"
+msgstr ""
+
+#: inc/Welcome/Component.php:1254
+msgid "Leave a 5-star review"
+msgstr ""
+
+#: inc/Welcome/Component.php:1256
+msgid "Downloads"
 msgstr ""
 
 #: inc/Welcome/Component.php:1257
-msgid "BuddyPress Hashtags"
+msgid "BuddyX child theme"
 msgstr ""
 
-#: inc/Welcome/Component.php:1259
-msgid "Activity posts link to a trending tag page indexable by Google."
+#: inc/Welcome/Component.php:1261
+msgid "Our site"
+msgstr ""
+
+#: inc/Welcome/Component.php:1262
+msgid "wbcomdesigns.com"
 msgstr ""
 
 #: inc/Welcome/Component.php:1263
-msgid "BuddyPress Schedule Activity"
+msgid "All Wbcom plugins and themes"
 msgstr ""
 
-#: inc/Welcome/Component.php:1265
-msgid "Compose posts with a future publish date and time."
+#: inc/Welcome/Component.php:1264
+msgid "Release notes"
 msgstr ""
 
-#: inc/Welcome/Component.php:1269
-msgid "BuddyPress Edit Activity"
+#: inc/Welcome/Component.php:1290
+msgid "Start"
 msgstr ""
 
-#: inc/Welcome/Component.php:1271
-msgid "Inline edit and delete for member posts after publishing."
+#: inc/Welcome/Component.php:1291
+msgid "Step by step"
 msgstr ""
 
-#: inc/Welcome/Component.php:1275
-msgid "BuddyPress Newsfeed"
-msgstr ""
-
-#: inc/Welcome/Component.php:1277
-msgid "Weekly email digest of the best activity each member missed."
-msgstr ""
-
-#: inc/Welcome/Component.php:1281
-msgid "BuddyPress Quotes"
-msgstr ""
-
-#: inc/Welcome/Component.php:1283
-msgid "Quote-block activity format with attribution and source link."
-msgstr ""
-
-#: inc/Welcome/Component.php:1287
-msgid "BuddyPress Sticky Post"
-msgstr ""
-
-#: inc/Welcome/Component.php:1289
-msgid "Pin announcements above the feed for every member."
+#: inc/Welcome/Component.php:1292
+msgid "Our products"
 msgstr ""
 
 #: inc/Welcome/Component.php:1293
-msgid "BuddyPress Status"
+msgid "Free vs Pro"
 msgstr ""
 
-#: inc/Welcome/Component.php:1295
-msgid "Member status pills, like Slack presence for communities."
+#: inc/Welcome/Component.php:1294
+msgid "Help and links"
 msgstr ""
 
-#: inc/Welcome/Component.php:1299
-msgid "BuddyPress Giphy"
+#: inc/Welcome/Component.php:1300
+msgid "Welcome to BuddyX"
 msgstr ""
 
 #: inc/Welcome/Component.php:1301
-msgid "Embed GIFs in activity posts from the Giphy library."
+msgid "Three steps to a finished site. Start with the one highlighted below."
 msgstr ""
 
-#: inc/Welcome/Component.php:1305
-msgid "BuddyPress Anonymous Activity"
+#. translators: %s: theme version number.
+#: inc/Welcome/Component.php:1306
+#, php-format
+msgid "Version %s"
 msgstr ""
 
-#: inc/Welcome/Component.php:1307
-msgid "Members post anonymously when surfacing sensitive topics."
+#: inc/Welcome/Component.php:1309
+msgid "Open Customizer"
 msgstr ""
 
-#: inc/Welcome/Component.php:1311
-msgid "BuddyPress Friend and Follow Suggestion"
-msgstr ""
-
-#: inc/Welcome/Component.php:1313
-msgid "Sidebar widget suggesting members to connect with."
-msgstr ""
-
-#: inc/Welcome/Component.php:1317
-msgid "BuddyPress Check-ins Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:1319
-msgid "Member check-ins with map view and activity stream."
-msgstr ""
-
-#: inc/Welcome/Component.php:1323
-msgid "BuddyPress Private Community Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:1325
-msgid "Site-wide or per-area members-only access control."
-msgstr ""
-
-#: inc/Welcome/Component.php:1329
-msgid "Advanced Username Manager"
-msgstr ""
-
-#: inc/Welcome/Component.php:1331
-msgid "Bulk rename usernames and reserve sensitive words."
-msgstr ""
-
-#: inc/Welcome/Component.php:1335
-msgid "Restrict Email Domain for WordPress"
-msgstr ""
-
-#: inc/Welcome/Component.php:1337
-msgid "Limit signups to specific email domains."
-msgstr ""
-
-#: inc/Welcome/Component.php:1341
-msgid "BuddyPress Polls"
-msgstr ""
-
-#: inc/Welcome/Component.php:1343
-msgid "Inline polls in the activity feed with live vote counts."
-msgstr ""
-
-#: inc/Welcome/Component.php:1347
-msgid "WP Stories"
-msgstr ""
-
-#: inc/Welcome/Component.php:1349
-msgid "Instagram-style story rings above the feed for daily moments."
-msgstr ""
-
-#: inc/Welcome/Component.php:1353
-msgid "Shortcodes for BuddyPress Pro"
-msgstr ""
-
-#: inc/Welcome/Component.php:1355
-msgid "Surface members, groups, and activity on any page or builder."
-msgstr ""
-
-#: inc/Welcome/Component.php:1359
-msgid "BuddyVendor"
-msgstr ""
-
-#: inc/Welcome/Component.php:1361
-msgid "Member commerce: each profile gets a Shop tab with products."
-msgstr ""
-
-#: inc/Welcome/Component.php:1396
-msgid "Every add-on above is included in the bundle and kept up to date."
-msgstr ""
-
-#: inc/Welcome/Component.php:1397
-msgid "See everything in the bundle"
+#: inc/Welcome/Component.php:1314
+msgid "Getting Started sections"
 msgstr ""
 
 #: inc/widgets/bp-profile-completion-widget.php:26
@@ -3589,6 +3778,7 @@ msgid "Enter Keyword"
 msgstr ""
 
 #: searchform.php:40
+#: searchform.php:41
 msgid "Search for:"
 msgstr ""
 
@@ -3779,6 +3969,12 @@ msgstr ""
 
 #: template-parts/header/navigation.php:41
 msgid "Open menu"
+msgstr ""
+
+#. translators: %s: member display name.
+#: template-parts/header/navigation.php:72
+#, php-format
+msgid "View profile: %s"
 msgstr ""
 
 #: template-parts/header/navigation.php:79

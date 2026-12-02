@@ -121,6 +121,21 @@
 
 /* Select2 Style */
 
+/* Dokan fixes the orders filter selects at 35px with !important, so the text line and arrow follow that height
+   instead of the 40px above; a taller line spilled onto the Search Orders field on phones. The theme's 10px
+   input padding on the box also pushed the line down, so it is cleared here. */
+.dokan-dashboard .dokan-order-filter-serach .select2-container--default .select2-selection--single {
+    padding-block: 0;
+}
+
+.dokan-dashboard .dokan-order-filter-serach .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 35px;
+}
+
+.dokan-dashboard .dokan-order-filter-serach .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 35px;
+}
+
 .dokan-dashboard .select2-container--default .select2-selection--single .select2-selection__rendered {
     line-height: 40px;
 }
@@ -660,4 +675,35 @@ button.mfp-arrow {
 .dokan-dashboard .dokan-order-filter-serach .dokan-form-group {
     position: relative;
     overflow-x: clip;
+}
+
+/* Phones: let the Overview title and the balance block stack instead of squeezing the title to one letter
+   per line, and keep the date filter inside the dashboard article that clips it. */
+@media (max-width: 480px) {
+    .dokan-dashboard .woocommerce-layout__header-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .dokan-dashboard .woocommerce-layout__header-wrapper .entry-title {
+        flex: 1 1 100%;
+        overflow-wrap: normal;
+    }
+
+    .dokan-dashboard .woocommerce-filters {
+        margin-inline: 0;
+    }
+}
+
+/* Store settings: Dokan floats the "Update Settings" button right of the title, which pushes it past the
+   edge of the 390px dashboard and clips its label. Stack it under the title on tablets and phones. */
+@media (max-width: 1024px) {
+    .dokan-dashboard .dokan-settings-area .dokan-store-settign-header-wrap,
+    .dokan-dashboard .dokan-settings-area .dokan-update-setting-top {
+        float: none;
+        inline-size: 100%;
+    }
+
+    .dokan-dashboard .dokan-settings-area .dokan-update-setting-top-button {
+        max-inline-size: 100%;
+    }
 }

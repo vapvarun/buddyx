@@ -90,9 +90,8 @@
     }
 }
 
-/* Mobile viewport: tighter spacing in the header row. */
-@media (max-width: 640px) {
-    .bx-color-mode-toggle-header {
-        margin: 0 2px;
-    }
+/* The toggle's 32px box insets its 20px icon by 6px, so take 6px off its margin to keep the visible
+   gap the same as the other header icons. */
+.bx-color-mode-toggle-header {
+    margin: 0 calc(var(--bx-header-icon-gap, 20px) / 2 - 6px);
 }

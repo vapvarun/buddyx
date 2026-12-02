@@ -39,6 +39,8 @@ class Component implements Component_Interface {
 	 */
 	public function initialize() {
 		add_action( 'after_setup_theme', array( $this, 'action_add_custom_header_support' ) );
+		add_action( 'init', array( $this, 'move_header_text_color' ) );
+		add_action( 'customize_register', array( $this, 'remove_header_text_color_control' ), 20 );
 	}
 
 	/**
@@ -62,27 +64,47 @@ class Component implements Component_Interface {
 	}
 
 	/**
-	 * Outputs extra styles for the custom header, if necessary.
+	 * Hides the site title and tagline when Display Site Title and Tagline is unticked. Their colour
+	 * comes from the theme's own title colour settings, which have light and dark values.
 	 */
 	public function wp_head_callback() {
-		$header_text_color = get_header_textcolor();
-
-		if ( get_theme_support( 'custom-header', 'default-text-color' ) === $header_text_color ) {
-			return;
-		}
-
 		if ( ! display_header_text() ) {
 			echo '<style type="text/css">.site-title, .site-description { position: absolute; clip: rect(1px, 1px, 1px, 1px); }</style>';
+		}
+	}
+
+	/**
+	 * The Header Text Color picker is not offered: the theme's own title colours do that job and
+	 * have a dark-mode value. The Display Site Title and Tagline checkbox stays, since it uses the
+	 * same setting ('blank' = unticked).
+	 *
+	 * @param \WP_Customize_Manager $wp_customize Customizer manager.
+	 */
+	public function remove_header_text_color_control( $wp_customize ): void {
+		$wp_customize->remove_control( 'header_textcolor' );
+	}
+
+	/**
+	 * A colour saved in Header Text Color before 5.3.1 moves into the Site Title and Site Tagline colours once,
+	 * unless the owner already set it, so the header looks the same after the update. 'blank' is the
+	 * unticked checkbox and is left alone.
+	 */
+	public function move_header_text_color(): void {
+		$mods = get_theme_mods();
+		$old  = is_array( $mods ) ? (string) ( $mods['header_textcolor'] ?? '' ) : '';
+		if ( '' === $old || 'blank' === $old ) {
 			return;
 		}
-
-		// Scoped to light mode only: customer-saved colors are treated as
-		// light-mode values throughout the token system (see the $dark_defaults
-		// docblock in Tokens\Component) - dark mode always uses the framework's
-		// dark defaults for --bx-color-site-title instead. Without this scope,
-		// this hardcoded, non-token color wins on specificity over the dark
-		// cascade and stays fixed even when the background goes dark, making
-		// the header text unreadable in Dark mode / Dark style preset.
-		echo '<style type="text/css">:root:not([data-bx-mode="dark"]) .site-title a, :root:not([data-bx-mode="dark"]) .site-description { color: #' . esc_attr( $header_text_color ) . '; }</style>';
+		if ( get_theme_support( 'custom-header', 'default-text-color' ) !== $old ) {
+			$color = '#' . ltrim( $old, '#' );
+			foreach ( array( 'site_title_typography_option', 'site_tagline_typography_option' ) as $key ) {
+				$value = ( isset( $mods[ $key ] ) && is_array( $mods[ $key ] ) ) ? $mods[ $key ] : array();
+				if ( empty( $value['color'] ) ) {
+					$value['color'] = $color;
+					set_theme_mod( $key, $value );
+				}
+			}
+		}
+		remove_theme_mod( 'header_textcolor' );
 	}
 }

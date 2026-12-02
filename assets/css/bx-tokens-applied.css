@@ -216,23 +216,22 @@ input:where([type="button"], [type="submit"]):hover {
 }
 
 /* ----- Inputs / forms ----- */
-/* Note: tokens chosen to match 5.0.x master cascade — input BG follows
- * box_background_color (via bg-elevated) and input border follows
- * site_copyright_border_color (via copyright-border). Semantic decoupling
- * (separate input-bg / input-border tokens) moved to 5.2.x backlog so
- * existing customer color customizations stay visually unchanged. */
+/* Input BG follows box_background_color (via bg-elevated). Field and hr
+ * borders use the global border token (same default as the copyright
+ * border, light and dark), so Copyright Border Color only colours the
+ * copyright bar it is named for. */
 input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 textarea,
 select {
 	background-color: var(--bx-color-bg-elevated, #ffffff);
 	color: var(--bx-color-fg, #111111);
-	border-color: var(--bx-color-copyright-border, #c3c4c7);
+	border-color: var(--bx-color-border, #e8e8e8);
 	border-radius: var(--bx-radius-form, 4px);
 }
 
 /* ----- Borders / dividers ----- */
 hr {
-	border-color: var(--bx-color-copyright-border, #e8e8e8);
+	border-color: var(--bx-color-border, #e8e8e8);
 }
 
 /* ----- Dark-mode overrides for Output_Builder hardcoded defaults -----

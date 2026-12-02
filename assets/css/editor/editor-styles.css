@@ -98,17 +98,19 @@ option {
     /* Optional: Add border-radius for rounded corners */
 }
 
+/* Customizer tokens reach the editor through Tokens\Component::add_editor_tokens(), so the
+   canvas shows the same Body Text font and line height and Heading colours as the front end. */
 .editor-styles-wrapper {
     background-color: var(--bx-color-bg);
     color: var(--global-font-color);
-    font-family: Inter, -apple-system, blinkmacsystemfont, "segoe ui", roboto, oxygen-sans, ubuntu, cantarell, "helvetica neue", helvetica, arial, sans-serif;
-    line-height: 1.8;
+    font-family: var(--global-font-family, Inter, -apple-system, blinkmacsystemfont, "segoe ui", roboto, oxygen-sans, ubuntu, cantarell, "helvetica neue", helvetica, arial, sans-serif);
+    line-height: var(--global-font-line-height, 1.6);
     word-wrap: break-word;
 }
 
 .editor-styles-wrapper>* {
     color: var(--global-font-color);
-    font-family: Inter, -apple-system, blinkmacsystemfont, "segoe ui", roboto, oxygen-sans, ubuntu, cantarell, "helvetica neue", helvetica, arial, sans-serif;
+    font-family: var(--global-font-family, Inter, -apple-system, blinkmacsystemfont, "segoe ui", roboto, oxygen-sans, ubuntu, cantarell, "helvetica neue", helvetica, arial, sans-serif);
 }
 
 .editor-styles-wrapper h1,
@@ -117,10 +119,21 @@ option {
 .editor-styles-wrapper h4,
 .editor-styles-wrapper h5,
 .editor-styles-wrapper h6 {
-    color: var(--bx-color-h1);
     line-height: 1.3;
     margin: 0 0 20px;
 }
+
+.editor-styles-wrapper h1 { color: var(--bx-color-h1, var(--bx-color-fg, #111)); line-height: 1.2; }
+
+.editor-styles-wrapper h2 { color: var(--bx-color-h2, var(--bx-color-fg, #111)); line-height: 1.25; }
+
+.editor-styles-wrapper h3 { color: var(--bx-color-h3, var(--bx-color-fg, #111)); }
+
+.editor-styles-wrapper h4 { color: var(--bx-color-h4, var(--bx-color-fg, #111)); }
+
+.editor-styles-wrapper h5 { color: var(--bx-color-h5, var(--bx-color-fg, #111)); }
+
+.editor-styles-wrapper h6 { color: var(--bx-color-h6, var(--bx-color-fg, #111)); }
 
 .editor-styles-wrapper h1.editor-post-title__input {
     margin-bottom: 20px;

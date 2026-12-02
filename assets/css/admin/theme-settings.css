@@ -296,6 +296,19 @@
     background: var(--bx-gs-accent-soft);
 }
 
+/* The film in the player stays in the list, marked, like a playlist. */
+.buddyx-gs-now-playing {
+    display: none;
+    margin-block-start: 2px;
+    color: var(--bx-gs-accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.buddyx-gs-film-list .is-current .buddyx-gs-now-playing {
+    display: block;
+}
+
 .buddyx-gs-film-link .buddyx-gs-film-thumb {
     flex: 0 0 112px;
     aspect-ratio: 16 / 9;

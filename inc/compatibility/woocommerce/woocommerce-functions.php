@@ -47,11 +47,11 @@ if ( ! function_exists( 'buddyx_cart_icon_link' ) ) {
 	function buddyx_cart_icon_link( $cart_url ) {
 		$count = WC()->cart->get_cart_contents_count();
 		return sprintf(
-			'<a href="%1$s" title="%2$s">%3$s%4$s</a>',
+			'<a href="%1$s" title="%2$s" aria-label="%2$s">%3$s%4$s</a>',
 			esc_url( $cart_url ),
 			esc_attr__( 'View Shopping Cart', 'buddyx' ),
 			buddyx_get_icon( 'shopping-cart' ),
-			$count > 0 ? '<sup>' . esc_html( $count ) . '</sup>' : ''
+			$count > 0 ? '<sup>' . esc_html( $count > 99 ? '99+' : $count ) . '</sup>' : ''
 		);
 	}
 }

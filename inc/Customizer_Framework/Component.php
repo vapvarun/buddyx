@@ -411,6 +411,8 @@ class Component {
 							// on would flash the old, non-dark-aware literal color
 							// until the next refresh.
 							'exclude'  => array_values( (array) ( $r['exclude'] ?? array() ) ),
+							// Single sub-value rules (e.g. line-height into --global-font-line-height).
+							'choice'   => $r['choice'] ?? '',
 						);
 					},
 					(array) $f['output']

@@ -506,9 +506,9 @@ if ( ! function_exists( 'buddyx_site_menu_icon' ) ) {
 					 */
 					?>
 					<div class="search" <?php echo apply_filters( 'buddyx_search_slide_toggle_data_attrs', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filter returns AMP data attributes; empty by default. ?>>
-						<a href="#" id="overlay-search" class="search-icon" title="<?php esc_attr_e( 'Search', 'buddyx' ); ?>" aria-label="Toggle search overlay">
+						<button type="button" id="overlay-search" class="search-icon" title="<?php esc_attr_e( 'Search', 'buddyx' ); ?>" aria-label="<?php esc_attr_e( 'Search', 'buddyx' ); ?>" aria-expanded="false">
 							<?php echo buddyx_get_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG from the theme icon map. ?>
-						</a>
+						</button>
 						<?php
 						/**
 						 * Filters the data attributes printed on the search field container.

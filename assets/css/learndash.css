@@ -1273,3 +1273,113 @@ html[data-bx-mode="dark"] .learndash-wrapper.learndash-wrapper .ld-course-status
 	color: var(--bx-color-link-hover);
 }
 /* stylelint-enable declaration-no-important, selector-disallowed-list */
+
+/* Embeds pasted into lessons keep their fixed width attribute (560px); keep them inside the screen. */
+.learndash-wrapper iframe,
+.ld-focus-content iframe {
+    max-width: 100%;
+}
+
+.learndash-wrapper iframe[src*="youtube"],
+.learndash-wrapper iframe[src*="youtu.be"],
+.learndash-wrapper iframe[src*="vimeo"],
+.ld-focus-content iframe[src*="youtube"],
+.ld-focus-content iframe[src*="youtu.be"],
+.ld-focus-content iframe[src*="vimeo"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* A data table pasted into a lesson (classic editor, no table block wrapper) scrolls inside the content instead of
+   widening the whole page on phones. */
+@media (max-width: 768px) {
+    .learndash-wrapper .ld-tabs-content table,
+    .learndash-wrapper .ld-focus-content table,
+    .ld-focus-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* LearnDash Modern layout: the wrapper is a grid with no column template, so its single column grew to the widest
+   unbroken content and pushed the page to about three times the screen width on phones. Cap the column at the
+   container and let the grid children shrink. */
+.learndash-wrapper[class*="learndash-wrapper--"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ld-layout__header,
+.ld-layout__content,
+.ld-layout__sidebar,
+.ld-tab-bar,
+.ld-tab-bar__panel,
+.ld-accordion,
+.ld-accordion__item {
+    min-width: 0;
+}
+
+/* Tables in Modern lesson content: LearnDash resets them, so give them the same borders and padding as everywhere else. */
+.learndash-wrapper .ld-layout__content table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    margin-block: 1rem;
+}
+
+.learndash-wrapper .ld-layout__content th,
+.learndash-wrapper .ld-layout__content td {
+    border: 1px solid var(--global-border-color);
+    padding: 0.6rem 0.8rem;
+    text-align: start;
+}
+
+.learndash-wrapper .ld-layout__content th {
+    font-weight: 600;
+}
+
+/* Quiz start form (custom fields such as email and name): readable labels and normal-looking inputs. */
+.wpProQuiz_forms fieldset {
+    border: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.wpProQuiz_forms legend {
+    font-weight: 600;
+    margin-block-end: 0.35rem;
+    padding: 0;
+}
+
+/* LearnDash puts the label and the input side by side in a 150px column; stack them on phones. */
+@media (max-width: 600px) {
+    .learndash-wrapper .wpProQuiz_content .wpProQuiz_forms fieldset:is(fieldset, #bx-quiz-form) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LearnDash centres its quiz buttons on phones but leaves their label at text-align: left, so the label sat to one side
+   of the centred button. Match the label to the button. */
+@media (max-width: 640px) {
+    .learndash-wrapper .wpProQuiz_content :is(.wpProQuiz_button, .wpProQuiz_button2) {
+        text-align: center;
+    }
+}
+
+.wpProQuiz_forms input[type="text"],
+.wpProQuiz_forms input[type="email"],
+.wpProQuiz_forms input[type="number"],
+.wpProQuiz_forms input[type="date"],
+.wpProQuiz_forms select,
+.wpProQuiz_forms textarea {
+    background: transparent;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: inherit;
+    font: inherit;
+    inline-size: 100%;
+    max-inline-size: 28rem;
+    min-block-size: 44px;
+    padding: 0.5rem 0.75rem;
+}

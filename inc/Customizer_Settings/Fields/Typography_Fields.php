@@ -356,6 +356,12 @@ defined( 'ABSPATH' ) || exit;
 						'property' => '--global-font-family',
 						'choice'   => 'font-family',
 					),
+					// Block paragraphs read --global-font-line-height, so the body line height reaches post text.
+					array(
+						'element'  => ':root',
+						'property' => '--global-font-line-height',
+						'choice'   => 'line-height',
+					),
 				),
 			)
 		);

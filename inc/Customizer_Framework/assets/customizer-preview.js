@@ -131,6 +131,12 @@
 						if (newVal && typeof newVal === 'object' && !Array.isArray(newVal)) {
 							if (type === 'background') {
 								css += backgroundCss(r.element, newVal);
+							} else if (r.choice && r.property) {
+								// One sub-value to one property, as Output_Builder does
+								// (e.g. line-height to --global-font-line-height on :root).
+								css += newVal[r.choice]
+									? r.element + '{' + r.property + ':' + String(newVal[r.choice]).replace(/[<>;{}]/g, '') + ';}'
+									: '';
 							} else {
 								css += typographyCss(r.element, newVal, r.exclude);
 							}

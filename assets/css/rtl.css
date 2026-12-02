@@ -77,7 +77,7 @@ textarea {
 .buddypress-icons-wrapper .user-notifications sup,
 .menu-icons-wrapper .cart sup {
     right: auto;
-    left: -8px;
+    left: -4px;
 }
 
 #user-profile-menu,
@@ -308,14 +308,6 @@ select#pa_size {
 .buddypress-icons-wrapper .btn-register .bx-icon {
     margin-right: 0;
     margin-left: 6px;
-}
-
-/* Mirror of the colour-toggle tap area in _navigation.css. */
-@media (max-width: 767px) {
-    .buddypress-icons-wrapper .bx-color-mode-toggle__btn::before {
-        right: -6px;
-        left: -2px;
-    }
 }
 
 

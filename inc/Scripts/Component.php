@@ -194,6 +194,12 @@ class Component implements Component_Interface, Templating_Component_Interface {
 				'footer'   => true,
 				'deps'     => array(),
 				'loading'  => null,
+				'localize' => array(
+					'buddyxCustom' => array(
+						'previous' => __( 'Previous', 'buddyx' ),
+						'next'     => __( 'Next', 'buddyx' ),
+					),
+				),
 			),
 		);
 

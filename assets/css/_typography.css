@@ -69,16 +69,15 @@ h6 {
     color: var(--color-h6);
 }
 
+/* Line height comes from Typography > Heading 1, so the owner's setting reaches post and page titles. */
 .entry-header h1.entry-title,
 .page-header .page-title {
-    line-height: 1.2;
     margin-top: 0;
     margin-bottom: 0.75em;
 }
 
 .entry-layout .entry-header h1.entry-title,
 .entry-layout .page-header .page-title {
-    line-height: 1.2;
     margin-bottom: 1em;
 }
 

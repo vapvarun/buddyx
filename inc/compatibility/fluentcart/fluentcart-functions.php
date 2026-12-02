@@ -322,7 +322,7 @@ class BuddyX_FluentCart_Support {
 						<a href="#" class="cart-icon-wrap fcart-cart-toggle-button" data-fluent-cart-cart-toggle-button aria-label="<?php esc_attr_e( 'View Shopping Cart', 'buddyx' ); ?>">
 							<?php echo buddyx_get_icon( 'shopping-cart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG from the theme icon map. ?>
 							<?php if ( $item_count > 0 ) : ?>
-								<sup class="count fc-cart-count"><?php echo esc_html( $item_count ); ?></sup>
+								<sup class="count fc-cart-count"><?php echo esc_html( $item_count > 99 ? '99+' : $item_count ); ?></sup>
 							<?php endif; ?>
 						</a>
 					</div>

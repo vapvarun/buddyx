@@ -6093,6 +6093,25 @@ they follow dark mode.
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
 }
 
+/* The Birthday (datebox) field also carries .input-options, so it took the choice-list grid above and its Day / Month /
+   Year labels each filled a cell. Three columns, each label above its select, on Profile > Edit and on registration. */
+.buddypress-wrap :is(.profile.edit, .signup-form) .editfield .input-options.datebox-selects {
+    display: grid;
+    gap: .25rem 1rem;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+}
+
+/* Phones: a three-up row cannot fit a month name ("September"), so each part takes the full width. */
+@media (max-width: 480px) {
+    .buddypress-wrap :is(.profile.edit, .signup-form) .editfield .input-options.datebox-selects {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+}
+
 .buddypress-wrap .profile.edit .editfield .input-options label.option-label {
     align-items: center;
     display: flex;
@@ -6120,8 +6139,8 @@ they follow dark mode.
     margin: 0;
 }
 
-/* Visibility "Change" is a quiet text link, still a real button for keyboard and screen readers. */
-#buddypress.buddypress-wrap .profile.edit .standard-form .field-visibility-settings-header button.visibility-toggle-link {
+/* Visibility "Change" is a quiet text link, still a real button for keyboard and screen readers, on Profile > Edit and the registration page alike. */
+#buddypress.buddypress-wrap :is(.profile.edit .standard-form, .standard-form.signup-form) .field-visibility-settings-header button.visibility-toggle-link {
     background: none;
     border: 0;
     box-shadow: none;
