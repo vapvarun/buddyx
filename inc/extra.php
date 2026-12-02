@@ -1019,12 +1019,11 @@ if ( ! function_exists( 'render_buddyx_add_post_format_meta_box' ) ) {
 								attachment = attachment.toJSON();
 								if ( attachment.id ) {
 									attachment_ids = attachment_ids ? attachment_ids + "," + attachment.id : attachment.id;
-									$images_gallery.append('\
+									var $item = $('\
 										<li class="image" data-attachment_id="' + attachment.id + '">\
 											<div class="attachment-preview type-image">\
 												<div class="thumbnail">\
 													<div class="centered">\
-														<img src="' + attachment.url + '" alt="' + (attachment.alt || "") + '" />\
 													</div>\
 												</div>\
 											</div>\
@@ -1032,6 +1031,9 @@ if ( ! function_exists( 'render_buddyx_add_post_format_meta_box' ) ) {
 												<a href="#" class="delete" title="<?php echo esc_attr( esc_js( __( 'Delete image', 'buddyx' ) ) ); ?>"><i class="dashicons dashicons-no"></i></a>\
 											</div>\
 										</li>');
+									// Alt text is user input: set it as an attribute, never concatenate it into HTML.
+									$item.find('.centered').append( $('<img>').attr({ src: attachment.url, alt: attachment.alt || '' }) );
+									$images_gallery.append( $item );
 								}
 							} );
 							$image_gallery_ids.val( attachment_ids );
@@ -1227,6 +1229,9 @@ function buddyx_bp_blogs_activity_content_set_temp_content() {
 		global $activities_template;
 
 		$activity = $activities_template->activity;
+		if ( is_multisite() && get_current_blog_id() !== (int) $activity->item_id ) {
+			return;
+		}
 		if ( ( 'blogs' === $activity->component ) && isset( $activity->secondary_item_id ) && 'new_blog_' . get_post_type( $activity->secondary_item_id ) === $activity->type ) {
 			$content = get_post( $activity->secondary_item_id );
 			// If we converted $content to an object earlier, flip it back to a string.
@@ -1262,13 +1267,18 @@ function buddyx_bp_blogs_activity_content_with_read_more( $content, $activity = 
 		return $content;
 	}
 
+	// On multisite another blog's post or comment ID would resolve to unrelated, maybe private, content here.
+	if ( is_multisite() && get_current_blog_id() !== (int) $activity->item_id ) {
+		return $content;
+	}
+
 	// Handle blog posts in activity stream.
 	if ( 'blogs' === $activity->component && isset( $activity->secondary_item_id ) ) {
 		// Handle new blog posts.
 		if ( 'new_blog_' . get_post_type( $activity->secondary_item_id ) === $activity->type ) {
 			$blog_post = get_post( $activity->secondary_item_id );
 
-			if ( ! is_a( $blog_post, 'WP_Post' ) ) {
+			if ( ! is_a( $blog_post, 'WP_Post' ) || 'publish' !== $blog_post->post_status ) {
 				return $content;
 			}
 
@@ -1290,7 +1300,7 @@ function buddyx_bp_blogs_activity_content_with_read_more( $content, $activity = 
 
 			// Get and process post excerpt.
 			$excerpt = bp_create_excerpt(
-				bp_strip_script_and_style_tags( html_entity_decode( get_the_excerpt( $blog_post->ID ) ) )
+				bp_strip_script_and_style_tags( get_the_excerpt( $blog_post->ID ) )
 			);
 
 			// Check if excerpt ends with ellipsis.
@@ -1316,6 +1326,10 @@ function buddyx_bp_blogs_activity_content_with_read_more( $content, $activity = 
 				$excerpt = strip_tags( $excerpt, '<a><iframe><img><span><div>' );
 			}
 
+			// strip_tags() keeps every attribute, so kses must run last.
+			$iframe_atts = array_fill_keys( array( 'src', 'width', 'height', 'title', 'frameborder', 'allow', 'allowfullscreen' ), true );
+			$excerpt     = wp_kses( $excerpt, array( 'iframe' => $iframe_atts ) + wp_kses_allowed_html( 'post' ) );
+
 			// Format final content.
 			return sprintf(
 				'%1$s <div class="buddyx-content-wrp">%2$s %3$s</div>',
@@ -1326,11 +1340,13 @@ function buddyx_bp_blogs_activity_content_with_read_more( $content, $activity = 
 		} elseif ( 'new_blog_comment' === $activity->type && $activity->secondary_item_id > 0 ) {
 			// Handle blog comments.
 			$comment = get_comment( $activity->secondary_item_id );
-			if ( ! $comment ) {
+			if ( ! $comment || '1' !== $comment->comment_approved ) {
 				return $content;
 			}
 
-			$content = bp_create_excerpt( html_entity_decode( $comment->comment_content ) );
+			// Never entity-decode: text the commenter escaped would become live markup after sanitising.
+			// A typed &hellip; becomes the character, so it is not mistaken for the truncation mark below.
+			$content = bp_activity_filter_kses( bp_create_excerpt( str_replace( '&hellip;', '…', $comment->comment_content ) ) );
 
 			// Check if comment excerpt has ellipsis and add read more link if it does.
 			if ( false !== strpos( $content, __( '&hellip;', 'buddyx' ) ) ) {
@@ -1341,7 +1357,7 @@ function buddyx_bp_blogs_activity_content_with_read_more( $content, $activity = 
 					sprintf(
 						'%1$s<span class="activity-blog-post-link"><a href="%2$s" rel="nofollow">%3$s</a></span>',
 						$content,
-						get_comment_link( $activity->secondary_item_id ),
+						esc_url( get_comment_link( $activity->secondary_item_id ) ),
 						$append_text
 					)
 				);

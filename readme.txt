@@ -149,6 +149,9 @@ Fixes for quizzes and profile fields, and a lighter first run. Ships with BuddyX
 * Fix      - The WooCommerce Order received page and My Account pages (Orders, Account details and so on) show their own title in the page header.
 * Fix      - The header search icon is a real button for screen readers and keyboards.
 * Fix      - Gallery slider arrows are announced as Previous and Next.
+* Security - Blog post and blog comment entries in BuddyPress Activity no longer turn escaped HTML into live markup (stored cross-site scripting). Update right away.
+* Security - The gallery post format picker no longer runs script placed in an image's alt text.
+* Security - On multisite, Activity no longer shows another site's blog post or comment through a matching ID.
 * Dev      - The retired buddyx_demo_setup_state option is removed on update.
 * Compat   - Aligned with BuddyX Pro 5.3.1. Install both updates together.
 

@@ -67,7 +67,7 @@ if ( ! function_exists( 'buddyx_ld_course_price_label' ) ) {
 		if ( empty( $pricing['price'] ) || ! in_array( $type, array( 'paynow', 'subscribe', 'closed' ), true ) ) {
 			return '';
 		}
-		$label = html_entity_decode( wp_strip_all_tags( learndash_get_currency_symbol() ), ENT_QUOTES ) . $pricing['price'];
+		$label = html_entity_decode( wp_strip_all_tags( learndash_get_currency_symbol() ), ENT_QUOTES ) . $pricing['price']; // decode-ok: admin-set symbol, escaped at output.
 		if ( 'subscribe' === $type ) {
 			$every = (int) learndash_get_setting( $course_id, 'course_price_billing_p3' );
 			$unit  = (string) learndash_get_setting( $course_id, 'course_price_billing_t3' );
