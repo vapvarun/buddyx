@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0 (or later).
 msgid ""
 msgstr ""
-"Project-Id-Version: BuddyX 5.3.1\n"
+"Project-Id-Version: BuddyX 5.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/buddyx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T13:19:24+00:00\n"
+"POT-Creation-Date: 2026-12-10T08:38:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddyx\n"
@@ -526,12 +526,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: inc/compatibility/fluentcart/fluentcart-functions.php:221
-#: inc/compatibility/surecart/surecart-functions.php:315
+#: inc/compatibility/surecart/surecart-functions.php:259
 msgid "Enable Cart Icon?"
 msgstr ""
 
 #: inc/compatibility/fluentcart/fluentcart-functions.php:226
-#: inc/compatibility/surecart/surecart-functions.php:320
+#: inc/compatibility/surecart/surecart-functions.php:264
 #: inc/Customizer_Settings/Fields/BuddyPress_Fields.php:23
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:103
 #: inc/Customizer_Settings/Fields/Header_Fields.php:23
@@ -542,7 +542,7 @@ msgid "Yes"
 msgstr ""
 
 #: inc/compatibility/fluentcart/fluentcart-functions.php:227
-#: inc/compatibility/surecart/surecart-functions.php:321
+#: inc/compatibility/surecart/surecart-functions.php:265
 #: inc/Customizer_Settings/Fields/BuddyPress_Fields.php:24
 #: inc/Customizer_Settings/Fields/Footer_Fields.php:104
 #: inc/Customizer_Settings/Fields/Header_Fields.php:24
@@ -564,8 +564,8 @@ msgstr ""
 msgid "Choose sidebar layout for single product page."
 msgstr ""
 
-#: inc/compatibility/fluentcart/fluentcart-functions.php:322
-#: inc/compatibility/surecart/surecart-functions.php:384
+#: inc/compatibility/fluentcart/fluentcart-functions.php:321
+#: inc/compatibility/surecart/surecart-functions.php:328
 #: inc/compatibility/woocommerce/woocommerce-functions.php:52
 msgid "View Shopping Cart"
 msgstr ""
@@ -680,7 +680,7 @@ msgstr ""
 msgid "Continue, %d%%"
 msgstr ""
 
-#: inc/compatibility/surecart/surecart-functions.php:323
+#: inc/compatibility/surecart/surecart-functions.php:267
 msgid "Display SureCart cart icon in header"
 msgstr ""
 
@@ -2079,7 +2079,7 @@ msgstr ""
 
 #: inc/extra.php:851
 #: inc/extra.php:864
-#: inc/extra.php:1093
+#: inc/extra.php:976
 msgid "Add Media"
 msgstr ""
 
@@ -2120,69 +2120,69 @@ msgid "To create a gallery, upload your images and then select \"Uploaded to thi
 msgstr ""
 
 #: inc/extra.php:925
-#: inc/extra.php:1032
+#: inc/extra.php:975
 msgid "Delete image"
 msgstr ""
 
 #: inc/extra.php:939
-#: inc/extra.php:1009
+#: inc/extra.php:973
 msgid "Add images gallery"
 msgstr ""
 
-#: inc/extra.php:1011
+#: inc/extra.php:974
 msgid "Add to gallery"
 msgstr ""
 
-#: inc/extra.php:1095
+#: inc/extra.php:977
 msgid "Add to Media"
 msgstr ""
 
-#: inc/extra.php:1297
-#: inc/extra.php:1336
+#: inc/extra.php:1165
+#: inc/extra.php:1210
 msgid "&hellip;"
 msgstr ""
 
-#: inc/extra.php:1338
+#: inc/extra.php:1212
 msgid " Read more"
 msgstr ""
 
-#: inc/Fonts/Component.php:134
+#: inc/Fonts/Component.php:135
 msgid "Modern Stacks"
 msgstr ""
 
-#: inc/Fonts/Component.php:135
+#: inc/Fonts/Component.php:136
 msgid "A collection of modern system fonts."
 msgstr ""
 
-#: inc/Fonts/Component.php:141
+#: inc/Fonts/Component.php:142
 msgid "System UI"
 msgstr ""
 
-#: inc/Fonts/Component.php:149
+#: inc/Fonts/Component.php:150
 msgid "Transitional"
 msgstr ""
 
-#: inc/Fonts/Component.php:157
+#: inc/Fonts/Component.php:158
 msgid "Monospace Slab Serif"
 msgstr ""
 
-#: inc/Fonts/Component.php:165
+#: inc/Fonts/Component.php:166
 msgid "Handwritten"
 msgstr ""
 
-#: inc/Fonts/Component.php:172
+#: inc/Fonts/Component.php:173
 msgid "Handwriting"
 msgstr ""
 
-#: inc/Fonts/Component.php:176
+#: inc/Fonts/Component.php:177
 msgid "Monospace"
 msgstr ""
 
-#: inc/Fonts/Component.php:180
+#: inc/Fonts/Component.php:181
 msgid "Sans Serif"
 msgstr ""
 
-#: inc/Fonts/Component.php:184
+#: inc/Fonts/Component.php:185
 msgid "Serif"
 msgstr ""
 

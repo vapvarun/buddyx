@@ -111,7 +111,7 @@ class Buddyx_WebFont_Loader {
 	/**
 	 * Cleanup routine frequency.
 	 */
-	const CLEANUP_FREQUENCY = 'monthly';
+	const CLEANUP_FREQUENCY = 'weekly';
 
 	/**
 	 * Constructor.
@@ -127,7 +127,6 @@ class Buddyx_WebFont_Loader {
 
 		// Add a cleanup routine.
 		$this->schedule_cleanup();
-		add_action( 'buddyx_delete_fonts_folder', array( $this, 'buddyx_delete_fonts_folder' ) );
 	}
 
 	/**
@@ -193,8 +192,11 @@ class Buddyx_WebFont_Loader {
 			return $local_stylesheet_contents;
 		}
 
-		// Get the remote URL contents.
+		// Get the remote URL contents. Nothing to write when the fetch failed.
 		$this->remote_styles = $this->get_remote_url_contents();
+		if ( '' === trim( (string) $this->remote_styles ) ) {
+			return '';
+		}
 
 		// Get an array of locally-hosted files.
 		$files = $this->get_local_files_from_css();
@@ -227,20 +229,12 @@ class Buddyx_WebFont_Loader {
 	 * @return string|false Returns the remote URL contents.
 	 */
 	public function get_local_stylesheet_contents() {
+		// Read only: get_styles() builds the file when it is missing. Read as text, never include()d as PHP.
 		$local_path = $this->get_local_stylesheet_path();
-
-		// Check if the local stylesheet exists.
-		if ( $this->local_file_exists() ) {
-
-			// Attempt to update the stylesheet. Return false on fail.
-			if ( ! $this->write_stylesheet() ) {
-				return false;
-			}
+		if ( ! file_exists( $local_path ) ) {
+			return false;
 		}
-
-		ob_start();
-		include $local_path; // PHPCS:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound
-		return ob_get_clean();
+		return $this->get_filesystem()->get_contents( $local_path );
 	}
 
 	/**
@@ -506,15 +500,13 @@ class Buddyx_WebFont_Loader {
 			$this->get_filesystem()->mkdir( $this->get_fonts_folder(), FS_CHMOD_DIR );
 		}
 
-		// If the file doesn't exist, create it. Return false if it can not be created.
-		if ( ! $filesystem->exists( $file_path ) && ! $filesystem->touch( $file_path ) ) {
-			return false;
-		}
-
-		// If we got this far, we need to write the file.
-		// Get the CSS.
+		// Get the CSS first: get_styles() writes the file itself once it has CSS, and returns
+		// nothing when the fetch failed, so no empty file is left and the two never loop.
 		if ( ! $this->css ) {
 			$this->get_styles();
+		}
+		if ( '' === (string) $this->css ) {
+			return false;
 		}
 
 		// Put the contents in the file. Return false if that fails.
@@ -765,10 +757,7 @@ function buddyx_load_preload_local_fonts( $url, $format = 'woff2' ) {
 		return;
 	}
 
-	// Now preload font data after processing it, as we didn't get stored data.
-	$font = buddyx_webfont_loader_instance( $url );
-	$font->set_font_format( $format );
-	$font->preload_local_fonts();
+	// No list for this selection yet: buddyx_build_local_webfont() writes it in the background.
 }
 
 
@@ -859,3 +848,72 @@ function buddyx_delete_cached_partials() {
 	}
 }
 add_action( 'customize_save_after', 'buddyx_delete_cached_partials' );
+
+/**
+ * URL of the finished local stylesheet for a font selection, without fetching anything.
+ *
+ * Visitor requests only read: the files are fetched from Google by buddyx_build_local_webfont()
+ * in a background job, so a page view never waits on (or contacts) Google.
+ *
+ * @since 5.3.2
+ *
+ * @param string $url    The Google Fonts URL.
+ * @param string $format The font format.
+ * @return string Local stylesheet URL, or '' when the local copy is not built yet.
+ */
+function buddyx_local_webfont_url( $url, $format = 'woff2' ) {
+	$cached = json_decode( (string) get_option( 'buddyx_font_url', '' ), true );
+	if ( ! is_array( $cached ) || ! isset( $cached['key'], $cached['url'] ) || md5( (string) $url . $format ) !== $cached['key'] ) {
+		return '';
+	}
+	$font = buddyx_webfont_loader_instance( $url );
+	$font->set_font_format( $format );
+	$path = $font->get_local_stylesheet_path();
+	return ( $cached['url'] === $font->get_local_stylesheet_url() && file_exists( $path ) && filesize( $path ) > 0 ) ? $cached['url'] : '';
+}
+
+/**
+ * Queue one background build of the local font copy for a font selection.
+ *
+ * @since 5.3.2
+ *
+ * @param string $url The Google Fonts URL.
+ * @return void
+ */
+function buddyx_queue_local_webfont( $url ) {
+	// A failed fetch waits an hour before the next try, so an unreachable Google is not retried on every page view.
+	if ( '' === (string) $url || get_transient( 'buddyx_webfont_retry' ) || wp_next_scheduled( 'buddyx_build_local_webfont', array( $url ) ) ) {
+		return;
+	}
+	wp_schedule_single_event( time(), 'buddyx_build_local_webfont', array( $url ) ); // phpcs:ignore WPThemeReview.PluginTerritory.ForbiddenFunctions.cron_functionality_wp_schedule_single_event -- Builds the local Google Fonts copy outside visitor requests.
+}
+
+/**
+ * Background job: download the font CSS and files and write the local copy and preload list.
+ *
+ * @since 5.3.2
+ *
+ * @param string $url The Google Fonts URL.
+ * @return void
+ */
+function buddyx_build_local_webfont( $url ) {
+	$font = buddyx_webfont_loader_instance( $url );
+	ob_start(); // preload_local_fonts() prints preload links, which have no page to go to here.
+	buddyx_get_webfont_url( $url );
+	$font->preload_local_fonts();
+	ob_end_clean();
+
+	if ( '' === buddyx_local_webfont_url( $url ) ) {
+		delete_option( 'buddyx_font_url' );
+		set_transient( 'buddyx_webfont_retry', 1, HOUR_IN_SECONDS );
+	}
+}
+add_action( 'buddyx_build_local_webfont', 'buddyx_build_local_webfont' );
+
+// Registered at load, not in the loader constructor, so the cleanup also runs in cron requests.
+add_action(
+	'buddyx_delete_fonts_folder',
+	static function () {
+		buddyx_webfont_loader_instance( '' )->buddyx_delete_fonts_folder();
+	}
+);

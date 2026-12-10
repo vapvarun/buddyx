@@ -940,185 +940,43 @@ if ( ! function_exists( 'render_buddyx_add_post_format_meta_box' ) ) {
 					</p>
 				</div>
 			</div>
-
-
-			<script>
-			( function ( $ ) {
-				'use strict';
-				$('#buddyx_postformat_settings').hide();
-				$( document ).ready( function () {
-
-					var post_format = $('input[name=post_format]:checked').val();
-					if ( typeof post_format == 'undefined' ) {
-						post_format = $('#buddyx_post_format').val();
-					}
-					if ( post_format == 'video' || post_format == 'audio' || post_format == 'quote' || post_format == 'link' || post_format == 'gallery' ) {
-						$('#buddyx_postformat_settings').show();
-						$( '.buddyx_video_format_setting').hide();
-						$( '.buddyx_audio_format_setting').hide();
-						$( '.buddyx_quote_format_setting').hide();
-						$( '.buddyx_link_format_setting').hide();
-						$( '.buddyx_gallery_format_setting').hide();
-						$( '.buddyx_' + post_format + '_format_setting').show();
-					}
-
-
-					$(document).on( "change", 'input[name=post_format], .editor-post-format__content select.components-select-control__input' , function(e){
-						var post_format = $( this ).val();
-						$( '.buddyx_video_format_setting').hide();
-						$( '.buddyx_audio_format_setting').hide();
-						$( '.buddyx_quote_format_setting').hide();
-						$( '.buddyx_link_format_setting').hide();
-						$( '.buddyx_gallery_format_setting').hide();
-						if ( post_format == 'video' ) {
-							$('#buddyx_postformat_settings').show();
-							$( '.buddyx_video_format_setting').show();
-						} else if ( post_format == 'audio' ) {
-							$('#buddyx_postformat_settings').show();
-							$( '.buddyx_audio_format_setting').show();
-						} else if ( post_format == 'quote' ) {
-							$('#buddyx_postformat_settings').show();
-							$( '.buddyx_quote_format_setting').show();
-						} else if ( post_format == 'link' ) {
-							$('#buddyx_postformat_settings').show();
-							$( '.buddyx_link_format_setting').show();
-						}else if ( post_format == 'gallery' ) {
-							$('#buddyx_postformat_settings').show();
-							$( '.buddyx_gallery_format_setting').show();
-						} else {
-							$('#buddyx_postformat_settings').hide();
-						}
-					});
-
-					/* Uploading files */
-					var image_gallery_frame;
-					var $image_gallery_ids = $('#buddyx_image_gallery');
-					var $images_gallery = $('#images_gallery_container ul.images_gallery');
-					$('.add_buddyx_images').on( 'click', 'a', function( event ) {
-						var $el = $(this);
-						var attachment_ids = $image_gallery_ids.val();
-						event.preventDefault();
-						/* If the media frame already exists, reopen it. */
-						if ( image_gallery_frame ) {
-							image_gallery_frame.open();
-							return;
-						}
-						/* Create the media frame.  */
-						image_gallery_frame = wp.media.frames.downloadable_file = wp.media({
-							/* Set the title of the modal.  */
-							title: '<?php echo esc_js( __( 'Add images gallery', 'buddyx' ) ); ?>',
-							button: {
-								text: '<?php echo esc_js( __( 'Add to gallery', 'buddyx' ) ); ?>',
-							},
-							multiple: true
-						});
-						/* When an image is selected, run a callback.  */
-						image_gallery_frame.on( 'select', function() {
-							var selection = image_gallery_frame.state().get('selection');
-							selection.map( function( attachment ) {
-								attachment = attachment.toJSON();
-								if ( attachment.id ) {
-									attachment_ids = attachment_ids ? attachment_ids + "," + attachment.id : attachment.id;
-									var $item = $('\
-										<li class="image" data-attachment_id="' + attachment.id + '">\
-											<div class="attachment-preview type-image">\
-												<div class="thumbnail">\
-													<div class="centered">\
-													</div>\
-												</div>\
-											</div>\
-											<div class="actions">\
-												<a href="#" class="delete" title="<?php echo esc_attr( esc_js( __( 'Delete image', 'buddyx' ) ) ); ?>"><i class="dashicons dashicons-no"></i></a>\
-											</div>\
-										</li>');
-									// Alt text is user input: set it as an attribute, never concatenate it into HTML.
-									$item.find('.centered').append( $('<img>').attr({ src: attachment.url, alt: attachment.alt || '' }) );
-									$images_gallery.append( $item );
-								}
-							} );
-							$image_gallery_ids.val( attachment_ids );
-						});
-						/* Finally, open the modal. */
-						image_gallery_frame.open();
-					});
-					/* Image ordering */
-					$images_gallery.sortable({
-						items: 'li.image',
-						cursor: 'move',
-						scrollSensitivity:40,
-						forcePlaceholderSize: true,
-						forceHelperSize: false,
-						helper: 'clone',
-						opacity: 0.65,
-						placeholder: 'wc-metabox-sortable-placeholder',
-						start:function(event,ui){
-							ui.item.css('background-color','#f6f6f6');
-						},
-						stop:function(event,ui){
-							ui.item.removeAttr('style');
-						},
-						update: function(event, ui) {
-							var attachment_ids = '';
-							$('#images_gallery_container ul li.image').css('cursor','default').each(function() {
-								var attachment_id = $(this).attr( 'data-attachment_id' );
-								attachment_ids = attachment_ids + attachment_id + ',';
-							});
-							$image_gallery_ids.val( attachment_ids );
-						}
-					});
-					/* Remove images */
-					$('#images_gallery_container').on( 'click', 'a.delete', function() {
-
-						$(this).closest('li.image').remove();
-						var attachment_ids = '';
-						$('#images_gallery_container ul li.image').css('cursor','default').each(function() {
-							var attachment_id = $(this).attr( 'data-attachment_id' );
-							attachment_ids = attachment_ids + attachment_id + ',';
-						});
-						$image_gallery_ids.val( attachment_ids );
-						return false;
-					} );
-
-
-					$('.buddyx_upload_media').on( 'click',  function( event ) {
-						var $el = $(this);
-						var media_id = $(this).data( 'id' );
-						event.preventDefault();
-						/* If the media frame already exists, reopen it. */
-						if ( image_gallery_frame ) {
-							image_gallery_frame.open();
-							return;
-						}
-						/* Create the media frame.  */
-						image_gallery_frame = wp.media.frames.downloadable_file = wp.media({
-							/* Set the title of the modal.  */
-							title: '<?php echo esc_js( __( 'Add Media', 'buddyx' ) ); ?>',
-							button: {
-								text: '<?php echo esc_js( __( 'Add to Media', 'buddyx' ) ); ?>',
-							},
-							multiple: true
-						});
-						/* When an image is selected, run a callback.  */
-						image_gallery_frame.on( 'select', function() {
-							var selection = image_gallery_frame.state().get('selection');
-							selection.map( function( attachment ) {
-								attachment = attachment.toJSON();
-								if ( attachment.id ) {
-
-									$( '#' + media_id ).val(attachment.url);
-								}
-							} );
-						});
-						/* Finally, open the modal. */
-						image_gallery_frame.open();
-					});
-
-				});
-			} )( jQuery );
-			</script>
-
 		</div>
 		<?php
+	}
+}
+
+add_action( 'admin_enqueue_scripts', 'buddyx_enqueue_post_format_meta_box_script' );
+if ( ! function_exists( 'buddyx_enqueue_post_format_meta_box_script' ) ) {
+	/**
+	 * Enqueue the Post Format Settings meta box script on the post edit screen.
+	 *
+	 * @param string $hook_suffix Current admin page.
+	 * @return void
+	 */
+	function buddyx_enqueue_post_format_meta_box_script( $hook_suffix ) {
+		if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) || 'post' !== get_current_screen()->post_type ) {
+			return;
+		}
+
+		$file = '/assets/js/admin/post-format-meta-box.min.js';
+		wp_enqueue_script(
+			'buddyx-post-format-meta-box',
+			get_template_directory_uri() . $file,
+			array( 'jquery', 'jquery-ui-sortable' ),
+			\BuddyX\Buddyx\buddyx()->get_asset_version( get_template_directory() . $file ),
+			true
+		);
+		wp_localize_script(
+			'buddyx-post-format-meta-box',
+			'buddyxPostFormatMetaBox',
+			array(
+				'addGalleryTitle'  => __( 'Add images gallery', 'buddyx' ),
+				'addGalleryButton' => __( 'Add to gallery', 'buddyx' ),
+				'deleteImage'      => __( 'Delete image', 'buddyx' ),
+				'addMediaTitle'    => __( 'Add Media', 'buddyx' ),
+				'addMediaButton'   => __( 'Add to Media', 'buddyx' ),
+			)
+		);
 	}
 }
 

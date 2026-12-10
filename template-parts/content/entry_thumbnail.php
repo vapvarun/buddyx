@@ -17,8 +17,22 @@ if ( 'attachment' === $support_slug ) {
 	}
 }
 
-if ( post_password_required() || ! post_type_supports( $support_slug, 'thumbnail' ) || ! has_post_thumbnail() ) {
+if ( post_password_required() || ! post_type_supports( $support_slug, 'thumbnail' ) ) {
 	return;
+}
+
+// Cards only: a gallery post without a featured image shows its first gallery image.
+$gallery_cover_id = 0;
+if ( ! has_post_thumbnail() ) {
+	if ( ! is_singular( get_post_type() ) && has_post_format( 'gallery' ) ) {
+		$gallery_ids = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( get_the_ID(), '_buddyx_image_gallery', true ) ) ), 'wp_attachment_is_image' );
+		if ( $gallery_ids ) {
+			$gallery_cover_id = (int) reset( $gallery_ids );
+		}
+	}
+	if ( ! $gallery_cover_id ) {
+		return;
+	}
 }
 
 if ( is_singular( get_post_type() ) ) {
@@ -56,29 +70,14 @@ if ( is_singular( get_post_type() ) ) {
 	<a class="post-thumbnail" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 		<?php
 		global $wp_query;
+		$image_attrs = array( 'alt' => the_title_attribute( array( 'echo' => false ) ) );
 		if ( 0 === $wp_query->current_post ) {
-			the_post_thumbnail(
-				$thumbnail_size,
-				array(
-					'class' => 'skip-lazy',
-					'alt'   => the_title_attribute(
-						array(
-							'echo' => false,
-						)
-					),
-				)
-			);
+			$image_attrs['class'] = 'skip-lazy';
+		}
+		if ( $gallery_cover_id ) {
+			echo wp_kses_post( wp_get_attachment_image( $gallery_cover_id, $thumbnail_size, false, $image_attrs ) );
 		} else {
-			the_post_thumbnail(
-				$thumbnail_size,
-				array(
-					'alt' => the_title_attribute(
-						array(
-							'echo' => false,
-						)
-					),
-				)
-			);
+			the_post_thumbnail( $thumbnail_size, $image_attrs );
 		}
 		?>
 	</a><!-- .post-thumbnail -->

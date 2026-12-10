@@ -74,6 +74,7 @@ class Component implements Component_Interface, Templating_Component_Interface {
 	 */
 	public function initialize(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'action_enqueue_fonts' ) );
+		add_action( 'customize_save_after', array( $this, 'queue_local_fonts_build' ), 20 );
 		add_action( 'after_setup_theme', array( $this, 'action_add_editor_fonts' ) );
 		add_action( 'init', array( $this, 'buddyx_register_fonts' ) );
 		add_filter( 'wp_resource_hints', array( $this, 'filter_resource_hints' ), 10, 2 );
@@ -192,6 +193,18 @@ class Component implements Component_Interface, Templating_Component_Interface {
 	}
 
 	/**
+	 * After a Customizer save (which clears the local font copy), queue the build for the new selection.
+	 *
+	 * @since 5.3.2
+	 */
+	public function queue_local_fonts_build(): void {
+		if ( buddyx_is_truthy( get_theme_mod( 'site_load_google_font_locally' ) ) ) {
+			delete_transient( 'buddyx_webfont_retry' );
+			buddyx_queue_local_webfont( $this->get_google_fonts_url() );
+		}
+	}
+
+	/**
 	 * Enqueues Google Fonts for the theme.
 	 */
 	public function action_enqueue_fonts(): void {
@@ -202,10 +215,16 @@ class Component implements Component_Interface, Templating_Component_Interface {
 			// PHP's loose-truthiness on `'off'` would otherwise route requests
 			// through the local-font branch even when disabled.
 			if ( buddyx_is_truthy( get_theme_mod( 'site_load_google_font_locally' ) ) && ! is_customize_preview() && ! is_admin() ) {
+				$local_url = buddyx_local_webfont_url( $google_fonts_url );
+				if ( '' === $local_url ) {
+					// Not built yet: system fonts for now, and nothing is requested from Google.
+					buddyx_queue_local_webfont( $google_fonts_url );
+					return;
+				}
 				if ( buddyx_is_truthy( get_theme_mod( 'site_preload_local_font' ) ) ) {
 					buddyx_load_preload_local_fonts( $google_fonts_url );
 				}
-				wp_enqueue_style( 'buddyx-fonts', buddyx_get_webfont_url( $google_fonts_url ), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Font CSS URL; a ver arg would only split the browser cache.
+				wp_enqueue_style( 'buddyx-fonts', $local_url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Font CSS URL; a ver arg would only split the browser cache.
 			} else {
 				wp_enqueue_style( 'buddyx-fonts', $google_fonts_url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL; a ver arg is meaningless for the remote stylesheet.
 			}

@@ -4,7 +4,7 @@ Tags: blog, e-commerce, one-column, block-patterns, block-styles, style-variatio
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 5.3.1
+Stable tag: 5.3.2
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -126,6 +126,22 @@ Kirki Customizer Framework
 License URI: https://opensource.org/licenses/MIT
 
 == Changelog ==
+
+= 5.3.2 - December 2026 =
+
+Fixes for the phone header, footer link lists and locally hosted Google Fonts. Ships with BuddyX Pro 5.3.2.
+
+* Improve  - With Google Fonts loaded locally, the font files are downloaded in the background, so no visitor's page waits on Google or contacts it.
+* Fix      - The page behind the open phone menu no longer scrolls.
+* Fix      - Header icons on phones have a tap area at least 24px wide, centred on each icon.
+* Fix      - Footer link lists typed in a Text widget stay plain; only links inside text are underlined.
+* Fix      - Turning Use Custom Colors off now ignores the colours you set everywhere, including the block Primary colour and LearnDash and LearnPress, and uses the preset or theme colours.
+* Fix      - The phone menu button opens from a tap anywhere out to the screen edge, in left-to-right and right-to-left languages.
+* Fix      - Gallery posts without a featured image show their first gallery image in the Grid blog layout.
+* Fix      - A site set to load Google Fonts locally no longer stops responding when Google cannot be reached.
+* Fix      - The Post Format Settings box in the block editor shows the fields for the format you pick, without saving first.
+* Compat   - Aligned with BuddyX Pro 5.3.2. Install both updates together.
+* Compat   - BuddyNext 1.3.2 places its side columns under the theme's sticky header; update BuddyNext with the theme.
 
 = 5.3.1 - December 2026 =
 

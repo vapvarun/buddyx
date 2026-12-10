@@ -264,9 +264,8 @@ class BuddyX_FluentCart_Support {
 		// Create compatibility functions.
 		$this->buddyx_fluentcart_create_compatibility_functions();
 
-		// Add cart styles.
-		add_action( 'wp_head', array( $this, 'buddyx_fluentcart_add_cart_styles' ) );
-		add_action( 'wp_footer', array( $this, 'buddyx_fluentcart_add_cart_scripts' ) );
+		// Add cart styles and scripts (after the theme enqueues buddyx-fluentcart at priority 10).
+		add_action( 'wp_enqueue_scripts', array( $this, 'buddyx_fluentcart_add_cart_assets' ), 20 );
 	}
 
 	// phpcs:disable Squiz.Commenting.FunctionComment.InvalidReturnVoid -- The return statements belong to the nested function declarations, not this method.
@@ -333,74 +332,61 @@ class BuddyX_FluentCart_Support {
 	}
 
 	/**
-	 * Add cart-related styles.
+	 * Add cart-related styles and scripts.
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 * @return void
 	 */
-	public function buddyx_fluentcart_add_cart_styles() {
+	public function buddyx_fluentcart_add_cart_assets() {
 		// Check if cart is enabled.
 		$cart_enabled = buddyx_is_truthy( get_theme_mod( 'site_header_enable_cart', true ) );
 		if ( ! $cart_enabled ) {
 			return;
 		}
-		?>
-		<style id="buddyx-fluentcart-cart-styles">
-			/* Hide FluentCart floating button on specific pages */
-			body.fluent-cart-checkout .fc-cart-drawer-wrapper,
-			body.fluent-cart-receipt .fc-cart-drawer-wrapper {
-				display: none !important;
+
+		// Hide FluentCart floating button on specific pages.
+		wp_add_inline_style(
+			'buddyx-fluentcart',
+			'body.fluent-cart-checkout .fc-cart-drawer-wrapper, body.fluent-cart-receipt .fc-cart-drawer-wrapper { display: none !important; }'
+		);
+
+		// Script-less handle: the cart script is a few lines, printed inline in the footer.
+		wp_register_script( 'buddyx-fluentcart-cart', false, array(), wp_get_theme( get_template() )->get( 'Version' ), true );
+		wp_enqueue_script( 'buddyx-fluentcart-cart' );
+		wp_add_inline_script(
+			'buddyx-fluentcart-cart',
+			<<<'JS'
+(function() {
+	// Update cart count when cart changes
+	document.addEventListener('fluent_cart_updated', function(e) {
+		const cartCount = document.querySelector('.fc-cart-count');
+		if (cartCount && e.detail && e.detail.cart_data) {
+			const itemCount = e.detail.cart_data.length;
+			if (itemCount > 0) {
+				cartCount.textContent = itemCount;
+				cartCount.style.display = 'inline-block';
+			} else {
+				cartCount.style.display = 'none';
 			}
-		</style>
-		<?php
-	}
-
-	/**
-	 * Add cart-related scripts.
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 * @return void
-	 */
-	public function buddyx_fluentcart_add_cart_scripts() {
-		// Check if cart is enabled.
-		$cart_enabled = buddyx_is_truthy( get_theme_mod( 'site_header_enable_cart', true ) );
-		if ( ! $cart_enabled ) {
-			return;
 		}
-		?>
-		<script id="buddyx-fluentcart-cart-scripts">
-			(function() {
-				// Update cart count when cart changes
-				document.addEventListener('fluent_cart_updated', function(e) {
-					const cartCount = document.querySelector('.fc-cart-count');
-					if (cartCount && e.detail && e.detail.cart_data) {
-						const itemCount = e.detail.cart_data.length;
-						if (itemCount > 0) {
-							cartCount.textContent = itemCount;
-							cartCount.style.display = 'inline-block';
-						} else {
-							cartCount.style.display = 'none';
-						}
-					}
-				});
+	});
 
-				// Prevent the '#' anchor from jumping the page; FluentCart's own
-				// delegated document click listener (bound to the
-				// data-fluent-cart-cart-toggle-button attribute set on this link)
-				// handles the actual drawer open/close - preventDefault() here
-				// does not stop that listener from also seeing the click.
-				document.addEventListener('DOMContentLoaded', function() {
-					document.querySelectorAll('.fcart-cart-toggle-button').forEach(function(cartIcon) {
-						cartIcon.addEventListener('click', function(e) {
-							e.preventDefault();
-						});
-					});
-				});
-			})();
-		</script>
-		<?php
+	// Prevent the '#' anchor from jumping the page; FluentCart's own
+	// delegated document click listener (bound to the
+	// data-fluent-cart-cart-toggle-button attribute set on this link)
+	// handles the actual drawer open/close - preventDefault() here
+	// does not stop that listener from also seeing the click.
+	document.addEventListener('DOMContentLoaded', function() {
+		document.querySelectorAll('.fcart-cart-toggle-button').forEach(function(cartIcon) {
+			cartIcon.addEventListener('click', function(e) {
+				e.preventDefault();
+			});
+		});
+	});
+})();
+JS
+		);
 	}
 
 	/**

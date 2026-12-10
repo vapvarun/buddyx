@@ -44,3 +44,41 @@
 .single-sc_product .entry-footer {
     display: none;
 }
+/* Single product, collection and upsell pages: SureCart renders its own title,
+   media and breadcrumbs, so hide the theme's duplicates and go full width.
+   Moved unchanged from a PHP-printed style block, so !important stays. */
+/* stylelint-disable declaration-no-important */
+.single-sc_product .entry-header .entry-title,
+.single-sc_collection .entry-header .entry-title,
+.single-sc_upsell .entry-header .entry-title,
+.single-sc_product .entry-header-post,
+.single-sc_collection .entry-header-post,
+.single-sc_upsell .entry-header-post,
+.single-sc_product .post-thumbnail,
+.single-sc_collection .post-thumbnail,
+.single-sc_upsell .post-thumbnail,
+.single-sc_product .featured-wrap,
+.single-sc_collection .featured-wrap,
+.single-sc_upsell .featured-wrap,
+.single-sc_product .buddyx-breadcrumbs,
+.single-sc_collection .buddyx-breadcrumbs,
+.single-sc_upsell .buddyx-breadcrumbs,
+.single-sc_product .buddyx-breadcrumbs-wrapper,
+.single-sc_collection .buddyx-breadcrumbs-wrapper,
+.single-sc_upsell .buddyx-breadcrumbs-wrapper {
+    display: none !important;
+}
+/* stylelint-enable declaration-no-important */
+
+.single-sc_product .entry-content,
+.single-sc_collection .entry-content,
+.single-sc_upsell .entry-content {
+    margin-top: 0;
+}
+
+.single-sc_product .site-main,
+.single-sc_collection .site-main,
+.single-sc_upsell .site-main {
+    width: 100%;
+    max-width: 100%;
+}

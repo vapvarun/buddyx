@@ -109,9 +109,6 @@ class BuddyX_SureCart_Support {
 			return;
 		}
 
-		// Add inline CSS to hide duplicate elements.
-		add_action( 'wp_head', array( $this, 'buddyx_surecart_add_single_page_styles' ), 999 );
-
 		// Remove all actions from buddyx_sub_header hook.
 		$this->buddyx_surecart_remove_sub_header_actions();
 
@@ -165,59 +162,6 @@ class BuddyX_SureCart_Support {
 			return 'none'; // This will trigger the no-sidebar layout.
 		}
 		return $value;
-	}
-
-	/**
-	 * Add CSS to hide duplicate elements on single pages.
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 * @return void
-	 */
-	public function buddyx_surecart_add_single_page_styles() {
-		?>
-		<style id="buddyx-surecart-single-styles">
-			/* Hide duplicate title and featured image */
-			.single-sc_product .entry-header .entry-title,
-			.single-sc_collection .entry-header .entry-title,
-			.single-sc_upsell .entry-header .entry-title,
-			.single-sc_product .entry-header-post,
-			.single-sc_collection .entry-header-post,
-			.single-sc_upsell .entry-header-post,
-			.single-sc_product .post-thumbnail,
-			.single-sc_collection .post-thumbnail,
-			.single-sc_upsell .post-thumbnail,
-			.single-sc_product .featured-wrap,
-			.single-sc_collection .featured-wrap,
-			.single-sc_upsell .featured-wrap {
-				display: none !important;
-			}
-			
-			/* Hide sub-header/breadcrumb section */
-			.single-sc_product .buddyx-breadcrumbs,
-			.single-sc_collection .buddyx-breadcrumbs,
-			.single-sc_upsell .buddyx-breadcrumbs,
-			.single-sc_product .buddyx-breadcrumbs-wrapper,
-			.single-sc_collection .buddyx-breadcrumbs-wrapper,
-			.single-sc_upsell .buddyx-breadcrumbs-wrapper {
-				display: none !important;
-			}
-			
-			/* Ensure proper spacing and full width */
-			.single-sc_product .entry-content,
-			.single-sc_collection .entry-content,
-			.single-sc_upsell .entry-content {
-				margin-top: 0;
-			}
-			
-			.single-sc_product .site-main,
-			.single-sc_collection .site-main,
-			.single-sc_upsell .site-main {
-				width: 100%;
-				max-width: 100%;
-			}
-		</style>
-		<?php
 	}
 
 	/**

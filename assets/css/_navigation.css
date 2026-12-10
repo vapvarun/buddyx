@@ -41,6 +41,22 @@
     font-size: 24px;
 }
 
+/* Phones: extend the tap area through the container's inline padding to the
+   screen edge, so the last pixels of the header open the menu. Logical
+   properties keep it mirrored in RTL. */
+@media (max-width: 767px) {
+    .nav--toggle-small .menu-toggle {
+        position: relative;
+    }
+
+    .nav--toggle-small .menu-toggle::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline: 0 -15px;
+    }
+}
+
 .nav--toggle-sub .dropdown,
 .mobile-menu-heading {
     display: none;
@@ -156,6 +172,11 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
     .mobile-menu-opened .mobile-menu-close {
         opacity: 1;
         visibility: visible;
+    }
+
+    /* The page stays put behind the open drawer (the drawer scrolls on its own). */
+    body.mobile-menu-opened {
+        overflow: hidden;
     }
 
     .main-navigation .primary-menu-container {
@@ -767,9 +788,10 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
     }
 }
 
+/* 9px, not 8: Free's 15px icons plus the gap make each tap slot 24px, the WCAG 2.5.8 minimum. */
 @media (max-width: 400px) {
     .site-header {
-        --bx-header-icon-gap: 8px;
+        --bx-header-icon-gap: 9px;
     }
 }
 
@@ -1192,8 +1214,10 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
     content: "";
     position: absolute;
     inset-block: -10px;
-    inset-inline: 0;
-    margin-inline: auto;
+    /* Centred with left + translate: auto margins cannot centre a box wider than its link
+       (CSS pins it to the start edge), which left a dead gap on one side. */
+    left: 50%;
+    transform: translateX(-50%);
     inline-size: max(24px, calc(100% + var(--bx-header-icon-gap, 20px) + 2px));
 }
 
@@ -1206,7 +1230,7 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
 
 @media (max-width: 480px) {
     .main-navigation {
-        margin-left: auto;
+        margin-inline-start: auto;
     }
 
     .site-title a {

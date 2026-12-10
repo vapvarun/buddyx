@@ -676,6 +676,9 @@ class Component implements Component_Interface {
 	 * @return \WP_Theme_JSON_Data
 	 */
 	public static function filter_theme_json_palette( $json ) {
+		if ( ! self::custom_colors_enabled() ) {
+			return $json;
+		}
 		$map     = array( 'primary' => 'site_primary_color' );
 		$data    = $json->get_data();
 		$palette = $data['settings']['color']['palette']['theme'] ?? array();
@@ -1086,7 +1089,7 @@ class Component implements Component_Interface {
 	 * @return string CSS text (already includes the :root selector).
 	 */
 	public function build_token_css(): string {
-		$enabled = \get_theme_mod( 'site_custom_colors', true );
+		$enabled = self::custom_colors_enabled();
 		$mods    = $this->collect_mods();
 		$decls   = '';
 
@@ -1317,6 +1320,18 @@ class Component implements Component_Interface {
 	}
 
 	/**
+	 * Whether the owner's saved colours apply (Use Custom Colors, default on).
+	 *
+	 * Every reader of a saved colour goes through this: the token CSS, the
+	 * block palette and light_accent() (LearnDash, LearnPress).
+	 *
+	 * @return bool
+	 */
+	public static function custom_colors_enabled(): bool {
+		return \buddyx_is_truthy( \get_theme_mod( 'site_custom_colors', true ) );
+	}
+
+	/**
 	 * The light-mode brand colour: the owner's Theme Color, or the theme default.
 	 *
 	 * For plugins whose own design puts white text on a single brand colour in both
@@ -1326,7 +1341,7 @@ class Component implements Component_Interface {
 	 * @return string Hex colour.
 	 */
 	public static function light_accent(): string {
-		$primary = self::saved_brand_color( (array) \get_theme_mods(), 'site_primary_color' );
+		$primary = self::custom_colors_enabled() ? self::saved_brand_color( (array) \get_theme_mods(), 'site_primary_color' ) : '';
 		return '' !== $primary ? $primary : self::DEFAULT_ACCENT;
 	}
 

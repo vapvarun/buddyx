@@ -116,7 +116,7 @@ function buddyx_theme_login_load() {
 	// values; bare `if ( $enable_custom_login )` would treat literal 'off'
 	// as truthy and load the custom login head even when disabled.
 	if ( buddyx_is_truthy( get_theme_mod( 'enable_custom_login' ) ) ) {
-		add_action( 'login_head', 'login_custom_head', 150 );
+		add_action( 'login_enqueue_scripts', 'login_custom_head', 150 );
 	}
 }
 add_action( 'init', 'buddyx_theme_login_load' );
@@ -141,45 +141,39 @@ if ( ! function_exists( 'login_custom_head' ) ) {
 		$custom_login_logo_image_height = \BuddyX\Buddyx\Customizer_Framework\Field::sanitize_dimension( $custom_login_logo_image_height );
 		$custom_login_logo_space        = \BuddyX\Buddyx\Customizer_Framework\Field::sanitize_dimension( $custom_login_logo_space );
 
-		echo '<style>';
+		$css = '';
 
 		// `buddyx_is_truthy()` correctly recognizes 'on' / 1 / '1' / true /
 		// 'yes' as enabled and '' / 'off' / 0 / '0' / false / 'no' as
 		// disabled. Replaces an earlier defensive ad-hoc check
 		// (`! empty($x) && 'off' !== $x`) with the canonical helper.
 		if ( buddyx_is_truthy( get_theme_mod( 'enable_custom_login_logo' ) ) ) {
-			?>
-			.login h1 {
-				display: none !important;
-			}
-			<?php
+			$css .= '.login h1 { display: none !important; }';
 		}
 
-		if ( isset( $custom_login_logo_image ) && ! empty( $custom_login_logo_image ) ) {
-			?>
-			.login h1 a,
-			.login .wp-login-logo a {
-				background-image: url( <?php echo esc_url( $custom_login_logo_image ); ?> );
-				background-size: contain;
-				background-repeat: no-repeat;
-				display: block;
-				width: 84px;
-				height: 84px;
-				<?php
-				if ( ! empty( $custom_login_logo_image_width ) ) {
-					echo 'width:' . esc_attr( $custom_login_logo_image_width ) . ';';
-				}
-				if ( ! empty( $custom_login_logo_image_height ) ) {
-					echo 'height:' . esc_attr( $custom_login_logo_image_height ) . ';';
-				}
-				if ( ! empty( $custom_login_logo_space ) ) {
-					echo 'margin-bottom:' . esc_attr( $custom_login_logo_space ) . ';';
-				}
-				?>
+		if ( ! empty( $custom_login_logo_image ) ) {
+			$css .= '.login h1 a, .login .wp-login-logo a {'
+				. 'background-image: url(' . esc_url( $custom_login_logo_image ) . ');'
+				. 'background-size: contain;'
+				. 'background-repeat: no-repeat;'
+				. 'display: block;'
+				. 'width: 84px;'
+				. 'height: 84px;';
+			if ( ! empty( $custom_login_logo_image_width ) ) {
+				$css .= 'width:' . esc_attr( $custom_login_logo_image_width ) . ';';
 			}
-			<?php
+			if ( ! empty( $custom_login_logo_image_height ) ) {
+				$css .= 'height:' . esc_attr( $custom_login_logo_image_height ) . ';';
+			}
+			if ( ! empty( $custom_login_logo_space ) ) {
+				$css .= 'margin-bottom:' . esc_attr( $custom_login_logo_space ) . ';';
+			}
+			$css .= '}';
 		}
 
-		echo '</style>';
+		if ( '' !== $css ) {
+			// Attach to core's login stylesheet, enqueued on every wp-login.php screen.
+			wp_add_inline_style( 'login', $css );
+		}
 	}
 }
