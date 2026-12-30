@@ -59,7 +59,17 @@ if ( post_type_supports( $post_type_obj->name, 'author' ) ) {
 		$is_user = ! isset( $author->type ) || 'wpuser' === $author->type;
 		// A single author's name goes through `the_author`, so a co-author plugin can name everyone.
 		$name = 1 === count( $authors ) ? (string) apply_filters( 'the_author', $author->display_name ) : $author->display_name; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
-		if ( $is_buddypress_active && $is_user ) {
+		// Such a name can hold several people. WB Member Blog lists them, so each one links to their own page.
+		$writers = $name === $author->display_name ? array() : array_filter( array_map( 'get_userdata', (array) apply_filters( 'bpmb_post_writers', array( $author->ID ), $meta_post_id ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WB Member Blog filter.
+		if ( count( $writers ) > 1 ) {
+			$links = array();
+			foreach ( $writers as $writer ) {
+				$url = $is_buddypress_active ? bp_core_get_userlink( $writer->ID, false, true ) : get_author_posts_url( $writer->ID, $writer->user_nicename );
+
+				$links[ esc_html( $writer->display_name ) ] = sprintf( '<span class="author vcard"><a class="url fn n" href="%1$s">%2$s</a></span>', esc_url( $url ), esc_html( $writer->display_name ) );
+			}
+			$author_links[] = strtr( esc_html( $name ), $links );
+		} elseif ( $is_buddypress_active && $is_user ) {
 			$author_links[] = $name === $author->display_name
 				? bp_core_get_userlink( $author->ID )
 				: sprintf( '<a href="%1$s">%2$s</a>', esc_url( bp_core_get_userlink( $author->ID, false, true ) ), esc_html( $name ) );

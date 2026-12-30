@@ -800,7 +800,8 @@ function buddyx_ability_apply_page_layout( $input ) {
 	}
 	$saved = (string) get_post_meta( $post_id, '_wp_page_template', true );
 	$saved = '' === $saved ? 'default' : $saved;
-	$old   = array_search( $saved, $layouts, true );
+	// For posts two names share one template; the last one, full_width, says what it is.
+	$old = array_search( $saved, array_reverse( $layouts ), true );
 	update_post_meta( $post_id, '_wp_page_template', $layouts[ $preset ] );
 	clean_post_cache( $post_id ); // Page caches listen to this.
 	return array(
@@ -1710,6 +1711,9 @@ function buddyx_ability_insert_pattern( $input ) {
 	// Keep the page as it is now, so the change can be undone from the editor's revisions. WordPress skips a revision
 	// that would match the latest one, which then already holds the page as it is.
 	$revision = wp_save_post_revision( $post->ID );
+	if ( is_wp_error( $revision ) ) {
+		return $revision; // No saved copy, so no change that cannot be undone.
+	}
 	if ( ! $revision && wp_revisions_enabled( $post ) ) {
 		$revision = (int) key( wp_get_post_revisions( $post->ID, array( 'posts_per_page' => 1 ) ) );
 	}
