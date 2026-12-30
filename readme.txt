@@ -4,7 +4,7 @@ Tags: blog, e-commerce, one-column, block-patterns, block-styles, style-variatio
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 5.3.2
+Stable tag: 5.3.3
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,10 @@ Font Awesome Fonts, Copyright Dave Gandy
 License: SIL OFL 1.1 License - https://scripts.sil.org/OFL
 Source: https://fontawesome.com/
 
+Inter font, Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Newsreader font, Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+License: SIL OFL 1.1 License - https://scripts.sil.org/OFL (full text in assets/fonts/LICENSE.txt)
+
 Font Awesome Icons, Copyright Dave Gandy
 License: CC BY 4.0 License - https://creativecommons.org/licenses/by/4.0/
 Source: https://fontawesome.com/
@@ -126,6 +130,67 @@ Kirki Customizer Framework
 License URI: https://opensource.org/licenses/MIT
 
 == Changelog ==
+
+= 5.3.3 - December 2026 =
+
+AI agents can change the design, and Getting Started builds a whole site with Wbcom Assistant. Ships with BuddyX Pro 5.3.3.
+
+* New      - AI abilities (WordPress 6.9 and later): an AI agent can read the design, switch the color palette, set fonts, logo, menus and page layouts, change Customizer settings and add ready-made sections, for administrators only.
+* New      - Getting Started shows one tile for each kind of site Wbcom Assistant can build, with what it uses.
+* Improve  - With Google Fonts loaded locally, the browser no longer connects to Google at all.
+* Improve  - All text in the ready-made page sections can be translated, and their footers show the current year.
+* Improve  - Ready-made page sections: neutral example texts, example numbers and prices, and buttons and footer links that open pages of your own site. The footers print your site name. Pages you already made do not change.
+* Fix      - The byline of a single post shows the co-authors added by WB Member Blog Pro.
+* Fix      - A site title without a logo shows in full on phones.
+* Fix      - Card borders, field outlines and empty rating stars are visible in every style variation.
+* Fix      - Sites that saved fonts in the Site Editor before 5.3.0 no longer request font files the theme does not ship.
+* Fix      - Footer menus are styled on plugin pages too, such as BuddyNext activity and members.
+* Fix      - Ready-made footer sections: the site name and links are readable on the dark footers, in light and dark mode.
+* Fix      - AI tools: a wrong value for a WordPress or plugin setting, such as a page chosen as the logo, is refused with the reason instead of being saved as something else; hiding the site title hides it.
+* Fix      - The Customizer loads its new script after an update, instead of a copy kept by the browser.
+* Fix      - The last untranslated Customizer labels can be translated.
+* Fix      - Phone menu: items of an opened submenu are indented under their parent, the arrow is easy to see and turns when open, and right-to-left sites show it on the correct side.
+* Fix      - WooCommerce: a sale price has the same color as other prices and lines up with the product title.
+* Fix      - Dark mode: white text on a block with the Primary background is readable.
+* Fix      - Right-to-left sites: activity replies show the picture on the correct side, quotes have the right spacing, and the author picture on a single activity page is no longer cut off.
+* Fix      - Customizer preview: a newly picked Google font shows at once, and the site's own colors stay when a font size changes.
+* Fix      - Customizer: a font and its text color are both kept when you change them together or one after the other, in the preview and when published.
+* Fix      - Widget titles have the same size in the left, right and shop sidebars.
+* Fix      - Profile and group headers: the camera buttons for the cover and photo are visible on phones and with the keyboard.
+* Fix      - The Delete Account warning is readable in dark mode, and the subject of the open message in light mode.
+* Fix      - The title of the Search widget follows the heading font, like the other sidebar titles.
+* Fix      - Shop notices on phones: the button stands on its own line instead of splitting the text.
+* Fix      - WooCommerce product page: the arrow of the option lists shows in dark mode, and the option names, lists, quantity and Add to cart button line up and have the same height.
+* Fix      - WooCommerce product page on phones: the option lists use the full width, Add to cart fills its row, and the tabs stay on one row that you can swipe.
+* Fix      - Grouped products and product blocks outside the shop: the sale price has no colored background.
+* Fix      - Cart and checkout blocks: the Proceed to Checkout and Place Order buttons are as bold as the other shop buttons.
+* Fix      - Shop notices on wide screens: the text keeps clear of the button.
+* Fix      - The product search in a sidebar shows its whole hint; the button moves under the field when there is little room.
+* Fix      - List blog layout on phones: pictures fill the card and stay sharp.
+* Fix      - Links to a comment or heading stop below the sticky header instead of behind it.
+* Fix      - Dark mode: the Search block with the button inside has no white frame.
+* Fix      - Menus and tabs inside a page, such as BuddyBoss group menus, are no longer underlined like links in text.
+* Fix      - BuddyBoss: buttons on member cards are centred in the grid view.
+* Fix      - BuddyBoss: the show-password icon can be seen in dark mode.
+* Fix      - BuddyBoss: the member name on a profile is a clear heading.
+* Fix      - BuddyBoss: who can see a profile field can be read in dark mode.
+* Fix      - BuddyBoss: the group button is centred on phones.
+* Fix      - Phone menu: a long name wraps before its arrow button.
+* Fix      - BuddyBoss in right-to-left languages: the group header lines up with the page, and message icons no longer cover the text.
+* Fix      - Boxed sites: full-width blocks and featured images end at the edges of the box, so their text is no longer cut off.
+* Fix      - The Search block with the button inside shows one frame instead of two.
+* Fix      - The BuddyX Pro box on the Getting Started screen has an even frame.
+* Fix      - LifterLMS: the purchase page has space around its text, and plain notices are blue instead of red.
+* Fix      - Dark mode: text in a box with its own light background color is readable.
+* Fix      - Dark mode: LearnPress info messages are readable.
+* Fix      - Dark mode: LifterLMS, Tutor LMS and Dokan pages are readable, including the vendor sign-up, the store settings and Dokan's Add New Product screen.
+* Fix      - Dark mode: the window for choosing or uploading a picture is readable.
+* Fix      - WCFM Marketplace: the Store Setup screens for vendors always use light colors, so the text typed there can be read.
+* Fix      - Dark mode: the show-password icon on the WooCommerce login form can be seen.
+* Fix      - Tutor LMS: the line under the gap in a fill in the blanks question is visible.
+* Fix      - Tutor LMS in dark mode: quiz answers, results and lesson icons are readable, and an empty progress bar no longer looks full.
+* Fix      - The license text of the bundled fonts ships with the theme.
+* Compat   - Aligned with BuddyX Pro 5.3.3. Install both updates together.
 
 = 5.3.2 - December 2026 =
 

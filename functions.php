@@ -191,6 +191,8 @@ function buddyx_load_contextual() {
 		// Federated search support for Wbcom plugin content (BuddyNext /
 		// Jetonomy / Eventonomy / WPMediaVerse / Learnomy). Self-suppressing.
 		'/inc/compatibility/wbcom-search/search-federation.php',
+		// Abilities API: lets an AI agent read and change the design (WordPress 6.9+).
+		'/inc/abilities.php',
 	);
 
 	foreach ( $frontend_files as $file ) {

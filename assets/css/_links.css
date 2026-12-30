@@ -23,8 +23,8 @@ a:active {
 /* A link inside running text needs a cue besides colour (WCAG 1.4.1). In dark mode the default link colour equals the body
    text until the owner sets a dark link colour. Classed links are buttons, chips and menu items, so only plain links in
    prose are underlined: posts, comments, and paragraphs in Text and block widgets. Link lists in widgets are navigation and
-   stay plain (a footer menu typed into a Text widget must not change on update). */
-:is(.entry-content, .comment-content, .entry-summary) :is(p, li, dd, td, blockquote, figcaption) a:not([class]),
+   stay plain (a footer menu typed into a Text widget must not change on update), and so does a menu (nav) inside the content. */
+:is(.entry-content, .comment-content, .entry-summary) :is(p, li, dd, td, blockquote, figcaption) a:not([class], nav *),
 .widget_block p a:not([class]),
 .textwidget :is(p, dd, td, blockquote, figcaption) a:not([class]) {
 	text-decoration: underline;

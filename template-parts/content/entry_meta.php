@@ -57,13 +57,17 @@ if ( post_type_supports( $post_type_obj->name, 'author' ) ) {
 	}
 	foreach ( array_filter( $authors ) as $author ) {
 		$is_user = ! isset( $author->type ) || 'wpuser' === $author->type;
+		// A single author's name goes through `the_author`, so a co-author plugin can name everyone.
+		$name = 1 === count( $authors ) ? (string) apply_filters( 'the_author', $author->display_name ) : $author->display_name; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
 		if ( $is_buddypress_active && $is_user ) {
-			$author_links[] = bp_core_get_userlink( $author->ID );
+			$author_links[] = $name === $author->display_name
+				? bp_core_get_userlink( $author->ID )
+				: sprintf( '<a href="%1$s">%2$s</a>', esc_url( bp_core_get_userlink( $author->ID, false, true ) ), esc_html( $name ) );
 		} else {
 			$author_links[] = sprintf(
 				'<span class="author vcard"><a class="url fn n" href="%1$s">%2$s</a></span>',
 				esc_url( get_author_posts_url( $author->ID, $author->user_nicename ) ),
-				esc_html( $author->display_name )
+				esc_html( $name )
 			);
 		}
 	}

@@ -27,18 +27,18 @@
 	<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:62%">
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small","letterSpacing":"0.14em","textTransform":"uppercase","fontWeight":"600"}},"textColor":"accent"} -->
-		<p class="has-accent-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Founder, Editor</p>
+		<p class="has-accent-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><?php esc_html_e( 'From the founder', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|x-large","lineHeight":"1.3","fontStyle":"italic","fontWeight":"500","fontFamily":"var:preset|font-family|newsreader"},"spacing":{"margin":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|40"}}}} -->
-		<p style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40);font-family:var(--wp--preset--font-family--newsreader);font-size:var(--wp--preset--font-size--x-large);font-style:italic;font-weight:500;line-height:1.3">"I wanted a theme that respected typography the way magazines do - and accessibility the way the web should. Three years later, here we are."</p>
+		<p style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40);font-family:var(--wp--preset--font-family--newsreader);font-size:var(--wp--preset--font-size--x-large);font-style:italic;font-weight:500;line-height:1.3"><?php echo wp_kses_post( __( '"Tell visitors in one or two sentences why you started. Use your own words, the way you would say it in person."', 'buddyx' ) ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|medium","fontWeight":"600","lineHeight":"1.3"},"spacing":{"margin":{"bottom":"0"}}}} -->
-		<p style="margin-bottom:0;font-size:var(--wp--preset--font-size--medium);font-weight:600;line-height:1.3">Aria Patel</p>
+		<p style="margin-bottom:0;font-size:var(--wp--preset--font-size--medium);font-weight:600;line-height:1.3"><?php esc_html_e( 'Founder name', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small"},"spacing":{"margin":{"top":"4px","bottom":"0"}}},"textColor":"contrast-3"} -->
-		<p class="has-contrast-3-color has-text-color" style="margin-top:4px;margin-bottom:0;font-size:var(--wp--preset--font-size--small)">Founder · wbcomdesigns</p>
+		<p class="has-contrast-3-color has-text-color" style="margin-top:4px;margin-bottom:0;font-size:var(--wp--preset--font-size--small)"><?php esc_html_e( 'Founder', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:column -->

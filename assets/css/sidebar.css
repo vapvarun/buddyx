@@ -91,8 +91,7 @@
 }
 
 /* Block widgets (Search label, Recent Posts and Recent Comments headings) share the classic widget title scale. */
-.primary-sidebar .widget .wp-block-heading,
-.primary-sidebar .widget .wp-block-search__label {
+:is(.primary-sidebar, .left-sidebar, .woo-primary-sidebar, .woo-left-sidebar) .widget :is(.wp-block-heading, .wp-block-search__label) {
     font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.3;
@@ -100,7 +99,7 @@
 }
 
 /* Sidebar widget system: one title scale and one list/row treatment for the widgets that ship with BuddyPress and bbPress. */
-.primary-sidebar .widget .widget-title {
+:is(.primary-sidebar, .left-sidebar, .woo-primary-sidebar, .woo-left-sidebar) .widget .widget-title {
     font-size: 1.0625rem;
     line-height: 1.3;
     margin: 0 0 12px;

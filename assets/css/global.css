@@ -703,6 +703,11 @@ were hidden (via .neverending) before. */
     border-color: var(--bx-color-border-strong) !important;
 }
 
+/* "Select a country / region..." and WCFM's "Choose ..." are pale grey or #444. Same muted grey as the other placeholders. Here, not in the WooCommerce sheet, because plugins use these boxes on pages without it. */
+.select2-container.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: var(--bx-color-fg-muted);
+}
+
 /* WooCommerce draws cart remove links and required asterisks from --wc-red (#a00), which is 2.3:1 on the dark surface. This lives here, not in the WooCommerce sheet, because the mini cart also shows on pages where that sheet is not loaded. */
 :root[data-bx-mode="dark"] {
     --wc-red: var(--bx-color-error);

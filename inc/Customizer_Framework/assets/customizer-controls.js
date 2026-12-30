@@ -222,6 +222,10 @@
 			// changes still emits a coherent shape (Kirki preserved this).
 			hidden.value = JSON.stringify(initial);
 
+			// The text color is a setting of its own; once changed here, a later font change must not bring the old one back.
+			const colorSetting = wp.customize(ctl.setting.id + '[color]');
+			const loadedColor = colorSetting && colorSetting.get();
+
 			const sync = () => {
 				// Merge over the current setting so foreign sub-keys (e.g. [color])
 				// that other sections may own — survive untouched.
@@ -238,6 +242,9 @@
 					'text-align':      alignEl ? alignEl.value : (base['text-align'] || ''),
 					'text-decoration': decorEl ? decorEl.value : (base['text-decoration'] || ''),
 				});
+				if (colorSetting && colorSetting.get() !== loadedColor) {
+					v.color = colorSetting.get();
+				}
 				hidden.value = JSON.stringify(v);
 				ctl.setting.set(v);
 			};
@@ -384,7 +391,7 @@
 					e.preventDefault();
 					if (!frame) {
 						frame = wp.media({
-							title: 'Select Background Image',
+							title: window.buddyxCustomizerText.selectImage,
 							library: { type: 'image' },
 							multiple: false,
 						});
@@ -484,6 +491,18 @@
 				ctl.setting.set(v);
 				updateFill();
 			};
+			// Follow changes made elsewhere (a font or colour preset setting this
+			// value): move the slider and number without writing the setting back.
+			ctl.setting.bind((value) => {
+				const mm = String(value || '').match(/^(-?[\d.]+)/);
+				if (!mm || mm[1] === numberEl.value) {
+					return;
+				}
+				rangeEl.value = mm[1];
+				numberEl.value = mm[1];
+				hidden.value = mm[1] + unit;
+				updateFill();
+			});
 			rangeEl.addEventListener('input', () => sync(rangeEl));
 			numberEl.addEventListener('change', () => sync(numberEl));
 		},
@@ -519,7 +538,7 @@
 				wrap.className = 'buddyx-repeater-row';
 				const handle = document.createElement('span');
 				handle.className = 'buddyx-repeater-handle';
-				handle.setAttribute('aria-label', 'Drag to reorder');
+				handle.setAttribute('aria-label', window.buddyxCustomizerText.drag);
 				handle.textContent = '⋮⋮';
 				wrap.appendChild(handle);
 
@@ -540,7 +559,7 @@
 				const trash = document.createElement('button');
 				trash.type = 'button';
 				trash.className = 'buddyx-repeater-trash';
-				trash.textContent = 'Remove';
+				trash.textContent = window.buddyxCustomizerText.remove;
 				trash.addEventListener('click', () => {
 					wrap.remove();
 					sync();
@@ -609,7 +628,7 @@
 				li.dataset.slug = item.slug;
 				const handle = document.createElement('span');
 				handle.className = 'buddyx-sortable-handle';
-				handle.setAttribute('aria-label', 'Drag to reorder');
+				handle.setAttribute('aria-label', window.buddyxCustomizerText.drag);
 				handle.textContent = '⋮⋮';
 				li.appendChild(handle);
 				const lab = document.createElement('label');

@@ -636,6 +636,51 @@ React layout, only section 1 needs re-checking.
     background-color: var(--bx-color-border-strong);
 }
 
+/* Add / edit product: Dokan gives these labels, hints, the price fields and the lines fixed light mode colours. */
+[data-bx-mode="dark"] .dokan-dashboard .dokan-form-field-label,
+[data-bx-mode="dark"] .dokan-dashboard :is(.components-radio-control__label, .components-checkbox-control__label) {
+    color: var(--bx-color-fg) !important;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard .dokan-form-field-description,
+[data-bx-mode="dark"] .dokan-dashboard .components-base-control__help,
+[data-bx-mode="dark"] .dokan-dashboard :is(.components-input-control__input, .dokan-price-input input)::placeholder {
+    color: var(--bx-color-fg-muted) !important;
+    opacity: 1;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard :is(.dokan-price-input input, input[name="dokan_date_time_picker_input"]) {
+    background-color: var(--bx-color-input-bg) !important;
+    border-color: var(--bx-color-border) !important;
+    color: var(--bx-color-fg) !important;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard [class*="dataforms-layouts-card"] :is([class*="__content"], [class*="__header"]),
+[data-bx-mode="dark"] .dokan-dashboard :is([class*="dokan-product-"], [class*="border-[#E9E9E9]"], textarea) {
+    border-color: var(--bx-color-border) !important;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard .dataviews-view-table__actions-column--stuck::after {
+    background-color: var(--bx-color-border);
+}
+
+[data-bx-mode="dark"] .dokan-dashboard .components-datetime__date [class*="__day-of-week"] {
+    color: var(--bx-color-fg-muted);
+}
+
+[data-bx-mode="dark"] .dokan-dashboard .components-validated-control__indicator.is-invalid,
+[data-bx-mode="dark"] .dokan-dashboard [class*="text-red-6"] {
+    color: var(--bx-color-error) !important;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard :is(textarea, input[name="dokan_date_time_picker_input"], [class*="ring-[#E9E9E9]"]):not(:focus, :focus-within) {
+    --tw-ring-color: var(--bx-color-border) !important;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard input[type="checkbox"][class*="border-gray-3"]:not(:checked) {
+    border-color: var(--bx-color-fg-muted) !important;
+}
+
 /* DataForm card headers + Dokan's own card-title wrapper */
 [data-bx-mode="dark"] .dokan-dashboard .dokan-form-card-title,
 [data-bx-mode="dark"] .dokan-dashboard .dokan-form-card-header-content,
@@ -711,8 +756,17 @@ React layout, only section 1 needs re-checking.
     background-color: var(--bx-color-bg-muted) !important;
 }
 
-[data-bx-mode="dark"] .dokan-dashboard .react-select [class*="-multiValue"] [class*="-label"] {
+[data-bx-mode="dark"] .dokan-dashboard .react-select [class*="-multiValue"] :is([class*="-label"], div, span),
+[data-bx-mode="dark"] .dokan-dashboard .react-select input[role="combobox"] {
     color: var(--bx-color-fg) !important;
+}
+
+/* The attribute value list hangs on <body>, outside the rules above. */
+[data-bx-mode="dark"] body[class*="dokan-dashboard"] > div > [class*="css-"][class*="-menu"] {
+    --colors-primary-50: var(--bx-color-border-strong);
+
+    background-color: var(--bx-color-bg-elevated);
+    color: var(--bx-color-fg);
 }
 
 [data-bx-mode="dark"] .dokan-dashboard .react-select__multi-value__label {
@@ -1186,83 +1240,7 @@ React layout, only section 1 needs re-checking.
 
 
 
-/* ---- 8. WordPress media modal (`wp.media`) ----
- * Opened from the vendor dashboard for product images, the store banner,
- * profile picture, etc. It is WP core admin CSS loaded on the front end
- * and appends to <body>, so it sits under `.dokan-dashboard`. Text was
- * inheriting the theme's #f5f5f5 onto a #fff panel (white on white). */
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-modal-content,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-frame-content,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-frame-toolbar,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-toolbar,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-sidebar,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachments-browser .media-toolbar,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .uploader-inline {
-    background-color: var(--bx-color-bg-elevated) !important;
-    color: var(--bx-color-fg) !important;
-    border-color: var(--bx-color-border) !important;
-}
-
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-frame-menu .media-menu,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-frame-router .media-router {
-    background-color: var(--bx-color-bg-muted) !important;
-    border-color: var(--bx-color-border) !important;
-}
-
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-menu .media-menu-item,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-router .media-menu-item,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-frame-title h1,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachment-details .setting,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachment-info,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .uploader-inline-content,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal label {
-    color: var(--bx-color-fg) !important;
-}
-
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-menu-item:hover,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-menu-item.active,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-router .media-menu-item.active {
-    background-color: var(--bx-color-bg-elevated) !important;
-    color: var(--bx-color-fg) !important;
-}
-
-/* Grid + individual attachments. */
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachments,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachment .attachment-preview,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachment .thumbnail {
-    background-color: var(--bx-color-bg-elevated) !important;
-}
-
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachment.selected .attachment-preview,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .attachment.details .attachment-preview {
-    box-shadow: inset 0 0 0 3px var(--bx-color-bg-elevated), inset 0 0 0 5px var(--bx-color-accent) !important;
-}
-
-/* Toolbar controls: date filter <select>, search box. */
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-toolbar select,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-toolbar input[type="search"],
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-toolbar .search {
-    background-color: var(--bx-color-input-bg) !important;
-    border-color: var(--bx-color-border) !important;
-    color: var(--bx-color-fg) !important;
-}
-
-/* Modal buttons (Select Files, Use this media). `.button` is white/#e2e2e2. */
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-button,
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .button:not(.button-primary),
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .browser.button {
-    background-color: var(--bx-color-bg-muted) !important;
-    border-color: var(--bx-color-border-strong) !important;
-    color: var(--bx-color-fg) !important;
-}
-
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-modal-close {
-    color: var(--bx-color-fg) !important;
-}
-
-[data-bx-mode="dark"] .dokan-dashboard .media-modal .media-modal-close:hover {
-    color: var(--bx-color-accent) !important;
-}
+/* ---- 8. WordPress picture window: inc/Shared/Light_Box.php keeps it light. ---- */
 
 /* the semi-transparent backdrop behind the modal. */
 [data-bx-mode="dark"] .dokan-dashboard .media-modal-backdrop {
@@ -1344,6 +1322,46 @@ keeps Dokan's own look.
 :root[data-bx-mode="dark"] .dokan-single-store .profile-frame .profile-info-box .profile-info-summery-wrapper .profile-info-summery .profile-info .dokan-store-info a,
 :root[data-bx-mode="dark"] .dokan-single-store .profile-frame .profile-info-box .profile-info-summery-wrapper .profile-info-summery .profile-info .dokan-store-info i {
     color: var(--bx-color-fg);
+}
+
+/* Vendor sign-in and sign-up page (Vendor Onboarding): Dokan fixes black headings, grey labels and white fields. */
+[data-bx-mode="dark"] .dokan-vendor-onboarding .entry-title,
+[data-bx-mode="dark"] .dokan-onboarding-container :is(h2, .dps-pack-price, .pack_content b) {
+    color: var(--global-title-color);
+}
+
+[data-bx-mode="dark"] .dokan-onboarding-container :is(label, .help-block, .description, .dps-rec-period, .pack_content) {
+    color: var(--bx-color-fg-muted);
+}
+
+[data-bx-mode="dark"] .dokan-onboarding-container :is(input:not([type="checkbox"], [type="radio"], [type="submit"]), select, textarea) {
+    background-color: var(--bx-color-bg-elevated);
+    border-color: var(--bx-color-border-strong);
+    color: var(--bx-color-fg);
+}
+
+[data-bx-mode="dark"] .dokan-onboarding-container :is(.button, .dokan-btn, button[type="submit"]) {
+    background-color: var(--button-background-color);
+    color: var(--button-text-color);
+}
+
+[data-bx-mode="dark"] .dokan-onboarding-container .dps-pack {
+    background-color: var(--bx-color-bg-elevated);
+    border-color: var(--bx-color-border);
+}
+
+/* Store Settings: Dokan fixes a light section header and near-black tabs. */
+[data-bx-mode="dark"] .dokan-vendor-store-settings [data-testid^="settings-section-"] > :is([role="button"], div:first-child) {
+    background-color: var(--bx-color-bg-muted);
+}
+
+[data-bx-mode="dark"] .dokan-vendor-store-settings [data-testid="settings-tabs"] [role="tab"]:not([aria-selected="true"]) {
+    color: var(--bx-color-fg-muted) !important;
+}
+
+[data-bx-mode="dark"] .dokan-dashboard .dokan-layout [role="tab"][aria-selected="true"],
+[data-bx-mode="dark"] .dokan-vendor-store-settings [data-testid="settings-tabs"] [role="tab"]:is([aria-selected="true"], :hover, :focus-visible) {
+    color: var(--bx-color-fg) !important;
 }
 
 /* stylelint-enable no-descending-specificity */

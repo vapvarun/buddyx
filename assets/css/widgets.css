@@ -255,6 +255,13 @@ ol.wp-block-latest-comments {
     margin: -1rem -1rem 1rem;
     padding: 1rem;
     border-bottom: 1px solid var(--bx-color-border, var(--global-border-color));
+    color: var(--global-title-color);
+}
+
+/* WordPress core pins the search label to width:100% of the form, which stops the title bar short of the card edges. */
+.widget-area .widget_block .wp-block-search__label {
+    width: auto;
+    display: block;
 }
 
 /* Tag cloud as chips; the inline font size WordPress prints is reset at the end of this file. */

@@ -565,6 +565,10 @@ article .entry-header {
         margin-bottom: 15px;
     }
 
+    .buddyx-article-list-thumbnail .post-thumbnail img {
+        width: 100%;
+    }
+
     .buddyx-article--list .format-gallery .buddyx-article-list-thumbnail {
         max-width: 100%;
     }
@@ -1151,7 +1155,7 @@ article .entry-header {
     left: auto;
     right: auto;
     margin-left: 50%;
-    width: 100vw;
+    width: min(100vw, var(--bx-box-width, 100vw));
     transform: translateX(-50%);
     max-width: calc(var(--container-xl));
     position: relative;
@@ -1414,7 +1418,7 @@ article .entry-header {
         display: flex;
         flex-direction: row-reverse;
         margin-left: 50%;
-        width: 100vw;
+        width: min(100vw, var(--bx-box-width, 100vw));
         transform: translateX(-50%);
         max-width: 1600px;
         background: var(--bx-color-bg-muted);
@@ -1705,10 +1709,11 @@ body.single-lcn_notes .content-wrapper {
 .page-template-full-width-container .entry-content > .alignfull,
 .post-template-post-full-large .entry-content > .alignfull,
 .post-template-post-full-small .entry-content > .alignfull {
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    max-width: 100vw;
-    width: 100vw;
+    --bx-page-width: min(100vw, var(--bx-box-width, 100vw)); /* the screen, or the box of a boxed site */
+    margin-left: calc(50% - var(--bx-page-width) / 2);
+    margin-right: calc(50% - var(--bx-page-width) / 2);
+    max-width: var(--bx-page-width);
+    width: var(--bx-page-width);
 }
 
 /*--------------------------------------------------------------
@@ -1839,6 +1844,11 @@ body.single-lcn_notes .content-wrapper {
 
 .has-tertiary-background-color {
     background-color: var(--wp--preset--color--tertiary, var(--bx-color-legacy-tertiary));
+}
+
+/* The retired slug has no dark value of its own; base-2 is the same pale grey and has one. */
+[data-bx-mode="dark"] .has-tertiary-background-color {
+    background-color: var(--wp--preset--color--base-2);
 }
 
 /*--------------------------------------------------------------

@@ -703,9 +703,10 @@ body .course-price .origin-price.origin-price.origin-price.origin-price.origin-p
     opacity: 1;
 }
 
+/* The boxes keep LearnPress's light tints in dark mode, so the text stays dark. */
 .learn-press-message.info,
 .learn-press-message.info > div {
-    color: var(--bx-color-fg);
+    color: rgb(17, 17, 17);
 }
 
 /* LearnPress reads its base text colour (#333) for card links and buttons. */

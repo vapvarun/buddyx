@@ -29,9 +29,11 @@
 namespace BuddyX\Buddyx\Tokens;
 
 require_once dirname( __DIR__ ) . '/Shared/Color_Math.php';
+require_once dirname( __DIR__ ) . '/Shared/Light_Box.php';
 
 use BuddyX\Buddyx\Component_Interface;
 use BuddyX\Shared\Color_Math;
+use BuddyX\Shared\Light_Box;
 use function add_action;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,6 +44,7 @@ defined( 'ABSPATH' ) || exit;
 class Component implements Component_Interface {
 
 	use Color_Math;
+	use Light_Box;
 
 	/**
 	 * Theme default brand colour (light mode).
@@ -639,6 +642,7 @@ class Component implements Component_Interface {
 	 */
 	public function initialize() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'emit_tokens' ), 20 );
+		add_filter( 'render_block', array( __CLASS__, 'mark_light_box' ), 10, 2 );
 		add_action( 'customize_register', array( $this, 'register_live_preview' ), 1000 );
 		add_action( 'customize_preview_init', array( $this, 'keep_live_tokens_applied' ) );
 		add_action( 'wp_head', array( $this, 'emit_mode_script' ), 1 );
@@ -1038,14 +1042,15 @@ class Component implements Component_Interface {
 	 * Selective refresh adds a title ("Shift-click to edit") to every partial
 	 * container. On a <style> element a title makes it a named alternate style
 	 * sheet, which browsers may not apply, so the re-rendered tokens were ignored.
-	 * The preview removes the title whenever the token block renders.
+	 * The title is removed right after WordPress adds it: when the partial is ready
+	 * and whenever the token block renders.
 	 *
 	 * @return void
 	 */
 	public function keep_live_tokens_applied() {
 		wp_add_inline_script(
 			'customize-selective-refresh',
-			'(function(api){function strip(){var el=document.getElementById("buddyx-tokens-inline-css");if(el){el.removeAttribute("title");}}api.bind("preview-ready",function(){strip();api.selectiveRefresh.bind("partial-content-rendered",function(p){if(p.partial&&p.partial.id==="buddyx_tokens"){strip();}});});})(wp.customize);'
+			'(function(api){function strip(){var el=document.getElementById("buddyx-tokens-inline-css");if(el){el.removeAttribute("title");}}api.bind("preview-ready",function(){var p=api.selectiveRefresh.partial("buddyx_tokens");if(p){p.deferred.ready.done(strip);}api.selectiveRefresh.bind("partial-content-rendered",function(p){if(p.partial&&p.partial.id==="buddyx_tokens"){strip();}});});})(wp.customize);'
 		);
 	}
 
@@ -1175,7 +1180,7 @@ class Component implements Component_Interface {
 			$decls      .= self::legacy_alias_declarations() . self::auto_button_text_decls( $mods );
 			$light_block = ':root{' . $decls . '}';
 			$dark_block  = $this->build_dark_block( $variation_is_dark ? $variation_decls : '', self::dark_brand_tokens( '', '' ) );
-			return $light_block . $dark_block;
+			return $light_block . $dark_block . self::light_box_css( $decls . self::color_alias_declarations() );
 		}
 
 		// Customer-driven base colors that get the full derived-variants set.
@@ -1316,7 +1321,20 @@ class Component implements Component_Interface {
 		}
 		$dark_block = $this->build_dark_block( $variation_is_dark ? $variation_decls . $dark_customer_decls : '', self::dark_brand_tokens( $dark_base, $button ) );
 
-		return $light_block . $dark_block;
+		return $light_block . $dark_block . self::light_box_css( $decls . self::color_alias_declarations() );
+	}
+
+	/**
+	 * The older color names, each pointing at its token. The light values of these sit in the stylesheet.
+	 */
+	private static function color_alias_declarations(): string {
+		$out = '';
+		foreach ( array_merge( self::$simple_color_tokens, self::$typography_color_tokens ) as $cfg ) {
+			foreach ( $cfg['aliases'] as $alias ) {
+				$out .= $alias . ':var(' . $cfg['token'] . ');';
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -1529,6 +1547,8 @@ class Component implements Component_Interface {
 				'def'    => $default,
 				'force'  => $force,
 				'legacy' => '',
+				// WCFM's vendor setup page is a fixed light page; its class loads on that page only.
+				'page'   => \class_exists( 'WCFMmp_Store_Setup', false ) ? 'light' : '',
 			)
 		);
 	}
@@ -1681,6 +1701,18 @@ class Component implements Component_Interface {
 	);
 
 	/**
+	 * How much of the variation's text colour (contrast) each line token
+	 * mixes into base-3, so borders stay visible on that variation's cards.
+	 *
+	 * @var array<string, int>
+	 */
+	protected static array $variation_border_mix = array(
+		'--bx-color-border'        => 18,
+		'--bx-color-border-strong' => 32,
+		'--bx-color-input-border'  => 32,
+	);
+
+	/**
 	 * --bx-* base tokens that get the full derived-variants set (-rgb / -hover
 	 * / -active / -focus / -bg / -bg-strong / -border / -disabled / -inverse)
 	 * whenever a value is emitted for them — variation overlay or customer
@@ -1809,6 +1841,8 @@ class Component implements Component_Interface {
 
 		$decls     = '';
 		$has_slugs = array_column( $palette, 'slug' );
+		$by_slug   = array_column( $palette, 'color', 'slug' );
+		$contrast  = self::normalize_color( (string) ( $by_slug['contrast'] ?? '' ) );
 		foreach ( $palette as $entry ) {
 			$pal_slug = $entry['slug'] ?? '';
 			$color    = $entry['color'] ?? '';
@@ -1839,7 +1873,14 @@ class Component implements Component_Interface {
 			foreach ( self::$variation_palette_targets[ $pal_slug ] ?? array() as $bx_token ) {
 				// Links take the accent by reference, so a Theme Color the owner picks
 				// after the variation recolours them too.
-				$value     = ( 'accent' === $pal_slug && '--bx-color-link' === $bx_token ) ? 'var(--bx-color-accent)' : $normalized;
+				$value = ( 'accent' === $pal_slug && '--bx-color-link' === $bx_token ) ? 'var(--bx-color-accent)' : $normalized;
+				// base-3 is a muted fill, close to the card colour in every
+				// variation (Pastel #F0F4F8 on #FAF5FF is 1.05:1), so used as-is
+				// borders, field outlines and empty rating stars vanish. Lines
+				// take it mixed toward the text colour instead.
+				if ( 'base-3' === $pal_slug && '' !== $contrast && isset( self::$variation_border_mix[ $bx_token ] ) ) {
+					$value = 'color-mix(in srgb, ' . $normalized . ', ' . $contrast . ' ' . self::$variation_border_mix[ $bx_token ] . '%)';
+				}
 				$decls    .= self::emit_variation_token( $bx_token, $value, $on_dark );
 				$covered[] = $bx_token;
 			}

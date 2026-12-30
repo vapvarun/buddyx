@@ -211,7 +211,15 @@ function buddyx_initMenuMore() {
 		}
 		// Only while the menu is laid out as the desktop row; the mobile panel
 		// (or a hidden desktop menu below the owner's breakpoint) lists every item.
-		if (menu.getClientRects().length) {
+		// The phone panel (its heading only shows there) slides in from the
+		// side; it is still laid out off screen, so it must not count as the row.
+		const panelHeading = menu
+			.closest('nav')
+			?.querySelector('.mobile-menu-heading');
+		const phonePanel = !!(
+			panelHeading && panelHeading.getClientRects().length
+		);
+		if (menu.getClientRects().length && !phonePanel) {
 			moveToMore();
 			// Even More (or the header icons after it) does not fit beside a long title: let the title wrap so the menu and icons get their room.
 			const nav = menu.closest('nav');

@@ -2,8 +2,8 @@
 /**
  * BuddyPress - Members Friends Requests Loop
  *
- * @since 5.3.2
- * @version 5.3.2
+ * @since 5.0.0
+ * @version 5.0.0
  *
  * @package buddyx
  */

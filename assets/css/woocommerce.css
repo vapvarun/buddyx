@@ -188,11 +188,12 @@
     font-weight: 500;
 }
 
-/* Sale prices are not highlighted: the global ins highlight stays off for every price, widgets included. */
+/* Sale prices look like other prices: the global ins highlight and color stay off for every price, widgets included. */
 .price ins,
 ul.product_list_widget ins,
 ul.cart_list ins {
     background: transparent;
+    color: inherit;
     text-decoration: none;
 }
 
@@ -301,11 +302,6 @@ ul.cart_list ins {
     color: var(--color-theme-primary);
     font-size: 20px;
     font-weight: 500;
-}
-
-.woocommerce div.product p.price>span,
-.woocommerce div.product span.price>span {
-    margin: 0 4px;
 }
 
 .woocommerce div.product p.price ins,
@@ -470,6 +466,16 @@ ul.cart_list ins {
 .woocommerce-info::before,
 .woocommerce-message::before {
     left: 15px;
+}
+
+/* A notice prints its button before the text: on phones it gets its own line instead of splitting the words. */
+@media (max-width: 640px) {
+    :root :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) .button {
+        display: block;
+        float: none;
+        width: fit-content;
+        margin-block: 0.5rem;
+    }
 }
 
 .product_meta>span {
@@ -711,11 +717,6 @@ form.woocommerce-cart-form {
 .select2-dropdown {
     background-color: var(--bx-color-bg-elevated);
     border-color: var(--bx-color-border-strong);
-}
-
-/* "Select a country / region..." used WooCommerce's #444: 1.9:1 on the dark field. Same muted grey as the other placeholders. */
-.select2-container.select2-container--default .select2-selection--single .select2-selection__placeholder {
-    color: var(--bx-color-fg-muted);
 }
 
 .select2-container--default .select2-selection--single .select2-selection__rendered,
@@ -1090,3 +1091,126 @@ button.fancybox-button {
     padding: 0;
 }
 /* stylelint-enable declaration-no-important */
+
+/* stylelint-disable selector-disallowed-list */
+/* The show-password eye is a black background picture, so only a filter changes it. */
+:root[data-bx-mode="dark"] .show-password-input::before {
+    filter: invert(1);
+}
+/* stylelint-enable selector-disallowed-list */
+
+/*--------------------------------------------------------------
+# Product options, quantity and Add to cart
+--------------------------------------------------------------*/
+
+/* Labels start where the title and the price start. */
+.woocommerce div.product form.cart .variations :is(th, td) {
+    padding-inline: 0;
+    text-align: start;
+}
+
+.woocommerce div.product form.cart .variations th.label {
+    padding-inline-end: 1rem;
+}
+
+/* WooCommerce paints its own black arrow; the theme arrow also shows in dark mode. */
+:root .woocommerce div.product form.cart .variations select {
+    margin-inline-end: 0;
+    padding-inline: 12px 40px;
+    background-color: var(--bx-color-bg-elevated);
+    background-image: var(--bx-select-arrow);
+    background-position: var(--bx-select-arrow-x, right) 1rem center;
+    background-size: auto;
+    border-radius: var(--button-border-radius);
+}
+
+/* The fields and the button of one form share one height. */
+.woocommerce div.product form.cart :is(.variations select, div.quantity, .quantity:not(.buddyx-quantity) .qty, .single_add_to_cart_button) {
+    min-height: 2.75rem;
+}
+
+@media (max-width: 640px) {
+    .woocommerce div.product form.cart .variations :is(th, td) {
+        display: block;
+        width: 100%;
+    }
+
+    .woocommerce div.product form.cart .variations th.label {
+        padding-block-end: 0.25rem;
+    }
+
+    .woocommerce div.product form.cart .variations td.value {
+        padding-block-start: 0;
+    }
+
+    .woocommerce div.product form.cart .variations select {
+        width: 100%;
+    }
+
+    .woocommerce div.product form.cart:not(.variations_form, .grouped_form),
+    .woocommerce div.product form.cart .variations_button {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .woocommerce div.product form.cart .single_add_to_cart_button {
+        flex: 1 1 auto;
+        margin-inline-end: 0;
+    }
+
+    .woocommerce div.product form.grouped_form .single_add_to_cart_button {
+        width: 100%;
+    }
+
+    /* The tabs stay on one row that scrolls sideways, so no tab is left alone on a second line. */
+    .woocommerce div.product .woocommerce-tabs ul.tabs {
+        display: flex;
+        justify-content: safe center;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .woocommerce div.product .woocommerce-tabs ul.tabs li {
+        flex: 0 0 auto;
+    }
+
+    /* The scrolling row cuts what sticks out, so the focus frame is drawn inside the tab. */
+    :root .woocommerce div.product .woocommerce-tabs ul.tabs.wc-tabs li a:focus-visible {
+        outline-offset: -2px !important; /* stylelint-disable-line declaration-no-important -- _accessibility.css sets it with !important. */
+    }
+}
+
+/* Sale prices in grouped products, order totals and product blocks look like those in the shop. */
+ins:has(.woocommerce-Price-amount),
+:is(.wc-block-components-product-price, .wc-block-grid__product-price) ins {
+    background: transparent;
+    color: inherit;
+}
+
+/* The text of a notice keeps clear of its button. */
+@media (min-width: 641px) {
+    :root :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) > .button {
+        margin-inline-start: 1rem;
+    }
+}
+
+/* In a narrow sidebar the button moves under the search field, so its hint stays readable. */
+.widget .woocommerce-product-search {
+    flex-wrap: wrap;
+}
+
+.widget .woocommerce-product-search input[type="search"] {
+    flex: 100 1 10rem;
+}
+
+.widget .woocommerce-product-search button[type="submit"] {
+    flex: 1 0 auto;
+}
+
+/* The buttons of the cart and checkout blocks are as bold as every other shop button. */
+:root .wp-block-woocommerce-cart .wc-block-cart__submit-button.wc-block-components-button,
+:root .wp-block-woocommerce-checkout .wc-block-components-checkout-place-order-button.wc-block-components-button {
+    font-weight: 700;
+}

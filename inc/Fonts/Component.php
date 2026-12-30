@@ -30,7 +30,7 @@ class Component implements Component_Interface, Templating_Component_Interface {
 	 *
 	 * Do not access this property directly, instead use the `get_google_fonts()` method.
 	 *
-	 * @var array
+	 * @var array|null
 	 */
 	protected $google_fonts;
 
@@ -76,10 +76,80 @@ class Component implements Component_Interface, Templating_Component_Interface {
 		add_action( 'wp_enqueue_scripts', array( $this, 'action_enqueue_fonts' ) );
 		add_action( 'customize_save_after', array( $this, 'queue_local_fonts_build' ), 20 );
 		add_action( 'after_setup_theme', array( $this, 'action_add_editor_fonts' ) );
+		add_action(
+			'customize_preview_init',
+			function () {
+				$this->google_fonts = null; // Collected before the unpublished choices were known.
+			}
+		);
 		add_action( 'init', array( $this, 'buddyx_register_fonts' ) );
 		add_filter( 'wp_resource_hints', array( $this, 'filter_resource_hints' ), 10, 2 );
 		add_action( 'wp_head', array( $this, 'print_custom_fonts' ), 50 );
 		add_filter( 'wp_preload_resources', array( $this, 'preload_body_font' ) );
+		add_filter( 'wp_theme_json_data_user', array( $this, 'filter_saved_theme_fonts' ) );
+	}
+
+	/**
+	 * Points saved theme fonts at the files this version ships.
+	 *
+	 * Saving fonts in the Site Editor stores a copy of the theme's font list
+	 * with the site, and that copy wins over theme.json. When a theme update
+	 * replaces a font file (Inter's four static weights became one variable
+	 * file in 5.3.0), the saved copy keeps asking for the old files and every
+	 * page logs 404s. For each saved theme font that names a file this theme no
+	 * longer has, use the current theme.json faces for that font instead.
+	 * Fonts the owner added (the "custom" list) are never touched, and nothing
+	 * is written to the database.
+	 *
+	 * @param \WP_Theme_JSON_Data $theme_json Saved (user) global styles.
+	 * @return \WP_Theme_JSON_Data
+	 */
+	public function filter_saved_theme_fonts( $theme_json ) {
+		$data  = $theme_json->get_data();
+		$saved = $data['settings']['typography']['fontFamilies']['theme'] ?? array();
+		if ( empty( $saved ) || ! is_array( $saved ) ) {
+			return $theme_json;
+		}
+
+		$current = array();
+		$theme   = \WP_Theme_JSON_Resolver::get_theme_data()->get_data();
+		foreach ( (array) ( $theme['settings']['typography']['fontFamilies'] ?? array() ) as $family ) {
+			if ( ! empty( $family['slug'] ) ) {
+				$current[ $family['slug'] ] = $family;
+			}
+		}
+
+		$changed = false;
+		foreach ( $saved as $i => $family ) {
+			$slug = $family['slug'] ?? '';
+			if ( '' === $slug || empty( $family['fontFace'] ) || ! isset( $current[ $slug ] ) || ! self::has_missing_theme_file( (array) $family['fontFace'] ) ) {
+				continue;
+			}
+			$saved[ $i ]['fontFace'] = $current[ $slug ]['fontFace'] ?? array();
+			$changed                 = true;
+		}
+
+		if ( ! $changed ) {
+			return $theme_json;
+		}
+		$data['settings']['typography']['fontFamilies']['theme'] = $saved;
+		return new \WP_Theme_JSON_Data( $data, 'custom' );
+	}
+
+	/**
+	 * Whether any face names a theme file (file:./...) that is not on disk.
+	 *
+	 * @param array $faces fontFace entries.
+	 */
+	protected static function has_missing_theme_file( array $faces ): bool {
+		foreach ( $faces as $face ) {
+			foreach ( (array) ( $face['src'] ?? array() ) as $src ) {
+				if ( is_string( $src ) && str_starts_with( $src, 'file:./' ) && ! file_exists( get_theme_file_path( substr( $src, 7 ) ) ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -253,7 +323,11 @@ class Component implements Component_Interface, Templating_Component_Interface {
 	 * @return array URLs to print for resource hints.
 	 */
 	public function filter_resource_hints( array $urls, string $relation_type ): array {
-		if ( 'preconnect' === $relation_type && wp_style_is( 'buddyx-fonts', 'queue' ) ) {
+		// Only when the font CSS really comes from Google: with "load locally"
+		// on, the handle points at a file in uploads and nothing is fetched
+		// from fonts.gstatic.com, so a preconnect would still contact Google.
+		$fonts = wp_styles()->query( 'buddyx-fonts', 'registered' );
+		if ( 'preconnect' === $relation_type && wp_style_is( 'buddyx-fonts', 'queue' ) && $fonts && str_contains( (string) $fonts->src, 'fonts.googleapis.com' ) ) {
 			$urls[] = array(
 				'href' => 'https://fonts.gstatic.com',
 				'crossorigin',

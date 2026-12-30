@@ -235,6 +235,10 @@ if ( ! function_exists( 'buddyx_needs_dokan_assets' ) ) {
 		if ( function_exists( 'dokan_is_product_edit_page' ) && dokan_is_product_edit_page() ) {
 			return true;
 		}
+		// The vendor sign-in and sign-up page.
+		if ( is_singular() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'dokan-vendor-onboarding-registration' ) ) {
+			return true;
+		}
 
 		/**
 		 * Filters whether the current request needs Dokan assets.

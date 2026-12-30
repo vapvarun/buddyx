@@ -134,6 +134,27 @@ defined( 'ABSPATH' ) || exit;
 						// --bx-color-h2 variable; see the site-title rule above.
 						'exclude' => array( 'color' ),
 					),
+					// The Search widget's title is a label: it reads like the H2 titles beside it.
+					array(
+						'element'  => '.widget-area .widget_block .wp-block-search__label',
+						'property' => 'font-family',
+						'choice'   => 'font-family',
+					),
+					array(
+						'element'  => '.widget-area .widget_block .wp-block-search__label',
+						'property' => 'font-style',
+						'choice'   => 'font-style',
+					),
+					array(
+						'element'  => '.widget-area .widget_block .wp-block-search__label',
+						'property' => 'text-transform',
+						'choice'   => 'text-transform',
+					),
+					array(
+						'element'  => '.widget-area .widget_block .wp-block-search__label',
+						'property' => 'letter-spacing',
+						'choice'   => 'letter-spacing',
+					),
 				),
 			)
 		);

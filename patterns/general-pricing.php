@@ -15,10 +15,10 @@
 	<!-- wp:group {"layout":{"type":"constrained","contentSize":"720px"}} -->
 	<div class="wp-block-group">
 	<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"var:preset|font-size|small","letterSpacing":"0.14em","textTransform":"uppercase","fontWeight":"600"}},"textColor":"contrast-3"} -->
-	<p class="has-text-align-center has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Pricing</p>
+	<p class="has-text-align-center has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><?php esc_html_e( 'Pricing', 'buddyx' ); ?></p>
 	<!-- /wp:paragraph -->
 	<!-- wp:heading {"textAlign":"center","level":2,"className":"has-newsreader-accent","style":{"typography":{"fontSize":"var:preset|font-size|x-large","fontWeight":"700","lineHeight":"1.1","letterSpacing":"-0.02em"},"spacing":{"margin":{"top":"var:preset|spacing|10","bottom":"var:preset|spacing|60"}}}} -->
-	<h2 class="wp-block-heading has-text-align-center has-newsreader-accent" style="margin-top:var(--wp--preset--spacing--10);margin-bottom:var(--wp--preset--spacing--60);font-size:var(--wp--preset--font-size--x-large);font-weight:700;line-height:1.1;letter-spacing:-0.02em">Flexible pricing <em>for</em> everyone.</h2>
+	<h2 class="wp-block-heading has-text-align-center has-newsreader-accent" style="margin-top:var(--wp--preset--spacing--10);margin-bottom:var(--wp--preset--spacing--60);font-size:var(--wp--preset--font-size--x-large);font-weight:700;line-height:1.1;letter-spacing:-0.02em"><?php echo wp_kses_post( __( 'Flexible pricing <em>for</em> everyone.', 'buddyx' ) ); ?></h2>
 	<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->
@@ -32,28 +32,28 @@
 		<div class="wp-block-group is-style-bordered has-base-background-color has-background" style="border-radius:24px;padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)">
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small","letterSpacing":"0.14em","textTransform":"uppercase","fontWeight":"600"}},"textColor":"contrast-3"} -->
-		<p class="has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Starter</p>
+		<p class="has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><?php esc_html_e( 'Starter', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.5rem, 4vw + 1rem, 4rem)","fontWeight":"700","lineHeight":"1","letterSpacing":"-0.02em","fontFamily":"var:preset|font-family|newsreader"},"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|10"}}}} -->
-		<p style="margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--10);font-family:var(--wp--preset--font-family--newsreader);font-size:clamp(2.5rem, 4vw + 1rem, 4rem);font-weight:700;line-height:1;letter-spacing:-0.02em">$0</p>
+		<p style="margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--10);font-family:var(--wp--preset--font-family--newsreader);font-size:clamp(2.5rem, 4vw + 1rem, 4rem);font-weight:700;line-height:1;letter-spacing:-0.02em">$00</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}},"textColor":"contrast-3"} -->
-		<p class="has-contrast-3-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--small)">For individuals getting started</p>
+		<p class="has-contrast-3-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--small)"><?php esc_html_e( 'For individuals getting started', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:list {"style":{"typography":{"fontSize":"var:preset|font-size|medium","lineHeight":"1.8"},"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
 		<ul class="wp-block-list" style="margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--medium);line-height:1.8">
-			<!-- wp:list-item --><li>One member account</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Access to the community</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Monthly newsletter</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Email support</li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'One member account', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Access to the community', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Monthly newsletter', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Email support', 'buddyx' ); ?></li><!-- /wp:list-item -->
 		</ul>
 		<!-- /wp:list -->
 
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"stretch"}} -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-outline-accent","width":100} -->
-			<div class="wp-block-button is-style-outline-accent has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button">Get started</a></div>
+			<div class="wp-block-button is-style-outline-accent has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( buddyx_pattern_url( 'register' ) ); ?>"><?php esc_html_e( 'Get started', 'buddyx' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -69,28 +69,28 @@
 		<div class="wp-block-group has-base-color has-contrast-background-color has-text-color has-background" style="border-radius:24px;padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50)">
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small","letterSpacing":"0.14em","textTransform":"uppercase","fontWeight":"600"}},"textColor":"base"} -->
-		<p class="has-base-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Pro · Most popular</p>
+		<p class="has-base-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><?php esc_html_e( 'Pro · Most popular', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.5rem, 4vw + 1rem, 4rem)","fontWeight":"700","lineHeight":"1","letterSpacing":"-0.02em","fontFamily":"var:preset|font-family|newsreader"},"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|10"}}}} -->
-		<p style="margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--10);font-family:var(--wp--preset--font-family--newsreader);font-size:clamp(2.5rem, 4vw + 1rem, 4rem);font-weight:700;line-height:1;letter-spacing:-0.02em"><s style="font-weight:400;font-size:.55em;margin-right:.25em">$29</s>$19</p>
+		<p style="margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--10);font-family:var(--wp--preset--font-family--newsreader);font-size:clamp(2.5rem, 4vw + 1rem, 4rem);font-weight:700;line-height:1;letter-spacing:-0.02em">$00</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}}} -->
-		<p style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--small)">For growing teams that need more</p>
+		<p style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--small)"><?php esc_html_e( 'For growing teams that need more', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:list {"style":{"typography":{"fontSize":"var:preset|font-size|medium","lineHeight":"1.8"},"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
 		<ul class="wp-block-list" style="margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--medium);line-height:1.8">
-			<!-- wp:list-item --><li>Everything in Starter</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Priority support</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Private groups and events</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Member analytics</li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Everything in Starter', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'A feature for active members', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Private groups and events', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Member analytics', 'buddyx' ); ?></li><!-- /wp:list-item -->
 		</ul>
 		<!-- /wp:list -->
 
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"stretch"}} -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"backgroundColor":"base","textColor":"contrast","style":{"border":{"radius":"999px"}},"width":100} -->
-			<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link has-contrast-color has-base-background-color has-text-color has-background wp-element-button" style="border-radius:999px">Choose Pro</a></div>
+			<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link has-contrast-color has-base-background-color has-text-color has-background wp-element-button" style="border-radius:999px" href="<?php echo esc_url( buddyx_pattern_url( 'register' ) ); ?>"><?php esc_html_e( 'Choose Pro', 'buddyx' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -106,28 +106,28 @@
 		<div class="wp-block-group is-style-bordered has-base-background-color has-background" style="border-radius:24px;padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)">
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small","letterSpacing":"0.14em","textTransform":"uppercase","fontWeight":"600"}},"textColor":"contrast-3"} -->
-		<p class="has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Team</p>
+		<p class="has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><?php esc_html_e( 'Team', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(2.5rem, 4vw + 1rem, 4rem)","fontWeight":"700","lineHeight":"1","letterSpacing":"-0.02em","fontFamily":"var:preset|font-family|newsreader"},"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|10"}}}} -->
-		<p style="margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--10);font-family:var(--wp--preset--font-family--newsreader);font-size:clamp(2.5rem, 4vw + 1rem, 4rem);font-weight:700;line-height:1;letter-spacing:-0.02em"><s style="font-weight:400;font-size:.55em;margin-right:.25em">$79</s>$49</p>
+		<p style="margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--10);font-family:var(--wp--preset--font-family--newsreader);font-size:clamp(2.5rem, 4vw + 1rem, 4rem);font-weight:700;line-height:1;letter-spacing:-0.02em">$00</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}},"textColor":"contrast-3"} -->
-		<p class="has-contrast-3-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--small)">For organisations with bigger needs</p>
+		<p class="has-contrast-3-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--small)"><?php esc_html_e( 'For organisations with bigger needs', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:list {"style":{"typography":{"fontSize":"var:preset|font-size|medium","lineHeight":"1.8"},"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
 		<ul class="wp-block-list" style="margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--medium);line-height:1.8">
-			<!-- wp:list-item --><li>Everything in Pro</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Up to 25 team seats</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Dedicated onboarding</li><!-- /wp:list-item -->
-			<!-- wp:list-item --><li>Custom billing</li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Everything in Pro', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Accounts for your team', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Dedicated onboarding', 'buddyx' ); ?></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><?php esc_html_e( 'Custom billing', 'buddyx' ); ?></li><!-- /wp:list-item -->
 		</ul>
 		<!-- /wp:list -->
 
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"stretch"}} -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-outline-accent","width":100} -->
-			<div class="wp-block-button is-style-outline-accent has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button">Contact sales</a></div>
+			<div class="wp-block-button is-style-outline-accent has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( buddyx_pattern_url( 'contact' ) ); ?>"><?php esc_html_e( 'Contact sales', 'buddyx' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

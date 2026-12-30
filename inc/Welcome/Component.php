@@ -71,6 +71,22 @@ class Component implements Component_Interface {
 	);
 
 	/**
+	 * Lucide outline icons (stroke paths) for the kinds of site, keyed like site_tiles().
+	 *
+	 * @var array<string, string>
+	 */
+	private const SITE_ICONS = array(
+		'community'  => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+		'learning'   => 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5',
+		'events'     => 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+		'jobs'       => 'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+		'directory'  => 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+		'services'   => 'M11 17l2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8',
+		'shop'       => 'M8 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2M19 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 6H6',
+		'everything' => 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+	);
+
+	/**
 	 * Gets the unique identifier for the theme component.
 	 *
 	 * @return string Component slug.
@@ -85,6 +101,19 @@ class Component implements Component_Interface {
 	public function initialize() {
 		add_action( 'admin_menu', array( $this, 'add_admin_menu_page' ) );
 		add_action( 'admin_init', array( $this, 'remove_retired_demo_state' ) );
+		add_filter( 'wbcom_demo_return', array( $this, 'installer_return' ) );
+	}
+
+	/**
+	 * Wbcom Assistant's done screens lead back to Getting Started, where the owner picked the site.
+	 *
+	 * @return array{url: string, label: string}
+	 */
+	public function installer_return() {
+		return array(
+			'url'   => admin_url( 'themes.php?page=buddyx-welcome' ),
+			'label' => __( 'Back to Getting Started', 'buddyx' ),
+		);
 	}
 
 	/**
@@ -326,10 +355,10 @@ class Component implements Component_Interface {
 			),
 			'wbcom-demo-installer' => array(
 				'slug' => 'wbcom-demo-installer',
-				'name' => __( 'Wbcom Demo Installer', 'buddyx' ),
+				'name' => __( 'Wbcom Assistant', 'buddyx' ),
 				'desc' => __( 'Builds a full demo site with sample members in one click.', 'buddyx' ),
 				'href' => $this->url( 'demo_installer' ),
-				'open' => admin_url( 'themes.php?page=wbcom-demo' ),
+				'open' => admin_url( 'admin.php?page=wbcom-demo' ),
 			),
 		);
 	}
@@ -399,7 +428,7 @@ class Component implements Component_Interface {
 	}
 
 	/**
-	 * Where the demo site stands: the Demo Installer's state, then its build.
+	 * Where the demo site stands: Wbcom Assistant's state, then its build.
 	 *
 	 * @return string 'missing' | 'installed' | 'idle' | 'building' | 'built' | 'finished'.
 	 */
@@ -677,8 +706,133 @@ class Component implements Component_Interface {
 	}
 
 	/**
-	 * Start tab: the next step, the goal cards, the Customizer tiles and a
-	 * collapsed list of help and plugin links.
+	 * The kinds of site on the Start tab, keyed by Wbcom Assistant purpose ('everything' = the
+	 * all-in-one demo for this theme). The wording is BuddyX's. While the Assistant is active, its
+	 * demo list (wbcom_demo_list(), 1.2.0+) decides which tiles show and gives each one's demo
+	 * link, film and plugins, so a new demo needs no theme release. Before that, this list shows.
+	 *
+	 * @return array<string, array{label: string, desc: string, icon: string, url: string, film: string, time: string, needs: string[], state: string}>
+	 */
+	private function site_tiles() {
+		$words = array(
+			'community'  => array( __( 'Online community', 'buddyx' ), __( 'Profiles, activity feed, forums, groups and media.', 'buddyx' ) ),
+			'learning'   => array( __( 'Course site', 'buddyx' ), __( 'Courses, lessons, quizzes and a learner community.', 'buddyx' ) ),
+			'events'     => array( __( 'Events site', 'buddyx' ), __( 'Event listings, RSVPs and attendee groups.', 'buddyx' ) ),
+			'jobs'       => array( __( 'Job board', 'buddyx' ), __( 'Jobs, companies and candidate profiles.', 'buddyx' ) ),
+			'directory'  => array( __( 'Business directory', 'buddyx' ), __( 'Listings with a map and member reviews.', 'buddyx' ) ),
+			'services'   => array( __( 'Services marketplace', 'buddyx' ), __( 'Sellers, service packages, orders and reviews.', 'buddyx' ) ),
+			'shop'       => array( __( 'Online store', 'buddyx' ), __( 'Products, cart, checkout and reviews.', 'buddyx' ) ),
+			'everything' => array( __( 'All-in-one community', 'buddyx' ), __( 'Everything above on one site, made for BuddyX.', 'buddyx' ) ),
+		);
+		$tiles = array();
+		foreach ( $words as $key => $text ) {
+			$tiles[ $key ] = array(
+				'label' => $text[0],
+				'desc'  => $text[1],
+				'icon'  => $key,
+				'url'   => admin_url( 'admin.php?page=wbcom-demo&demo=' . ( 'everything' === $key ? 'buddyx-buddynext' : $key ) ),
+				'film'  => 'everything' === $key ? 'Q1MPFOxc388' : '',
+				'time'  => 'everything' === $key ? '3:47' : '',
+				'needs' => array(),
+				'state' => 'ready',
+			);
+		}
+		if ( ! function_exists( 'wbcom_demo_list' ) ) {
+			return $tiles;
+		}
+
+		$found = array();
+		foreach ( (array) ( wbcom_demo_list()['demos'] ?? array() ) as $demo ) {
+			$all_in_one = 'theme' === ( $demo['group'] ?? '' ) && str_ends_with( (string) ( $demo['id'] ?? '' ), '-buddynext' );
+			$key        = $all_in_one ? 'everything' : (string) ( $demo['purpose'] ?? '' );
+			if ( '' === $key || ( empty( $demo['featured'] ) && ! $all_in_one ) ) {
+				continue;
+			}
+			$own           = $tiles[ $key ] ?? array(
+				'label' => (string) ( $demo['name'] ?? '' ),
+				'desc'  => (string) ( $demo['desc'] ?? '' ),
+				'icon'  => 'everything',
+			);
+			$found[ $key ] = array_merge(
+				$own,
+				array(
+					'url'   => (string) ( $demo['url'] ?? '' ),
+					'film'  => (string) ( $demo['film']['id'] ?? '' ),
+					'time'  => (string) ( $demo['film']['length'] ?? '' ),
+					'needs' => wp_list_pluck( (array) ( $demo['needs'] ?? array() ), 'label' ),
+					// ready | fixable | blocked | conflict: the last two cannot be built on this site.
+					'state' => (string) ( $demo['state'] ?? 'ready' ),
+				)
+			);
+		}
+		if ( ! $found ) {
+			return $tiles;
+		}
+
+		// BuddyX's order first, any new kind after it, the all-in-one last.
+		$found = array_merge( array_intersect_key( $tiles, $found ), $found );
+		if ( isset( $found['everything'] ) ) {
+			$everything = $found['everything'];
+			unset( $found['everything'] );
+			$found['everything'] = $everything;
+		}
+		return $found;
+	}
+
+	/**
+	 * The "pick a kind of site" tiles. Each one opens Wbcom Assistant on that demo; until the
+	 * Assistant is active a tile only describes the site, and the step above says how to get it.
+	 *
+	 * @param bool $ready Whether Wbcom Assistant is active.
+	 * @return void
+	 */
+	private function render_sites( $ready ) {
+		?>
+		<ul id="buddyx-gs-goals" class="buddyx-gs-goals buddyx-gs-sites" tabindex="-1" aria-label="<?php esc_attr_e( 'Kinds of site', 'buddyx' ); ?>">
+			<?php foreach ( $this->site_tiles() as $key => $site ) : ?>
+				<li class="buddyx-gs-card">
+					<span class="buddyx-gs-site-icon" aria-hidden="true">
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( self::SITE_ICONS[ $site['icon'] ] ?? self::SITE_ICONS['everything'] ); ?>"/></svg>
+					</span>
+					<h3 class="buddyx-gs-card-title"><?php echo esc_html( $site['label'] ); ?></h3>
+					<p class="buddyx-gs-card-text"><?php echo esc_html( $site['desc'] ); ?></p>
+					<?php if ( $site['needs'] ) : ?>
+						<p class="buddyx-gs-site-needs">
+							<?php
+							/* translators: %s: list of plugin names. */
+							echo esc_html( sprintf( __( 'Uses: %s', 'buddyx' ), implode( ', ', $site['needs'] ) ) );
+							?>
+						</p>
+					<?php endif; ?>
+					<?php
+					$blocked = in_array( $site['state'], array( 'blocked', 'conflict' ), true );
+					if ( $ready || '' !== $site['film'] ) :
+						?>
+						<div class="buddyx-gs-site-actions">
+							<?php
+							if ( $ready && $blocked ) {
+								// The Assistant refuses this demo here (a missing plugin it cannot add, or a clashing one): its screen says why.
+								echo '<span class="buddyx-gs-hint">' . esc_html__( 'Not available on this site.', 'buddyx' ) . '</span> ';
+								$this->link( $site['url'], __( 'See why', 'buddyx' ), false, $site['label'] );
+							} elseif ( $ready ) {
+								$this->link( $site['url'], __( 'Build this site', 'buddyx' ), false, $site['label'], 'buddyx-gs-button' );
+							}
+							if ( '' !== $site['film'] ) {
+								/* translators: %s: film length, for example 3:12. */
+								$this->link( 'https://youtu.be/' . $site['film'], '' !== $site['time'] ? sprintf( __( 'Watch (%s)', 'buddyx' ), $site['time'] ) : __( 'Watch', 'buddyx' ), true, $site['label'] );
+							}
+							?>
+						</div>
+					<?php endif; ?>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<?php
+	}
+
+	/**
+	 * Start tab: the next step (with the kinds of site until one is built), the Customizer
+	 * tiles and a collapsed list of help and plugin links.
 	 *
 	 * @return void
 	 */
@@ -687,7 +841,9 @@ class Component implements Component_Interface {
 		$helpers = $this->helper_plugins();
 		$family  = $this->family_plugins();
 		$demo    = $this->plugin_action( $helpers['wbcom-demo-installer'] );
-		$demo_ui = admin_url( 'themes.php?page=wbcom-demo' );
+		$demo_ui = $helpers['wbcom-demo-installer']['open'];
+		// Nothing built yet (or "Remove everything" was used): the owner picks a kind of site.
+		$picking = ! in_array( $stage, array( 'building', 'built', 'finished' ), true );
 
 		// Three stages; each is 'done', 'current' or ''.
 		$progress = array(
@@ -697,8 +853,8 @@ class Component implements Component_Interface {
 		);
 
 		$next = array(
-			'title'  => __( 'Start from a demo, or pick your goal below.', 'buddyx' ),
-			'text'   => __( 'A demo gives you ready pages and sample content in minutes. You can remove it later.', 'buddyx' ),
+			'title'  => __( 'Pick the kind of site you want.', 'buddyx' ),
+			'text'   => __( 'Wbcom Assistant installs what it needs and fills it with sample members and posts. About 2 minutes, and you choose what to keep.', 'buddyx' ),
 			'link'   => null,
 			'action' => null,
 			'film'   => 'Q1MPFOxc388',
@@ -716,16 +872,12 @@ class Component implements Component_Interface {
 			$next['title'] = __( 'Your demo site is being built.', 'buddyx' );
 			$next['text']  = __( 'You can leave this page. The build keeps going, and this step moves on when it is done.', 'buddyx' );
 			$next['link']  = array( $demo_ui, __( 'Watch the build', 'buddyx' ) );
-		} elseif ( 'idle' === $stage ) {
-			$next['link'] = array( $demo_ui, __( 'Set up a demo site', 'buddyx' ) );
-			$next['film'] = 'Q1MPFOxc388';
-		} else {
-			// The Demo Installer is missing or not active: download or activate it first.
-			$next['text']   = __( 'The free Wbcom Demo Installer gives you ready pages and sample content in minutes. You can remove it later.', 'buddyx' );
+		} elseif ( 'idle' !== $stage ) {
+			// Wbcom Assistant is missing or not active: get or activate it first, then the tiles open it.
+			$next['text']   = __( 'First add the free Wbcom Assistant. It installs what each kind of site needs and fills it with sample members and posts. You choose what to keep.', 'buddyx' );
 			$next['action'] = $demo;
-			$next['film']   = 'Q1MPFOxc388';
 			if ( $demo['link'] && 'missing' === $stage ) {
-				$next['action']['link']['label'] = __( 'Get the Demo Installer', 'buddyx' );
+				$next['action']['link']['label'] = __( 'Get Wbcom Assistant', 'buddyx' );
 			}
 		}
 
@@ -738,38 +890,6 @@ class Component implements Component_Interface {
 			'done'    => __( '(done)', 'buddyx' ),
 			'current' => __( '(you are here)', 'buddyx' ),
 			''        => '',
-		);
-
-		$goals       = array(
-			array(
-				'name'   => __( 'Blog or business', 'buddyx' ),
-				'text'   => __( 'A portfolio or a company site.', 'buddyx' ),
-				'plugin' => $helpers['wbcom-essential'],
-				'open'   => __( 'Build a page', 'buddyx' ),
-			),
-			array(
-				'name'   => __( 'Community', 'buddyx' ),
-				'text'   => __( 'Members, profiles, activity and groups.', 'buddyx' ),
-				'plugin' => $family['buddynext'],
-				'open'   => __( 'Set up community', 'buddyx' ),
-			),
-			array(
-				'name'   => __( 'Courses', 'buddyx' ),
-				'text'   => __( 'Teach online with lessons and quizzes.', 'buddyx' ),
-				'plugin' => $family['learnomy'],
-				'open'   => __( 'Set up courses', 'buddyx' ),
-			),
-			array(
-				'name'   => __( 'Services marketplace', 'buddyx' ),
-				'text'   => __( 'Vendors sell services and take orders.', 'buddyx' ),
-				'plugin' => $family['wp-sell-services'],
-				'open'   => __( 'Set up services', 'buddyx' ),
-			),
-		);
-		$state_names = array(
-			'active'    => __( 'Active', 'buddyx' ),
-			'installed' => __( 'Installed, not active', 'buddyx' ),
-			'missing'   => __( 'Not installed', 'buddyx' ),
 		);
 
 		$tiles = array(
@@ -825,31 +945,22 @@ class Component implements Component_Interface {
 				</div>
 			</div>
 			<?php
-			$this->render_films( $next['film'] );
-			?>
-		</section>
-
-		<section class="buddyx-gs-section" aria-labelledby="buddyx-gs-goals">
-			<h2 id="buddyx-gs-goals" class="buddyx-gs-section-title" tabindex="-1"><?php esc_html_e( 'What are you building?', 'buddyx' ); ?></h2>
-			<p class="buddyx-gs-section-text"><?php esc_html_e( 'Our plugins are shown first. Other supported plugins, such as BuddyPress or WooCommerce, work too and stay your choice.', 'buddyx' ); ?></p>
-			<ul class="buddyx-gs-goals">
+			if ( $picking ) {
+				$this->render_sites( 'idle' === $stage );
+				$essential = $this->plugin_action( $helpers['wbcom-essential'], __( 'Build a page', 'buddyx' ) );
+				?>
+				<div class="buddyx-gs-blank">
+					<p>
+						<strong><?php esc_html_e( 'Prefer a blank site?', 'buddyx' ); ?></strong>
+						<?php esc_html_e( 'Add the free Wbcom Essential blocks and build your own pages.', 'buddyx' ); ?>
+					</p>
+					<?php $this->render_action( $essential, $helpers['wbcom-essential']['name'], 'buddyx-gs-button buddyx-gs-button--outline' ); ?>
+				</div>
 				<?php
-				foreach ( $goals as $goal ) :
-					$action = $this->plugin_action( $goal['plugin'], $goal['open'] );
-					?>
-					<li class="buddyx-gs-card">
-						<h3 class="buddyx-gs-card-title"><?php echo esc_html( $goal['name'] ); ?></h3>
-						<p class="buddyx-gs-card-text"><?php echo esc_html( $goal['text'] ); ?></p>
-						<p class="buddyx-gs-card-state is-<?php echo esc_attr( $action['state'] ); ?>">
-							<?php
-							/* translators: 1: plugin name, 2: its state, for example "Active" or "Not installed". */
-							echo esc_html( sprintf( __( '%1$s: %2$s', 'buddyx' ), $goal['plugin']['name'], $state_names[ $action['state'] ] ) );
-							?>
-						</p>
-						<?php $this->render_action( $action, $goal['plugin']['name'], 'buddyx-gs-button buddyx-gs-button--outline' ); ?>
-					</li>
-				<?php endforeach; ?>
-			</ul>
+			} else {
+				$this->render_films( $next['film'] );
+			}
+			?>
 		</section>
 
 		<section class="buddyx-gs-section" aria-labelledby="buddyx-gs-tiles">
@@ -881,7 +992,7 @@ class Component implements Component_Interface {
 	private function render_guide() {
 		$stage    = $this->demo_stage();
 		$family   = $this->family_plugins();
-		$demo_ui  = admin_url( 'themes.php?page=wbcom-demo' );
+		$demo_ui  = admin_url( 'admin.php?page=wbcom-demo' );
 		$goal_set = function_exists( 'buddypress' ) || class_exists( 'WooCommerce' );
 		foreach ( $family as $product ) {
 			$goal_set = $goal_set || 'active' === $this->family_status( $product );
@@ -965,11 +1076,11 @@ class Component implements Component_Interface {
 				'done'  => $goal_set,
 				'what'  => __( 'BuddyX styles the plugin you add, so it looks like part of your theme. Our own plugin is always listed first.', 'buddyx' ),
 				'how'   => array(
-					__( 'Pick what you are building: Community (BuddyNext), Courses (Learnomy), Services (WP Sell Services) or Jobs (WP Career Board).', 'buddyx' ),
-					__( 'Get the Wbcom plugin shown first. Other supported plugins, such as BuddyPress or WooCommerce, work too. Nothing installs until you click.', 'buddyx' ),
+					__( 'On the Start tab, pick the kind of site you want: a community, courses, events, jobs, a directory, services or a store.', 'buddyx' ),
+					__( 'Wbcom Assistant installs the Wbcom plugins it needs. Other supported plugins, such as BuddyPress or WooCommerce, work too. Nothing installs until you click.', 'buddyx' ),
 					__( 'Follow its short setup checklist.', 'buddyx' ),
 				),
-				'tab'   => array( 'start', 'buddyx-gs-goals', __( 'Choose your goal', 'buddyx' ) ),
+				'tab'   => array( 'start', 'buddyx-gs-goals', __( 'Pick a kind of site', 'buddyx' ) ),
 				'guide' => $this->url( 'docs', 'free/getting-started/choose-what-to-build/' ),
 				'film'  => array( $this->url( 'film_community' ), __( 'Watch: Set up a community site in 5 minutes (3:46)', 'buddyx' ) ),
 			),
@@ -1256,7 +1367,7 @@ class Component implements Component_Interface {
 			__( 'Downloads', 'buddyx' )              => array(
 				array( $this->url( 'child_theme' ), __( 'BuddyX child theme', 'buddyx' ) ),
 				array( $this->url( 'essential' ), __( 'Wbcom Essential', 'buddyx' ) ),
-				array( $this->url( 'demo_installer' ), __( 'Wbcom Demo Installer', 'buddyx' ) ),
+				array( $this->url( 'demo_installer' ), __( 'Wbcom Assistant', 'buddyx' ) ),
 			),
 			__( 'Our site', 'buddyx' )               => array(
 				array( $this->url( 'wbcom' ), __( 'wbcomdesigns.com', 'buddyx' ) ),

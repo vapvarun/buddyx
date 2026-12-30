@@ -287,7 +287,7 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
         display: block;
         position: absolute;
         top: 0;
-        right: 0;
+        inset-inline-end: 0;
         margin: 0;
         padding: 0;
         width: 36px;
@@ -297,6 +297,11 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
         background-color: var(--button-background-color);
         border: 1px solid var(--button-border-color);
         border-radius: 3px;
+        color: var(--button-text-color);
+    }
+
+    .main-navigation .primary-menu-container .dropdown-toggle[aria-expanded="true"]::after {
+        transform: rotate(180deg);
     }
 
     .main-navigation .primary-menu-container .dropdown-toggle::after {
@@ -316,6 +321,10 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
         padding-left: 0;
     }
 
+    .main-navigation ul.menu .sub-menu {
+        padding-inline-start: 1em;
+    }
+
     #primary-menu .sub-menu,
     .mobile-user-profile-menu .sub-menu {
         display: none;
@@ -330,6 +339,11 @@ body.admin-bar .site-header-wrapper.has-sticky-header {
         /* 8px floor keeps the row at the 40px tap target on a 15px menu font (.5em alone was 39px). */
         padding: max(.5em, 8px) 1em;
         border-radius: 6px;
+    }
+
+    /* A long name wraps before the arrow button. */
+    .main-navigation .primary-menu-container ul.menu li.menu-item-has-children > a {
+        padding-inline-end: 44px;
     }
 
     .main-navigation .primary-menu-container ul.menu li a:hover {

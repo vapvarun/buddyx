@@ -193,6 +193,16 @@
 	opacity: 1;
 	text-decoration: underline;
 }
+/* Surface 3 stays dark in dark mode, where the base color is dark too */
+.has-surface-3-background-color .wp-block-list a {
+	color: var(--wp--preset--color--white);
+}
+
+/* Black text keeps its links black on a light gradient, in dark mode too */
+p.has-black-color a {
+	color: inherit;
+}
+
 /* Lift dim contrast-3 text on dark surfaces — was sub-AA */
 .has-contrast-background-color .has-contrast-3-color,
 .has-surface-3-background-color .has-contrast-3-color {
@@ -256,3 +266,24 @@
 	margin-top: var(--wp--preset--spacing--20);
 	margin-bottom: 0;
 }
+
+/* stylelint-disable color-no-hex, declaration-no-important, selector-disallowed-list -- WordPress prints the palette classes with !important, and the accent only needs a deeper shade under white text, not everywhere the token is used. */
+/* The dark accent is too light for white text, chosen or by default. Blocks where the owner picked another text color keep their background. */
+[data-bx-mode="dark"] .has-primary-background-color:not(.wp-element-button:not(.has-text-color), .has-text-color:not(.has-white-color), :has(.has-text-color:not(.has-white-color, .has-background)):not(:has(.has-white-color:not(.has-background))), :has(~ .wp-block-cover__inner-container .has-text-color:not(.has-white-color, .has-background)):not(:has(~ .wp-block-cover__inner-container .has-white-color:not(.has-background)))) {
+	background-color: color-mix(in srgb, var(--wp--preset--color--primary) 70%, #000) !important;
+}
+
+[data-bx-mode="dark"] .has-primary-secondary-gradient-background:not(.has-text-color:not(.has-white-color), :has(.has-text-color:not(.has-white-color, .has-background)):not(:has(.has-white-color:not(.has-background))), :has(~ .wp-block-cover__inner-container .has-text-color:not(.has-white-color, .has-background)):not(:has(~ .wp-block-cover__inner-container .has-white-color:not(.has-background)))) {
+	background: linear-gradient(135deg, color-mix(in srgb, var(--wp--preset--color--primary) 60%, #000) 0%, color-mix(in srgb, var(--wp--preset--color--secondary) 60%, #000) 100%) !important;
+}
+
+/* A button without its own text color gets a label picked for the accent, so it keeps the accent that goes with it. */
+[data-bx-mode="dark"] .has-primary-background-color.wp-element-button:not(.has-text-color) {
+	background-color: var(--bx-color-accent-fill) !important;
+	color: var(--bx-color-accent-fill-inverse) !important;
+}
+
+[data-bx-mode="dark"] .has-primary-secondary-gradient-background.wp-element-button:not(.has-text-color) {
+	color: #fff !important;
+}
+/* stylelint-enable color-no-hex, declaration-no-important, selector-disallowed-list */

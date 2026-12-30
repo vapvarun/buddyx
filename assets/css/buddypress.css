@@ -1339,7 +1339,7 @@ body.activity-permalink .activity-list li:first-child {
 }
 
 .buddypress-wrap .activity-comments .acomment-content {
-    border-left: 0;
+    border: 0;
     margin: 0 0 0 51px;
     padding: 0;
     word-break: break-word;
@@ -1350,6 +1350,19 @@ body #buddypress .bp-list .activity-comments .action {
     line-height: 1;
     margin-left: 51px;
     padding: 0;
+}
+
+/* Right to left, without extra weight so the BuddyBoss Platform sheet still wins */
+:where([dir="rtl"]) .activity-list .activity-item div.item-avatar {
+    margin: 0 0 0 15px;
+    text-align: right;
+    float: right;
+}
+
+:where([dir="rtl"]) .buddypress-wrap .activity-comments .acomment-content,
+:where([dir="rtl"]) body #buddypress .bp-list .activity-comments .action {
+    margin-left: 0;
+    margin-right: 51px;
 }
 
 .activity-list .activity-item.mini,
@@ -1425,6 +1438,7 @@ body #buddypress .bp-list .activity-comments .action .generic-button {
 
 body.activity-permalink .activity-list .activity-avatar {
     left: 0;
+    right: 0; /* BuddyPress shifts it 20px in right to left */
     position: relative;
     top: 0;
 }
@@ -2271,8 +2285,8 @@ body.bp-nouveau.media #buddypress #item-header-cover-image .user-displayname,
     font-size: 200%;
 }
 
-/* The member's name is the page H1; the @handle sits under it as a secondary line. */
-#buddypress #item-header .user-nicename {
+/* The member's name is the page H1; the @handle sits under it as a secondary line. BuddyBoss has the name itself in h2.user-nicename. */
+#buddypress #item-header p.user-nicename {
     margin: -10px 0 10px;
     color: var(--bx-color-fg-muted);
     font-size: 100%;
@@ -3596,6 +3610,37 @@ button#bp-delete-avatar {
 #item-header-avatar:hover a.link-change-profile-image,
 #header-cover-image:hover a.position-change-cover-image {
     opacity: 1;
+}
+
+#item-header a.link-change-cover-image:focus-visible,
+#item-header a.position-change-cover-image:focus-visible,
+#item-header a.link-change-profile-image:focus-visible {
+    opacity: 1;
+}
+
+/* A touch screen has no hover to show them. */
+@media (hover: none) {
+
+    #item-header a.link-change-cover-image,
+    #item-header a.position-change-cover-image,
+    #item-header a.link-change-profile-image {
+        opacity: 1;
+    }
+
+    /* On the edge of the photo, not over the face. */
+    :is(.users-header, .groups-header) #item-header-avatar a.link-change-profile-image {
+        top: 104px;
+        margin-left: 25px;
+    }
+}
+
+/* The warning before an account or group is deleted. */
+.buddypress-wrap .warn {
+    color: var(--bx-color-error);
+}
+
+#message-threads li.selected .thread-subject .subject {
+    color: var(--global-title-color);
 }
 
 #header-cover-image:hover a.link-change-cover-image .bp-tooltip::after {

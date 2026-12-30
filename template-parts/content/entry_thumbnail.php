@@ -75,7 +75,7 @@ if ( is_singular( get_post_type() ) ) {
 			$image_attrs['class'] = 'skip-lazy';
 		}
 		if ( $gallery_cover_id ) {
-			echo wp_kses_post( wp_get_attachment_image( $gallery_cover_id, $thumbnail_size, false, $image_attrs ) );
+			echo wp_get_attachment_image( $gallery_cover_id, $thumbnail_size, false, $image_attrs );
 		} else {
 			the_post_thumbnail( $thumbnail_size, $image_attrs );
 		}

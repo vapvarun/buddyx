@@ -96,7 +96,7 @@ img {
 /* stylelint-enable */
 
 /* Avatars stay square whatever size the source image is (header, comments, BuddyPress). */
-.avatar {
+.avatar:where(:not(li)) {
 	aspect-ratio: 1;
 	object-fit: cover;
 }

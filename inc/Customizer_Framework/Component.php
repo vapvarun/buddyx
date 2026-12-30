@@ -85,6 +85,8 @@ class Component {
 		add_action( 'customize_register', array( __CLASS__, 'register' ), 99 );
 		add_action( 'customize_controls_enqueue_scripts', array( __CLASS__, 'enqueue_controls' ) );
 		add_action( 'customize_preview_init', array( __CLASS__, 'enqueue_preview' ) );
+		add_action( 'customize_preview_init', array( __CLASS__, 'preview_fonts_with_color' ) );
+		add_action( 'customize_save_after', array( __CLASS__, 'save_fonts_with_color' ), 5 );
 		add_action( 'wp_head', array( __CLASS__, 'output_inline_css' ), 100 );
 	}
 
@@ -165,14 +167,24 @@ class Component {
 			$handle,
 			$base . 'inc/Customizer_Framework/assets/customizer-controls.js',
 			array( 'customize-controls', 'wp-color-picker', 'jquery-ui-sortable' ),
-			'5.1.0',
+			\BuddyX\Buddyx\buddyx()->get_asset_version( get_template_directory() . '/inc/Customizer_Framework/assets/customizer-controls.js' ),
 			true
 		);
 		wp_enqueue_style(
 			$handle,
 			$base . 'inc/Customizer_Framework/assets/customizer-controls.css',
 			array( 'wp-color-picker' ),
-			'5.1.0'
+			\BuddyX\Buddyx\buddyx()->get_asset_version( get_template_directory() . '/inc/Customizer_Framework/assets/customizer-controls.css' )
+		);
+
+		wp_localize_script(
+			$handle,
+			'buddyxCustomizerText',
+			array(
+				'selectImage' => __( 'Select Background Image', 'buddyx' ),
+				'drag'        => __( 'Drag to reorder', 'buddyx' ),
+				'remove'      => __( 'Remove', 'buddyx' ),
+			)
 		);
 
 		// Export array-form active_callback conditions so customizer-controls.js
@@ -378,6 +390,54 @@ class Component {
 	}
 
 	/**
+	 * Changed font settings that hold a text color of their own, e.g. typography_option with typography_option[color],
+	 * as they are once both are saved. WordPress previews and saves the two from separate copies of the old value, so
+	 * the one that runs last would undo the other.
+	 *
+	 * @param \WP_Customize_Manager $manager Customizer manager.
+	 * @return array<string, array<string, string>> Font setting ID => value.
+	 */
+	protected static function changed_fonts_with_color( $manager ): array {
+		$out = array();
+		foreach ( array_column( self::$fields, 'settings' ) as $id ) {
+			$font  = str_ends_with( (string) $id, '[color]' ) ? $manager->get_setting( substr( $id, 0, -7 ) ) : null;
+			$value = $font ? $font->post_value() : null;
+			if ( ! is_array( $value ) ) {
+				continue;
+			}
+			$color = $manager->get_setting( $id );
+			$color = $color ? $color->post_value() : null;
+			if ( null !== $color ) {
+				$value['color'] = $color;
+			}
+			$out[ $font->id ] = $value;
+		}
+		return $out;
+	}
+
+	/**
+	 * Show unpublished fonts and text colors together in the preview.
+	 *
+	 * @param \WP_Customize_Manager $manager Customizer manager.
+	 */
+	public static function preview_fonts_with_color( $manager ): void {
+		foreach ( self::changed_fonts_with_color( $manager ) as $id => $value ) {
+			add_filter( "theme_mod_{$id}", static fn() => $value, 20 );
+		}
+	}
+
+	/**
+	 * Keep both a font and its text color when they are published together.
+	 *
+	 * @param \WP_Customize_Manager $manager Customizer manager.
+	 */
+	public static function save_fonts_with_color( $manager ): void {
+		foreach ( self::changed_fonts_with_color( $manager ) as $id => $value ) {
+			set_theme_mod( $id, $value );
+		}
+	}
+
+	/**
 	 * Enqueue customizer-preview.js (live preview engine) and inject the
 	 * output-rules payload so the JS can update inline CSS without a full refresh.
 	 */
@@ -387,7 +447,7 @@ class Component {
 			self::get_config( 'config_id' ) . '-preview',
 			$base . 'inc/Customizer_Framework/assets/customizer-preview.js',
 			array( 'customize-preview', 'jquery' ),
-			'5.1.0',
+			\BuddyX\Buddyx\buddyx()->get_asset_version( get_template_directory() . '/inc/Customizer_Framework/assets/customizer-preview.js' ),
 			true
 		);
 

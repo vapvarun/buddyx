@@ -93,6 +93,105 @@ html body .tutor-stat-card .tutor-stat-card-value {
 	--tutor-icon-secondary: var(--bx-color-fg-muted);
 	--tutor-icon-subdued: var(--bx-color-fg-muted);
 	--tutor-icon-hover: var(--bx-color-fg);
+	--tutor-button-primary-soft: var(--bx-color-bg-subtle);
+	--tutor-button-primary-soft-focused: var(--bx-color-bg-subtle);
+	--tutor-actions-critical-secondary: var(--bx-color-bg-subtle);
+	--tutor-text-critical: var(--bx-color-error);
+	--tutor-text-success: var(--bx-color-success);
+	--tutor-text-warning: var(--bx-color-warning);
+
+	/* The rest of Tutor's own dark palette, the same values BuddyX Pro uses: quiz
+	 * answers, results, badges and charts stay in light colors without them. */
+	/* stylelint-disable color-no-hex -- these lines define Tutor's palette, so they need the colors themselves. */
+	--tutor-actions-brand-primary: var(--tutor-brand-500, var(--bx-color-accent));
+	--tutor-actions-brand-secondary: var(--tutor-brand-950, color-mix(in srgb, var(--bx-color-accent) 18%, #161616));
+	--tutor-actions-brand-tertiary: var(--global-border-color);
+	--tutor-actions-gray-empty: #1f242f;
+	--tutor-actions-gray-quaternary: #161b26;
+	--tutor-actions-gray-secondary: var(--global-border-color);
+	--tutor-actions-gray-tertiary: #1f242f;
+	--tutor-actions-success-exception: #0c3114;
+	--tutor-actions-success-tertiary: #333741;
+	--tutor-actions-warning-exception: #fffaeb;
+	--tutor-actions-warning-secondary: #333741;
+	--tutor-border-brand-secondary: #333741;
+	--tutor-border-brand-tertiary: var(--tutor-brand-700, color-mix(in srgb, var(--bx-color-accent) 60%, #161616));
+	--tutor-border-dark: #333741;
+	--tutor-border-error: #b42318;
+	--tutor-border-error-secondary: #d92d20;
+	--tutor-border-hover: #61646c;
+	--tutor-border-inverse: #333741;
+	--tutor-border-success: #1c7731;
+	--tutor-border-success-secondary: #24983f;
+	--tutor-border-tertiary: #61646c;
+	--tutor-border-warning-secondary: #dc6803;
+	--tutor-border-warning-tertiary: #dc6803;
+	--tutor-button-primary-soft-hover: var(--tutor-brand-400, color-mix(in srgb, var(--bx-color-accent) 70%, #fff));
+	--tutor-button-success: #28a745;
+	--tutor-button-success-focused: #28a745;
+	--tutor-button-success-hover: #24983f;
+	--tutor-icon-brand: var(--tutor-brand-500, var(--bx-color-accent-text));
+	--tutor-icon-brand-secondary: var(--global-border-color);
+	--tutor-icon-disabled: #61646c;
+	--tutor-icon-success-secondary: #28a745;
+	--tutor-icon-warning: #dc6803;
+	--tutor-quiz-hover: #333741;
+	--tutor-quiz-idle: var(--global-border-color);
+	--tutor-surface-brand-quaternary: var(--tutor-brand-900, color-mix(in srgb, var(--bx-color-accent) 28%, #161616));
+	--tutor-surface-brand-secondary: var(--tutor-brand-950, color-mix(in srgb, var(--bx-color-accent) 18%, #161616));
+	--tutor-surface-critical: #2f0c07;
+	--tutor-surface-dark: #61646c;
+	--tutor-surface-exception2-secondary: #333741;
+	--tutor-surface-exception6: #2c0066;
+	--tutor-surface-success: #0c3114;
+	--tutor-surface-warning: var(--global-border-color);
+	--tutor-surface-warning-hover: #7a2e0e;
+	--tutor-surface-warning-hover-2: #423630;
+	--tutor-tab-l3-active: var(--global-border-color);
+	--tutor-tab-l3-hover: #333741;
+	--tutor-tab-sidebar-l2: #fff;
+	--tutor-text-brand: var(--tutor-brand-500, var(--bx-color-accent-text));
+	--tutor-text-brand-hover: var(--tutor-brand-500, var(--bx-color-accent-text));
+	--tutor-text-caution: #ca8504;
+	--tutor-text-disabled: #61646c;
+	--tutor-text-exception2: #bdb4fe;
+	--tutor-visual-brand-1: var(--tutor-brand-600, var(--bx-color-accent));
+	--tutor-visual-brand-2: var(--tutor-brand-800, color-mix(in srgb, var(--bx-color-accent) 45%, #161616));
+	--tutor-visual-brand-3: var(--tutor-brand-900, color-mix(in srgb, var(--bx-color-accent) 28%, #161616));
+	--tutor-visual-caution-1: #ca8504;
+	--tutor-visual-critical-1: #d92d20;
+	--tutor-visual-critical-2: #7a271a;
+	--tutor-visual-gray-1: #1f242f;
+	--tutor-visual-gray-2: #333741;
+	--tutor-visual-gray-3: #61646c;
+	--tutor-visual-gray-4: #854a0e;
+	/* stylelint-enable color-no-hex */
+}
+
+/* Fill in the blanks: the theme's border for all fields is stronger than Tutor's line under the
+ * gap and its green and red lines in the results. */
+[data-question="fill_in_the_blank"] .tutor-quiz-question-input {
+	border-color: var(--bx-color-accent-text) !important;
+	border-radius: 0 !important;
+}
+
+.tutor-quiz-summary-page [data-question="fill_in_the_blank"] .tutor-quiz-question-input[data-option="correct"] {
+	border-color: var(--tutor-border-success) !important;
+	color: var(--tutor-text-success) !important;
+}
+
+.tutor-quiz-summary-page [data-question="fill_in_the_blank"] .tutor-quiz-question-input[data-option="incorrect"] {
+	border-color: var(--tutor-border-error) !important;
+	color: var(--tutor-text-critical) !important;
+}
+
+/* Tutor pins the empty part of its progress bars to #e3e5eb, so 0% looked full in dark mode. */
+:root[data-bx-mode="dark"] .tutor-progress-bar {
+	background-color: var(--bx-color-border-strong);
+}
+
+:root[data-bx-mode="dark"] .tutor-input-field :is(.tutor-radio, .tutor-radio-md, .tutor-checkbox):not(:checked) {
+	border-color: var(--bx-color-fg-muted);
 }
 
 /* Utility text-color classes Tutor reuses across course cards, the course
@@ -112,6 +211,7 @@ html body .tutor-stat-card .tutor-stat-card-value {
 :root[data-bx-mode="dark"] .tutor-color-subdued,
 :root[data-bx-mode="dark"] .tutor-color-muted,
 :root[data-bx-mode="dark"] .tutor-color-hints,
+:root[data-bx-mode="dark"] .tutor-course-content-list-item-icon,
 :root[data-bx-mode="dark"] .tutor-meta-icon {
 	color: var(--bx-color-fg-muted);
 }

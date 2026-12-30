@@ -414,12 +414,34 @@ body .llms-syllabus-wrapper .llms-lesson-preview .llms-lesson-counter {
     background: none;
 }
 
-.llms-checkout-col {
-    background: var(--bx-color-bg-elevated);
-}
-
 .llms-checkout-section {
     border: 1px solid var(--global-border-color);
+    background: var(--bx-color-bg-elevated);
+    padding: 20px;
+}
+
+/* The login form stays hidden until asked for, so the box belongs to the form, not its wrapper. */
+.llms-checkout-wrapper .llms-person-login-form-wrapper {
+    border: 0;
+    box-shadow: none;
+    background: none;
+    padding: 0;
+}
+
+.llms-checkout-wrapper .llms-login {
+    border: 1px solid var(--global-border-color);
+    background: var(--bx-color-bg-elevated);
+    padding: 20px;
+}
+
+.llms-checkout-section .llms-form-heading {
+    padding-inline: 0;
+}
+
+/* LifterLMS paints plain notices in its accent color, which reads as an error on a site with a red theme color. */
+.llms-notice:not(.llms-success, .llms-error, .llms-debug) {
+    background-color: var(--bx-color-info-bg);
+    border-color: var(--bx-color-info);
 }
 
 
@@ -509,6 +531,18 @@ a.llms-button-secondary,
     box-shadow: inset 0 0 0 1px var(--bx-color-border);
     padding: 10px 15px;
     text-decoration: none;
+}
+
+:root[data-bx-mode="dark"] {
+    --llms-color-ink: var(--global-font-color);
+}
+
+:root[data-bx-mode="dark"] .llms-form-field .llms-required {
+    color: var(--bx-color-error);
+}
+
+:root[data-bx-mode="dark"] .llms-widget-syllabus .lesson-title.done a {
+    color: var(--bx-color-fg-muted);
 }
 
 :root[data-bx-mode="dark"] .llms-notification {

@@ -56,6 +56,12 @@ defined( 'ABSPATH' ) || exit;
 						'function' => 'css',
 						'property' => 'max-width',
 					),
+					// Lets full-width blocks stop at the edge of the box (content.css).
+					array(
+						'element'  => 'body.layout-boxed .site',
+						'function' => 'css',
+						'property' => '--bx-box-width',
+					),
 				),
 			)
 		);
@@ -292,7 +298,6 @@ defined( 'ABSPATH' ) || exit;
 				'section'     => 'page_mapping',
 				'priority'    => 10,
 				'default'     => 0,
-				'placeholder' => '--- Select a Page ---',
 			)
 		);
 
@@ -305,7 +310,6 @@ defined( 'ABSPATH' ) || exit;
 				'section'     => 'page_mapping',
 				'priority'    => 10,
 				'default'     => 0,
-				'placeholder' => '--- Select a Page ---',
 			)
 		);
 
@@ -318,6 +322,5 @@ defined( 'ABSPATH' ) || exit;
 				'section'     => 'page_mapping',
 				'priority'    => 10,
 				'default'     => 0,
-				'placeholder' => '--- Select a Page ---',
 			)
 		);

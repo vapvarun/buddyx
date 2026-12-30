@@ -837,6 +837,12 @@ ul.wp-block-latest-posts.is-grid.alignfull {
 	flex-wrap: nowrap;
 }
 
+/* WordPress prints a white box around a button inside the field. */
+[data-bx-mode="dark"] .wp-block-search__button-inside .wp-block-search__inside-wrapper {
+	background-color: var(--color-theme-white-box);
+	border-color: var(--global-border-color);
+}
+
 .wp-block-search .wp-block-search__input {
 	flex: 1;
 	min-width: 0;
@@ -845,6 +851,11 @@ ul.wp-block-latest-posts.is-grid.alignfull {
 	border-radius: var(--form-border-radius);
 	font-family: inherit;
 	font-size: inherit;
+}
+
+/* With the button inside, WordPress frames the field and the button together. */
+.wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__input {
+	border: 0;
 }
 
 .wp-block-search .wp-block-search__button {

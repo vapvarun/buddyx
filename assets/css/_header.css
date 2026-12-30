@@ -189,6 +189,12 @@ body.buddyx-dark-style-variation .custom-logo--dark {
 
     .site-title {
         min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Only beside a logo does the title give way with dots. With no logo the
+       title is the brand, so it wraps onto a second line instead. */
+    .wp-custom-logo .site-title {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;

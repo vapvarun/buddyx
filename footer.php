@@ -35,6 +35,9 @@ namespace BuddyX\Buddyx;
 					$active_sidebars = array_filter( $footer_sidebars, 'is_active_sidebar' );
 
 					if ( ! empty( $active_sidebars ) ) :
+						// Footer widgets need the widget styles on every route, including plugin
+						// templates that call get_footer() without one of the theme's templates.
+						buddyx()->print_styles( 'buddyx-widgets' );
 						?>
 						<div class="footer-inner" role="complementary" aria-label="<?php esc_attr_e( 'Footer', 'buddyx' ); ?>">
 							<?php foreach ( $active_sidebars as $sidebar ) : ?>

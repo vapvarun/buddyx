@@ -460,7 +460,8 @@ body.buddyx-dokan.woocommerce-account ul li.woocommerce-MyAccount-navigation-lin
 /*--------------------------------------------------------------
 # Vendor Registration
 --------------------------------------------------------------*/
-form#dokan-vendor-register {
+/* Not on the Vendor Onboarding page, where Dokan lays the form out itself. */
+:not(.dokan-registration-section) > form#dokan-vendor-register {
     position: relative;
     margin: 0 0 30px;
     padding: 1em;

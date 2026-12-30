@@ -125,7 +125,18 @@
 			const type = payload && payload._type ? payload._type : '';
 			const rules = (payload && payload.rules) || [];
 			wp.customize(settingId, (value) => {
+				// A page only holds the font files it was loaded with, so another
+				// family, weight or style needs a reload. Sizes stay instant.
+				const face = (v) =>
+					['font-family', 'font-weight', 'variant', 'font-style']
+						.map((k) => (v && v[k]) || '')
+						.join('|');
+				let loaded = type === 'typography' ? face(value.get()) : '';
 				value.bind((newVal) => {
+					if (type === 'typography' && face(newVal) !== loaded) {
+						loaded = face(newVal);
+						wp.customize.preview.send('refresh');
+					}
 					let css = '';
 					rules.forEach((r) => {
 						if (newVal && typeof newVal === 'object' && !Array.isArray(newVal)) {

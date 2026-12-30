@@ -675,6 +675,13 @@
 		BUDDYX.headerScroll();
 	});
 
+	// Browsers do not scroll to a focused product tab that is already partly visible.
+	document.addEventListener('focusin', function (e) {
+		if (e.target.matches('.woocommerce-tabs ul.tabs a')) {
+			e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+		}
+	});
+
 	window.addEventListener('load', function () {
 		BUDDYX.headerClass();
 		BUDDYX.siteLoader();

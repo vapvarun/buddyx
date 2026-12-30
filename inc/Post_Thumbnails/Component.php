@@ -37,6 +37,7 @@ class Component implements Component_Interface {
 	public function initialize() {
 		add_action( 'after_setup_theme', array( $this, 'action_add_post_thumbnail_support' ) );
 		add_action( 'after_setup_theme', array( $this, 'action_add_image_sizes' ) );
+		add_filter( 'wp_get_attachment_image', array( $this, 'filter_list_image_on_phones' ), 10, 3 );
 	}
 
 	/**
@@ -169,5 +170,19 @@ class Component implements Component_Interface {
 			 */
 			apply_filters( 'buddyx_col_three_crop', true )
 		);
+	}
+
+	/**
+	 * Gives list layout pictures a larger file on phones, where they fill the card.
+	 *
+	 * @param string       $html          Image HTML.
+	 * @param int          $attachment_id Image ID.
+	 * @param string|int[] $size          Requested size.
+	 * @return string Image HTML.
+	 */
+	public function filter_list_image_on_phones( $html, $attachment_id, $size ) {
+		$large = 'buddyx-list' === $size && $html ? wp_get_attachment_image_src( $attachment_id, 'buddyx-featured' ) : false;
+
+		return $large ? '<picture><source media="(max-width: 480px)" srcset="' . esc_url( $large[0] ) . '" width="' . (int) $large[1] . '" height="' . (int) $large[2] . '">' . $html . '</picture>' : $html;
 	}
 }

@@ -828,7 +828,7 @@ img.emojioneemoji {
 
 .buddypress-wrap .bp-feedback p,
 .bp-feedback .bp-help-text {
-    padding-left: 25px;
+    padding-inline-start: 25px;
 }
 
 .activity-list .activity-item .activity-header .activity-time-since::before {
@@ -1032,6 +1032,10 @@ form.ac-form .ac-reply-content .ac-textarea .ac-input[contenteditable="true"] {
 
 .member-action-wrapper {
     margin-left: auto;
+}
+
+.bp-list.grid .member-action-wrapper {
+    margin-inline: auto;
 }
 
 .bp-single-vert-nav .bp-wrap {
@@ -1430,6 +1434,7 @@ body.round-avatars .buddypress-wrap ul.bp-list.groups-dir-list.grid.bb-cover-ena
 
 .users-header #item-header-avatar a.link-change-profile-image {
     top: 55px;
+    margin-left: 0; /* BuddyBoss centres it with a transform */
 }
 
 @media screen and (min-width: 783px) {
@@ -2537,6 +2542,14 @@ h2.screen-heading.email-settings-screen {
     margin-bottom: 0;
 }
 
+.bb-password-wrap a.bb-toggle-password {
+    color: var(--bx-color-fg-muted);
+}
+
+.buddypress-wrap .current-visibility-level {
+    color: var(--bx-color-fg-muted);
+}
+
 .bb-password-wrap a.bb-toggle-password .bb-icon-eye {
     font-size: 20px;
 }
@@ -2676,6 +2689,7 @@ td.notification-actions a {
 
 .groups-header #item-header-avatar a.link-change-profile-image {
     top: 75px;
+    margin-left: 0; /* BuddyBoss centres it with a transform */
 }
 
 #item-header-cover-image #item-header-content .bp-group-status,
@@ -2743,6 +2757,10 @@ td.notification-actions a {
 @media screen and (max-width: 782px) {
     .groups-header .moderators-lists {
         display: block;
+    }
+
+    .groups-header #cover-image-container.left #item-header-content .group-actions-absolute {
+        justify-content: center;
     }
 }
 

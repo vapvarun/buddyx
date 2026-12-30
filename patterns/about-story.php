@@ -18,10 +18,10 @@
 	<!-- wp:column {"verticalAlignment":"top","width":"38%"} -->
 	<div class="wp-block-column is-vertically-aligned-top" style="flex-basis:38%">
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|small","letterSpacing":"0.14em","textTransform":"uppercase","fontWeight":"600"}},"textColor":"contrast-3"} -->
-		<p class="has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase">About us</p>
+		<p class="has-contrast-3-color has-text-color" style="font-size:var(--wp--preset--font-size--small);font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><?php esc_html_e( 'About us', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:heading {"level":2,"className":"has-newsreader-accent","style":{"typography":{"fontSize":"var:preset|font-size|x-large","fontWeight":"700","lineHeight":"1.1","letterSpacing":"-0.02em"},"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"0"}}}} -->
-		<h2 class="wp-block-heading has-newsreader-accent" style="margin-top:var(--wp--preset--spacing--20);margin-bottom:0;font-size:var(--wp--preset--font-size--x-large);font-weight:700;line-height:1.1;letter-spacing:-0.02em">A small studio with a <em>specific</em> opinion.</h2>
+		<h2 class="wp-block-heading has-newsreader-accent" style="margin-top:var(--wp--preset--spacing--20);margin-bottom:0;font-size:var(--wp--preset--font-size--x-large);font-weight:700;line-height:1.1;letter-spacing:-0.02em"><?php echo wp_kses_post( __( 'A small team with a <em>clear</em> goal.', 'buddyx' ) ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:column -->
@@ -29,17 +29,17 @@
 	<!-- wp:column {"verticalAlignment":"top","width":"62%"} -->
 	<div class="wp-block-column is-vertically-aligned-top" style="flex-basis:62%">
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|large","lineHeight":"1.55"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|30"}}}} -->
-		<p style="margin-top:0;margin-bottom:var(--wp--preset--spacing--30);font-size:var(--wp--preset--font-size--large);line-height:1.55">We build WordPress themes for people who care about the words they put on the page. That sounds like a small thing until you compare a sentence set in Newsreader at 1.55 line-height to the same sentence set in Times at 1.2 - at which point it becomes the only thing.</p>
+		<p style="margin-top:0;margin-bottom:var(--wp--preset--spacing--30);font-size:var(--wp--preset--font-size--large);line-height:1.55"><?php esc_html_e( 'Use this space to say what you do and who you do it for. Two or three sentences are enough. Write as if you were answering a new visitor who asks what this site is about.', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|medium","lineHeight":"1.65"},"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"contrast-2"} -->
-		<p class="has-contrast-2-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--medium);line-height:1.65">We started in 2017 because every wp.org theme we tried was either a kitchen-sink page builder or a one-page checkbox. We wanted the third thing - a coherent system, with restraint.</p>
+		<p class="has-contrast-2-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--medium);line-height:1.65"><?php esc_html_e( 'Then tell how it began. When did you start, what did you want to change, and what are you working on today?', 'buddyx' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 		<!-- wp:button {"className":"is-style-link-arrow"} -->
-		<div class="wp-block-button is-style-link-arrow"><a class="wp-block-button__link wp-element-button" href="#manifesto">Read the design manifesto</a></div>
+		<div class="wp-block-button is-style-link-arrow"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( buddyx_pattern_url( 'about' ) ); ?>"><?php esc_html_e( 'Read more about us', 'buddyx' ); ?></a></div>
 		<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

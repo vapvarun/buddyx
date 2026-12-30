@@ -20,6 +20,13 @@ Nicolas Gallagher and Jonathan Neal http://necolas.github.io/normalize.css/
 html {
 	line-height: 1.15; /* 1 */
 	-webkit-text-size-adjust: 100%; /* 2 */
+	/* A link to a comment or heading stops below the admin bar and the sticky header. */
+	scroll-padding-top: calc(var(--bx-adminbar-offset, var(--wp-admin--admin-bar--height, 0px)) + 16px);
+}
+
+/* The browser jumps before the script has measured the header, so it starts from a usual height. */
+html:has(> .sticky-header) {
+	scroll-padding-top: calc(var(--bx-adminbar-offset, var(--wp-admin--admin-bar--height, 0px)) + var(--bx-sticky-header-height, 100px) + 16px);
 }
 
 /* Sections

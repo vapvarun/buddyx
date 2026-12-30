@@ -175,7 +175,7 @@ class Field {
 	 * @param string $type Field type.
 	 * @param array  $args Field args.
 	 */
-	protected static function resolve_sanitize_callback( string $type, array $args ): callable {
+	public static function resolve_sanitize_callback( string $type, array $args ): callable {
 		if ( isset( $args['sanitize_callback'] ) && is_callable( $args['sanitize_callback'] ) ) {
 			return $args['sanitize_callback'];
 		}
