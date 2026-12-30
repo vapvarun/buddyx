@@ -267,6 +267,11 @@ select#pa_size {
         right: auto;
         left: 0;
     }
+    /* .rtl: outranks the language list the build makes of inset-inline-end. */
+    .rtl .main-navigation .primary-menu-container .dropdown-toggle {
+        right: auto;
+        left: 0;
+    }
     .user-profile-menu::before {
         left: 24px;
         right: auto;

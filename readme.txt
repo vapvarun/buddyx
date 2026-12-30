@@ -140,7 +140,7 @@ AI agents can change the design, and Getting Started builds a whole site with Wb
 * Improve  - With Google Fonts loaded locally, the browser no longer connects to Google at all.
 * Improve  - All text in the ready-made page sections can be translated, and their footers show the current year.
 * Improve  - Ready-made page sections: neutral example texts, example numbers and prices, and buttons and footer links that open pages of your own site. The footers print your site name. Pages you already made do not change.
-* Fix      - The byline of a single post shows the co-authors added by WB Member Blog Pro.
+* Fix      - The byline of a single post shows the co-authors added by WB Member Blog Pro, each with a link to their own page.
 * Fix      - A site title without a logo shows in full on phones.
 * Fix      - Card borders, field outlines and empty rating stars are visible in every style variation.
 * Fix      - Sites that saved fonts in the Site Editor before 5.3.0 no longer request font files the theme does not ship.
