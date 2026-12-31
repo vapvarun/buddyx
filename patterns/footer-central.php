@@ -33,7 +33,7 @@
 	<!-- /wp:separator -->
 
 	<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"var:preset|font-size|small"},"spacing":{"margin":{"bottom":"0"}}},"textColor":"black"} -->
-	<p class="has-text-align-center has-black-color has-text-color" style="margin-bottom:0;font-size:var(--wp--preset--font-size--small);opacity:.7"><a href="<?php echo esc_url( buddyx_pattern_url( 'about' ) ); ?>"><?php esc_html_e( 'About', 'buddyx' ); ?></a> · <a href="<?php echo esc_url( buddyx_pattern_url( 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'buddyx' ); ?></a> · <a href="<?php echo esc_url( buddyx_pattern_url( 'faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'buddyx' ); ?></a> · <a href="<?php echo esc_url( buddyx_pattern_url( 'contact' ) ); ?>"><?php esc_html_e( 'Contact', 'buddyx' ); ?></a> · © <?php echo esc_html( wp_date( 'Y' ) ); ?></p>
+	<p class="has-text-align-center has-black-color has-text-color" style="margin-bottom:0;font-size:var(--wp--preset--font-size--small);opacity:.7"><a href="<?php echo esc_url( buddyx_pattern_url( 'about' ) ); ?>"><?php esc_html_e( 'About', 'buddyx' ); ?></a> · <a href="<?php echo esc_url( buddyx_pattern_url( 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'buddyx' ); ?></a> · <a href="<?php echo esc_url( buddyx_pattern_url( 'faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'buddyx' ); ?></a> · <a href="<?php echo esc_url( buddyx_pattern_url( 'contact' ) ); ?>"><?php esc_html_e( 'Contact', 'buddyx' ); ?></a> · © <?php echo esc_html( wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) ); ?></p>
 	<!-- /wp:paragraph -->
 
 </div>

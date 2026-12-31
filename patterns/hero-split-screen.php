@@ -62,7 +62,7 @@
 			<!-- wp:group {"style":{"dimensions":{"minHeight":"60px"},"border":{"radius":"999px"}},"backgroundColor":"contrast","textColor":"base","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
 			<div class="wp-block-group has-base-color has-contrast-background-color has-text-color has-background" style="border-radius:999px;min-height:60px">
 				<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"var:preset|font-size|medium","fontWeight":"700","lineHeight":"1"}}} -->
-				<p class="has-text-align-center" style="font-size:var(--wp--preset--font-size--medium);font-weight:700;line-height:1">M</p>
+				<p class="has-text-align-center" style="font-size:var(--wp--preset--font-size--medium);font-weight:700;line-height:1"><?php echo esc_html_x( 'C', 'avatar letter of the sample customer', 'buddyx' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
