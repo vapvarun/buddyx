@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T08:28:47+00:00\n"
+"POT-Creation-Date: 2026-12-31T06:09:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddyx\n"
@@ -440,7 +440,7 @@ msgid "That color palette does not exist."
 msgstr ""
 
 #: inc/abilities.php:787
-#: inc/abilities.php:1692
+#: inc/abilities.php:1693
 msgid "That page does not exist."
 msgstr ""
 
@@ -459,162 +459,162 @@ msgid "This page shows a community directory or the blog, which have their own s
 msgstr ""
 
 #. translators: %s: font family name.
-#: inc/abilities.php:864
+#: inc/abilities.php:865
 #, php-format
 msgid "The font \"%s\" is not offered in the Customizer's Typography settings."
 msgstr ""
 
-#: inc/abilities.php:888
-#: inc/abilities.php:1343
-#: inc/abilities.php:1477
+#: inc/abilities.php:889
+#: inc/abilities.php:1344
+#: inc/abilities.php:1478
 msgid "That attachment is not an image in the Media Library."
 msgstr ""
 
-#: inc/abilities.php:938
+#: inc/abilities.php:939
 msgid "That menu location does not exist."
 msgstr ""
 
-#: inc/abilities.php:941
-#: inc/abilities.php:1556
+#: inc/abilities.php:942
+#: inc/abilities.php:1557
 msgid "That menu does not exist."
 msgstr ""
 
-#: inc/abilities.php:1126
+#: inc/abilities.php:1127
 msgid "Customize"
 msgstr ""
 
-#: inc/abilities.php:1200
+#: inc/abilities.php:1201
 msgid "The logo and the site icon (favicon)."
 msgstr ""
 
-#: inc/abilities.php:1201
+#: inc/abilities.php:1202
 msgid "A ready-made color palette for the whole site."
 msgstr ""
 
-#: inc/abilities.php:1202
+#: inc/abilities.php:1203
 msgid "The body and heading fonts."
 msgstr ""
 
-#: inc/abilities.php:1203
+#: inc/abilities.php:1204
 msgid "Which menu shows in the header, footer or other places."
 msgstr ""
 
-#: inc/abilities.php:1204
+#: inc/abilities.php:1205
 msgid "The footer copyright text."
 msgstr ""
 
-#: inc/abilities.php:1205
+#: inc/abilities.php:1206
 msgid "The layout of one page or post."
 msgstr ""
 
-#: inc/abilities.php:1206
+#: inc/abilities.php:1207
 msgid "Adding a ready-made BuddyX section to a page."
 msgstr ""
 
-#: inc/abilities.php:1287
+#: inc/abilities.php:1288
 msgid "That Customizer section has no settings an agent may read."
 msgstr ""
 
-#: inc/abilities.php:1314
-#: inc/abilities.php:1455
+#: inc/abilities.php:1315
+#: inc/abilities.php:1456
 msgid "This setting takes one value, not a list."
 msgstr ""
 
-#: inc/abilities.php:1320
-#: inc/abilities.php:1464
-#: inc/abilities.php:1469
+#: inc/abilities.php:1321
+#: inc/abilities.php:1465
+#: inc/abilities.php:1470
 msgid "Use true or false."
 msgstr ""
 
 #. translators: 1: lowest number, 2: highest number.
-#: inc/abilities.php:1329
+#: inc/abilities.php:1330
 #, php-format
 msgid "Use a number from %1$s to %2$s."
 msgstr ""
 
-#: inc/abilities.php:1352
-#: inc/abilities.php:1412
-#: inc/abilities.php:1481
+#: inc/abilities.php:1353
+#: inc/abilities.php:1413
+#: inc/abilities.php:1482
 msgid "Use a full address starting with https://."
 msgstr ""
 
-#: inc/abilities.php:1357
-#: inc/abilities.php:1563
+#: inc/abilities.php:1358
+#: inc/abilities.php:1564
 msgid "Use the ID of a published page, or 0 for none."
 msgstr ""
 
 #. translators: %s: comma-separated part names, e.g. font-family, font-size.
-#: inc/abilities.php:1374
+#: inc/abilities.php:1375
 #, php-format
 msgid "Give one or more of these parts: %s."
 msgstr ""
 
-#: inc/abilities.php:1379
+#: inc/abilities.php:1380
 msgid "That font is not offered in the Customizer's Typography settings."
 msgstr ""
 
-#: inc/abilities.php:1386
+#: inc/abilities.php:1387
 msgid "Use a font size such as 18px or 1.2rem."
 msgstr ""
 
-#: inc/abilities.php:1390
-#: inc/abilities.php:1422
+#: inc/abilities.php:1391
+#: inc/abilities.php:1423
 msgid "Use a color such as #1a73e8."
 msgstr ""
 
-#: inc/abilities.php:1400
+#: inc/abilities.php:1401
 msgid "This setting takes a list."
 msgstr ""
 
 #. translators: %s: comma-separated allowed values.
-#: inc/abilities.php:1405
+#: inc/abilities.php:1406
 #, php-format
 msgid "Use a list of: %s."
 msgstr ""
 
-#: inc/abilities.php:1422
-#: inc/abilities.php:1566
+#: inc/abilities.php:1423
+#: inc/abilities.php:1567
 msgid "That value is not valid for this setting."
 msgstr ""
 
-#: inc/abilities.php:1472
+#: inc/abilities.php:1473
 msgid "Use the ID of an image in the Media Library, or 0 for none."
 msgstr ""
 
-#: inc/abilities.php:1514
+#: inc/abilities.php:1515
 msgid "Give settings to change or settings to reset."
 msgstr ""
 
-#: inc/abilities.php:1537
+#: inc/abilities.php:1538
 msgid "Not a setting an agent may change. Find the right one with buddyx/get-settings and a few words of what to change."
 msgstr ""
 
 #. translators: %s: comma-separated allowed values.
-#: inc/abilities.php:1548
+#: inc/abilities.php:1549
 #, php-format
 msgid "Use one of: %s."
 msgstr ""
 
-#: inc/abilities.php:1594
+#: inc/abilities.php:1595
 msgid "Some settings were refused, so nothing was saved."
 msgstr ""
 
-#: inc/abilities.php:1695
+#: inc/abilities.php:1696
 msgid "No BuddyX pattern has that name. Use buddyx/list-patterns."
 msgstr ""
 
-#: inc/abilities.php:1701
+#: inc/abilities.php:1702
 msgid "This page is not edited in the block editor, so a pattern cannot be added to it."
 msgstr ""
 
 #. translators: %s: name of the person editing the page.
-#: inc/abilities.php:1707
+#: inc/abilities.php:1708
 #, php-format
 msgid "%s is editing this page right now. Try again when they are done."
 msgstr ""
 
 #. translators: %s: name of the person editing the page.
-#: inc/abilities.php:1707
+#: inc/abilities.php:1708
 msgid "Someone"
 msgstr ""
 
@@ -4524,6 +4524,11 @@ msgstr ""
 msgid "\"A short quote from a customer goes here. Two or three lines are enough.\""
 msgstr ""
 
+#: patterns/hero-split-screen.php:65
+msgctxt "avatar letter of the sample customer"
+msgid "C"
+msgstr ""
+
 #: patterns/hero-split-screen.php:75
 #: patterns/social-proof-testimonials.php:40
 #: patterns/social-proof-testimonials.php:60
@@ -4888,27 +4893,27 @@ msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr ""
 
 #. translators: %s: post author name(s), e.g. "Ana, Ben and Cy"
-#: template-parts/content/entry_meta.php:117
+#: template-parts/content/entry_meta.php:127
 #, php-format
 msgctxt "post author"
 msgid "Written by %s"
 msgstr ""
 
 #. translators: %s: post parent title
-#: template-parts/content/entry_meta.php:130
+#: template-parts/content/entry_meta.php:140
 #, php-format
 msgctxt "post parent"
 msgid "In %s"
 msgstr ""
 
 #. translators: %s: post parent title
-#: template-parts/content/entry_meta.php:133
+#: template-parts/content/entry_meta.php:143
 #, php-format
 msgctxt "post parent"
 msgid "in %s"
 msgstr ""
 
-#: template-parts/content/entry_meta.php:160
+#: template-parts/content/entry_meta.php:170
 msgid "Edit"
 msgstr ""
 
